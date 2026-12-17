@@ -1,48 +1,90 @@
-import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { Caveat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { HireMeProvider } from "@/components/site/HireMe";
 
-const caveat = Caveat({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
 });
 
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const defaultTitle = `${profile.name} — ${profile.role}`;
+const defaultDescription =
+  "Portfolio of Hassan Ahmed Hassan, a Blockchain and Backend Software Engineer in Egypt. Solidity contracts tested with Foundry and verified on Sepolia, plus the Go and PostgreSQL backends behind them.";
+
 export const metadata: Metadata = {
-  title: "Hassan Ahmed — Backend Engineer & Quality Practitioner",
-  description:
-    "Personal portfolio of Hassan Ahmed. Software Engineer specializing in Backend Systems, Go Distributed Architectures, Database Integrity, and System Design.",
-  keywords: [
-    "Hassan Ahmed",
-    "Backend Engineer",
-    "Go Developer",
-    "Software Tester",
-    "DEPI",
-    "System Design",
-    "Egypt",
-    "Cairo",
-  ],
-  authors: [{ name: "Hassan Ahmed" }],
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: defaultTitle,
+    template: `%s — ${profile.name}`,
+  },
+  description: defaultDescription,
+  applicationName: `${profile.name} — Portfolio`,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Hassan Ahmed — Backend Engineer",
-    description: "Building reliable backend systems and high-concurrency software.",
     type: "website",
+    url: "/",
+    siteName: `${profile.name} — Portfolio`,
+    title: defaultTitle,
+    description: defaultDescription,
     locale: "en_US",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0f0e0c",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className={`${GeistSans.variable} ${GeistMono.variable} ${caveat.variable} bg-background text-foreground antialiased selection:bg-white/20 selection:text-white`}>
-        {/* Subtle Film Grain Layer */}
-        <div className="film-grain" aria-hidden="true" />
-        {children}
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only z-50 bg-accent px-4 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <HireMeProvider>
+          <Nav />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </HireMeProvider>
       </body>
     </html>
   );

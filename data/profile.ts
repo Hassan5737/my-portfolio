@@ -1,52 +1,138 @@
-export interface ProfileData {
-  name: string;
-  githubUsername: string;
-  avatarUrl: string;
-  role: string;
-  subRole: string;
-  location: string;
-  status: string;
-  email: string;
-  phone: string;
-  bio: string;
-  summary: string[];
-  socials: {
-    github: string;
-    linkedin: string;
-    letterboxd: string;
-    x: string;
-    youtube: string;
-  };
-  highlights: string[];
+export type SocialKey = "github" | "linkedin" | "medium" | "leetcode" | "codewars" | "email";
+
+export interface SocialLink {
+  key: SocialKey;
+  label: string;
+  handle: string;
+  href: string;
 }
 
-export const profileData: ProfileData = {
-  name: "Hassan Ahmed",
-  githubUsername: "Hassan5737",
-  avatarUrl: "https://github.com/Hassan5737.png",
-  role: "Backend Engineer",
-  subRole: "Go, C++, Systems & Quality Engineering Practitioner",
-  location: "Cairo, Egypt",
-  status: "open to backend roles",
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface Stat {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface SkillGroup {
+  title: string;
+  body: string;
+}
+
+export interface Bio {
+  lead: string[];
+  skillGroups: SkillGroup[];
+  closing: string[];
+}
+
+export interface Profile {
+  name: string;
+  role: string;
+  location: string;
+  email: string;
+  heroLine: { lead: string; accent: string };
+  heroOpening: string;
+  heroSupport: string;
+  availability: string[];
+  stats: Stat[];
+  socials: SocialLink[];
+  navLinks: NavLink[];
+  bio: Bio;
+}
+
+export const profile: Profile = {
+  name: "Hassan Ahmed Hassan",
+  role: "Blockchain & Backend Software Engineer",
+  location: "Egypt",
   email: "hasanhazem2016@gmail.com",
-  phone: "+20 120 573 7666",
-  bio: "Building software, solving problems, and learning every day.",
-  summary: [
-    "Software Engineer focused on Backend Engineering, Go distributed microservices, C++ system performance, and automated quality assurance.",
-    "Graduated from Digital Egypt Pioneers Initiative (DEPI) in Go Blockchain Development & Software Testing.",
-    "Passionate about system architecture, data structures, backend reliability, and cinema culture."
+  heroLine: { lead: "Contracts that keep their", accent: "word." },
+  heroOpening:
+    "I'm a Software Engineer focused on Backend Engineering and Blockchain & Web3.",
+  heroSupport:
+    "I write, test, and ship Solidity contracts on Ethereum — and the Go & PostgreSQL backends behind them.",
+  availability: ["Full-time", "Freelance", "Remote", "On-site", "Open to relocation"],
+  stats: [
+    { value: "211", label: "Foundry tests passing", detail: "Across 9 contracts" },
+    { value: "12", label: "Verified on Sourcify", detail: "Sepolia deployments" },
+    { value: "100%", label: "Line coverage", detail: "On the 4 featured contracts" },
   ],
-  socials: {
-    github: "https://github.com/Hassan5737",
-    linkedin: "https://www.linkedin.com/in/hassan-ahmed-assad/",
-    letterboxd: "https://letterboxd.com/hassan57/",
-    x: "https://x.com/aaaaaaa72834619",
-    youtube: "https://www.youtube.com/@8a3ha",
+  socials: [
+    {
+      key: "github",
+      label: "GitHub",
+      handle: "Hassan5737",
+      href: "https://github.com/Hassan5737",
+    },
+    {
+      key: "linkedin",
+      label: "LinkedIn",
+      handle: "hassan-ahmed-assad",
+      href: "https://www.linkedin.com/in/hassan-ahmed-assad/",
+    },
+    {
+      key: "medium",
+      label: "Medium",
+      handle: "@hasanhazem2016",
+      href: "https://medium.com/@hasanhazem2016",
+    },
+    {
+      key: "leetcode",
+      label: "LeetCode",
+      handle: "hassan5737",
+      href: "https://leetcode.com/u/hassan5737/",
+    },
+    {
+      key: "codewars",
+      label: "Codewars",
+      handle: "Hassan5737",
+      href: "https://www.codewars.com/users/Hassan5737",
+    },
+    {
+      key: "email",
+      label: "Email",
+      handle: "hasanhazem2016@gmail.com",
+      href: "mailto:hasanhazem2016@gmail.com",
+    },
+  ],
+  navLinks: [
+    { label: "Work", href: "/#work" },
+    { label: "Security", href: "/#security" },
+    { label: "About", href: "/#about" },
+    { label: "Writing", href: "/#writing" },
+  ],
+  bio: {
+    lead: [
+      "I'm a Software Engineer focused on Backend Engineering and Blockchain & Web3, with a strong interest in system design, software architecture, and building reliable, scalable systems.",
+      "My approach to software engineering goes beyond making code work. I care about understanding how systems operate internally, designing maintainable architectures, solving complex problems, and building reliable software with performance, scalability, and long term maintainability in mind.",
+      "I believe strong engineering comes from understanding fundamentals, making thoughtful design decisions, and knowing why a solution works, not just how to implement it. C++ plays an important role in my engineering foundation, but my focus extends beyond any single language or framework. I value the ability to apply core engineering principles across different technologies.",
+    ],
+    skillGroups: [
+      {
+        title: "Backend Engineering",
+        body: "API design, server side development, REST and GraphQL, SQL and NoSQL databases, PostgreSQL, MongoDB, distributed systems, asynchronous processing, and system design.",
+      },
+      {
+        title: "Blockchain & Web3",
+        body: "Ethereum, Solidity, smart contract architecture, EVM, gas optimization, Foundry, Hardhat, Remix, OpenZeppelin, Ethers.js, Viem, Web3.js, JSON RPC, ERC20, ERC721, ERC1155, DeFi protocols, Layer 2 networks, and decentralized applications.",
+      },
+      {
+        title: "Computer Science & Systems",
+        body: "Data structures and algorithms, complexity analysis, problem solving, object oriented design, memory management, and systems programming.",
+      },
+    ],
+    closing: [
+      "Whether building backend services or smart contracts, I care about security, performance, testing, and the trade offs behind engineering decisions.",
+      "My goal is to build meaningful software products through thoughtful design, solid engineering fundamentals, and solutions that solve real world problems.",
+    ],
   },
-  highlights: [
-    "Go Blockchain Developer Trainee — DEPI MCIT",
-    "Software Testing Practitioner — DEPI MCIT",
-    "Internship Trainee — Information Technology Institute (ITI)",
-    "B.Ed in STEM Department — Zagazig University",
-  ],
 };
+
+export const emailHref = `mailto:${profile.email}`;
+
+export function hireEmailHref(subject: string): string {
+  return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
+}
