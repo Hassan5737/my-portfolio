@@ -57,7 +57,7 @@ export const profile: Profile = {
   availability: ["Full-time", "Freelance", "Remote", "On-site", "Open to relocation"],
   stats: [
     { value: "211", label: "Foundry tests passing", detail: "Across 9 contracts" },
-    { value: "12", label: "Verified on Sourcify", detail: "Sepolia deployments" },
+    { value: "12", label: "Matched on Sourcify", detail: "Sepolia deployments" },
     { value: "100%", label: "Line coverage", detail: "On the 4 featured contracts" },
   ],
   socials: [
