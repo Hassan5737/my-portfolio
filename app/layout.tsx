@@ -49,13 +49,54 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: defaultDescription,
     locale: "en_US",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Hassan Ahmed Hassan — Blockchain & Backend Software Engineer. Contracts that keep their word.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
+    images: ["/og.png"],
   },
   robots: { index: true, follow: true },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  image: `${siteUrl}/images/portrait-hero.webp`,
+  jobTitle: profile.role,
+  description: defaultDescription,
+  email: `mailto:${profile.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "EG",
+  },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Zagazig University" },
+    { "@type": "EducationalOrganization", name: "Harvard University" },
+  ],
+  knowsAbout: [
+    "Solidity",
+    "Ethereum",
+    "Foundry",
+    "Smart Contracts",
+    "Web3",
+    "Go",
+    "PostgreSQL",
+    "Backend Engineering",
+  ],
+  sameAs: profile.socials
+    .filter((social) => social.key !== "email")
+    .map((social) => social.href),
 };
 
 export const viewport: Viewport = {
@@ -85,6 +126,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <Footer />
         </HireMeProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </body>
     </html>
   );
