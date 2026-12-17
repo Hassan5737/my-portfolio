@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
+import { MobileNav } from "@/components/site/MobileNav";
 
 export function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-shell items-center justify-between gap-4 px-5 sm:h-20 sm:px-8 lg:px-14">
-        <Link
-          href="/"
-          aria-label="Hassan Ahmed Hassan — home"
-          className="flex min-w-0 items-baseline gap-3"
-        >
+      <div className="mx-auto flex h-[72px] max-w-shell items-center justify-between gap-3 px-5 sm:h-20 sm:px-8 lg:px-14">
+        <Link href="/" className="flex min-w-0 items-baseline gap-3">
           <span className="rounded-[2px] border border-accent/45 px-2 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-accent">
             H.A
           </span>
@@ -35,7 +32,10 @@ export function Nav() {
           ))}
         </nav>
 
-        <HireMeButton variant="nav" className="shrink-0" />
+        <div className="flex shrink-0 items-center gap-2.5">
+          <MobileNav />
+          <HireMeButton variant="nav" />
+        </div>
       </div>
     </header>
   );
