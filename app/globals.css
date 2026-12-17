@@ -2,137 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-dark: #050505;
-  --bg-card: #080808;
-  --bg-elevated: #0c0c0c;
-  --text-main: #f5f5f5;
-  --text-secondary: #a1a1a1;
-  --text-muted: #666666;
-  --silver-accent: #c0c0c0;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(227, 168, 87, 0.28);
+    color: #f4efe6;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e3a857;
+    outline-offset: 3px;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer components {
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-accent bg-accent font-mono font-semibold uppercase text-accent-ink transition duration-200 ease-out hover:bg-[#efbb6f] hover:shadow-[0_20px_56px_-16px_rgba(227,168,87,0.6)] active:translate-y-px;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-line font-mono font-medium uppercase tracking-[0.14em] text-ink transition duration-200 ease-out hover:border-accent/60 hover:text-accent;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center gap-2.5 border-b border-ink/35 pb-1.5 text-[15px] text-ink transition duration-200 ease-out hover:border-accent hover:text-accent;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-accent;
+  }
+
+  .section-title {
+    @apply font-serif text-[36px] leading-[1.05] tracking-[-0.01em] sm:text-[46px] lg:text-[52px];
+  }
+
+  .card {
+    @apply border border-line bg-surface/70;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}
-
-body {
-  background-color: var(--bg-dark);
-  color: var(--text-main);
-  overflow-x: hidden;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Custom Minimal Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: #050505;
-}
-::-webkit-scrollbar-thumb {
-  background: #222222;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #444444;
-}
-
-/* Film Grain Overlay */
-.film-grain {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 99;
-  opacity: 0.035;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Glassmorphism Text Masking */
-.glass-text-mask {
-  font-weight: 900;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.15);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.3) 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(255, 255, 255, 0.2) 100%
+.bg-ledger {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 71px,
+    rgba(244, 239, 230, 0.045) 71px 72px
   );
-  -webkit-background-clip: text;
-  background-clip: text;
+  background-position: 0 24px;
 }
 
-/* Glass Silver Card */
-.silver-card {
-  background: rgba(12, 12, 12, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+.hire-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: 100vw;
+  max-height: 100dvh;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
 }
 
-.silver-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+.hire-dialog::backdrop {
+  background: rgba(6, 5, 4, 0.74);
+  backdrop-filter: blur(6px);
 }
 
-.font-handwriting {
-  font-family: var(--font-caveat), "Caveat", "Reenie Beanie", cursive;
+.hire-dialog[open] {
+  animation: dialog-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-::selection {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Film grain overlay in light mode */
-html.light .film-grain {
-  opacity: 0.02;
-  filter: invert(1);
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
 }
 
-/* Base Light Mode variables and overrides */
-html.light {
-  --bg-dark: #ffffff;
-  --bg-card: #ffffff;
-  --bg-elevated: #f4f4f5;
-  --text-main: #09090b;
-  --text-secondary: #52525b;
-  background-color: #ffffff;
-  color: #09090b;
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-html.light body {
-  background-color: #ffffff;
-  color: #09090b;
+.rise-1 {
+  animation-delay: 0.06s;
 }
 
-/* Custom Minimal Scrollbar for Light Mode */
-html.light ::-webkit-scrollbar-track {
-  background: #ffffff;
-}
-html.light ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-}
-html.light ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+.rise-2 {
+  animation-delay: 0.14s;
 }
 
+.rise-3 {
+  animation-delay: 0.22s;
+}
+
+.rise-4 {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rise {
+    animation: none;
+    transform: none;
+  }
+}

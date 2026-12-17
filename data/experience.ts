@@ -1,97 +1,76 @@
 export interface ExperienceItem {
-  id: string;
   role: string;
-  organization: string;
-  organizationShort: string;
-  programType: string;
-  location: string;
+  org: string;
   period: string;
-  current: boolean;
-  summary: string;
-  achievements: string[];
-  skills: string[];
-  certificateRef?: string;
+  current?: boolean;
+  points: string[];
 }
 
-export const experienceData: ExperienceItem[] = [
+export interface EducationItem {
+  institution: string;
+  detail: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  year: string;
+  href: string;
+  note: string;
+}
+
+export const experience: ExperienceItem[] = [
   {
-    id: "altarooti-coding-instructor",
     role: "Coding Instructor",
-    organization: "Al-Tarooti Center",
-    organizationShort: "Tarooti",
-    programType: "Instruction & Mentorship",
-    location: "Egypt · On-site",
-    period: "May 2026 – Present",
+    org: "Al-Tarooti Center",
+    period: "May 2026 — Present",
     current: true,
-    summary:
-      "Instructing and mentoring students in software programming, algorithms, problem solving, and modern computer science practices.",
-    achievements: [
-      "Taught fundamental programming concepts, data structures, and algorithmic logic.",
-      "Guided hands-on coding sessions and mentored aspiring software developers through practical projects.",
-      "Formulated code challenges and evaluated student software implementations.",
+    points: [
+      "Teach programming fundamentals and Baccalaureate programming.",
+      "Designed a seven-lecture C++ fundamentals course.",
+      "Trained students entering computer science faculties.",
     ],
-    skills: ["Coding Instruction", "Algorithms", "Data Structures", "Code Mentorship", "Problem Solving"],
   },
   {
-    id: "depi-go-blockchain",
     role: "Go Blockchain Developer Trainee",
-    organization: "Digital Egypt Pioneers Initiative (DEPI)",
-    organizationShort: "DEPI",
-    programType: "Ministry Internship & Professional Training",
-    location: "Cairo, Egypt · Hybrid",
-    period: "Jul 2026 – Present",
+    org: "Digital Egypt Pioneers Program (DEPI)",
+    period: "Jul 2026 — Present",
     current: true,
-    summary:
-      "Participating in intensive professional backend development focused on Go (Golang), distributed systems architecture, and blockchain software engineering.",
-    achievements: [
-      "Engineered high-concurrency Go microservices utilizing goroutines and channels.",
-      "Implemented gRPC peer-to-peer data distribution and SHA-256 cryptographic proof systems.",
-      "Applied modern backend software engineering principles, system design patterns, and clean code practices.",
-    ],
-    skills: ["Go (Golang)", "Blockchain", "Distributed Systems", "gRPC", "Docker", "PostgreSQL"],
+    points: ["Go and blockchain track of the Digital Egypt Pioneers Program."],
   },
   {
-    id: "depi-software-testing",
-    role: "Software Testing Practitioner",
-    organization: "Digital Egypt Pioneers Initiative (DEPI)",
-    organizationShort: "DEPI",
-    programType: "Ministry Professional Track",
-    location: "Cairo, Egypt · Hybrid",
-    period: "Jul 2025 – Jan 2026",
-    current: false,
-    summary:
-      "Completed hands-on software testing practitioner scholarship with official MCIT certificate of completion across manual, automation, API, and performance tracks.",
-    achievements: [
-      "Designed and executed structured test scenarios, comprehensive test suites, and reproducible bug reports.",
-      "Developed automated Java/Selenium scripts for smoke and regression testing.",
-      "Executed K6 load testing routines to identify system bottlenecks under peak traffic.",
-    ],
-    skills: [
-      "Test Case Design",
-      "API Testing",
-      "K6 Performance",
-      "Selenium Automation",
-      "Jira",
-      "Software Documentation",
-    ],
-    certificateRef: "Official Certificate of Completion — DEPI Software Testing Track",
+    role: "Software Tester Track",
+    org: "Digital Egypt Pioneers Program (DEPI)",
+    period: "Jun 2025 — Dec 2025",
+    points: ["Software testing track, June to December 2025."],
   },
   {
-    id: "iti-internship",
-    role: "Internship Trainee",
-    organization: "Information Technology Institute (ITI)",
-    organizationShort: "ITI",
-    programType: "Ministry Training Internship",
-    location: "Az Zaqaziq, Sharkia, Egypt · Hybrid",
-    period: "Sep 2024 – Dec 2024",
-    current: false,
-    summary:
-      "Trained in backend fundamentals, database integrity validation, and web software lifecycle at ITI's Zagazig branch.",
-    achievements: [
-      "Validated SQL database integrity against frontend user interactions.",
-      "Collaborated in cross-functional team agile sprints to diagnose and fix backend defects.",
-      "Analyzed system requirements to derive comprehensive functional validation boundaries.",
-    ],
-    skills: ["SQL", "Database Integrity", "Software Engineering", "Agile Workflow"],
+    role: "Internship",
+    org: "Information Technology Institute (ITI)",
+    period: "Sep 2024 — Dec 2024",
+    points: [],
+  },
+  {
+    role: "Freelance Developer",
+    org: "Companies in Egypt and the Gulf",
+    period: "Freelance",
+    points: ["Freelance software development with companies in Egypt and the Gulf."],
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    institution: "Zagazig University",
+    detail: "Faculty of Education, STEM Department",
+  },
+];
+
+export const certifications: Certification[] = [
+  {
+    name: "CS50x",
+    issuer: "Harvard University",
+    year: "2025",
+    href: "https://cs50.harvard.edu/certificates/9f04a772-e46c-4f8a-acae-a269f8b83be5",
+    note: "Ten problem sets and one final project.",
   },
 ];
