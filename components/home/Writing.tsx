@@ -5,7 +5,7 @@ import { IconArrowUpRight, IconMedium } from "@/components/ui/icons";
 
 export function Writing() {
   return (
-    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-24 border-t border-line py-20 sm:py-24 lg:py-28">
+    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-24 border-t border-line py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
         <SectionHeading
           id="writing-title"
@@ -15,70 +15,66 @@ export function Writing() {
               Notes from <em className="italic text-accent">the build.</em>
             </>
           }
-          intro="I write about what I am learning in public — smart contract patterns, how wallets actually work and the first weeks of a deeper Web3 track."
+          intro="What I am learning in public — smart contract patterns, how wallets actually work and the first weeks of a deeper Web3 track."
         />
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[0.72fr_0.28fr] lg:gap-16">
-          <ol data-reveal className="border-t border-line">
-            {articles.map((article) => (
-              <li key={article.href} className="border-b border-line">
-                <a
-                  href={article.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid gap-3 py-7 sm:grid-cols-[0.2fr_0.8fr] sm:gap-8"
-                >
-                  <div>
-                    <time
-                      dateTime={article.dateISO}
-                      className="block font-mono text-[10px] uppercase tracking-[0.14em] text-accent"
-                    >
-                      {article.date}
-                    </time>
-                    <span className="mt-2 hidden font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint sm:block">
-                      Medium
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="max-w-[26em] font-serif text-[26px] leading-[1.14] text-ink transition group-hover:text-accent sm:text-[30px]">
-                      {article.title}
-                    </h3>
-                    <p className="mt-3 max-w-[46em] text-[14.5px] leading-[1.75] text-muted">
-                      {article.summary}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink transition group-hover:text-accent">
-                      Read on Medium
-                      <IconArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ol>
+        <ol data-reveal className="mt-10 border-t border-line lg:mt-12">
+          {articles.map((article) => (
+            <li key={article.href} className="border-b border-line">
+              <a
+                href={article.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-1.5 py-5 sm:grid-cols-[0.2fr_0.8fr] sm:gap-8 sm:py-6"
+              >
+                <div>
+                  <time
+                    dateTime={article.dateISO}
+                    className="block font-mono text-[10px] uppercase tracking-[0.14em] text-accent"
+                  >
+                    {article.date}
+                  </time>
+                  <span className="mt-1.5 hidden font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint sm:block">
+                    Medium
+                  </span>
+                </div>
+                <div>
+                  <h3 className="max-w-[26em] font-serif text-[23px] leading-[1.15] text-ink transition group-hover:text-accent sm:text-[26px]">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 max-w-[46em] text-[14px] leading-[1.68] text-muted line-clamp-2 sm:line-clamp-none">
+                    {article.summary}
+                  </p>
+                  <span className="mt-3 hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink transition group-hover:text-accent sm:inline-flex">
+                    Read on Medium
+                    <IconArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ol>
 
-          <aside
-            data-reveal
-            data-reveal-delay="1"
-            className="edge-gradient glow-hover h-fit rounded-[3px] border border-line bg-surface/50 p-6 lg:sticky lg:top-28"
-          >
-            <IconMedium className="h-6 w-6 text-accent" />
-            <p className="mt-5 font-serif text-[26px] leading-[1.15] text-ink">
-              More notes land on Medium first.
-            </p>
-            <p className="mt-3 text-[14px] leading-[1.75] text-muted">
-              Essays and learning logs are published on my Medium profile under{" "}
+        <div
+          data-reveal
+          className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="flex items-center gap-2.5 text-[13.5px] leading-[1.6] text-muted">
+            <IconMedium className="h-4 w-4 shrink-0 text-accent" />
+            <span>
+              More notes land on Medium first —{" "}
               <span className="text-ink">{profile.socials[2].handle}</span>.
-            </p>
-            <a
-              href={profile.socials[2].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline mt-6 min-h-[46px] w-full px-4 text-[11px]"
-            >
-              Follow on Medium
-              <IconArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </aside>
+            </span>
+          </p>
+          <a
+            href={profile.socials[2].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline min-h-[44px] shrink-0 px-4 text-[10.5px]"
+          >
+            Follow on Medium
+            <IconArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </section>

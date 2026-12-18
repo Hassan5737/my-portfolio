@@ -26,6 +26,10 @@
     outline: 2px solid #8c7bff;
     outline-offset: 3px;
   }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer components {

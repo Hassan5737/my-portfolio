@@ -7,7 +7,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="scroll-mt-24 border-t border-line bg-surface/35 py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-24 border-t border-line bg-surface/35 py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
         <SectionHeading
@@ -21,7 +21,7 @@ export function Experience() {
           intro="Teaching, two Digital Egypt Pioneers Program tracks, an ITI internship and freelance work — alongside a STEM education degree and CS50x."
         />
 
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[0.62fr_0.38fr] lg:gap-16">
+        <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-[0.62fr_0.38fr] lg:gap-16">
           <div data-reveal>
             <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
               Experience
@@ -30,7 +30,7 @@ export function Experience() {
               {experience.map((item, index) => (
                 <li
                   key={`${item.role}-${item.org}`}
-                  className="grid gap-2 border-b border-line py-6 sm:grid-cols-[0.3fr_0.7fr] sm:gap-6"
+                  className="grid gap-1.5 border-b border-line py-5 sm:grid-cols-[0.3fr_0.7fr] sm:gap-6"
                 >
                   <div>
                     <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
@@ -47,14 +47,14 @@ export function Experience() {
                     </p>
                   </div>
                   <div>
-                    <h4 className="font-serif text-[26px] leading-[1.1] text-ink">{item.role}</h4>
-                    <p className="mt-1.5 text-[14.5px] text-ink/80">{item.org}</p>
+                    <h4 className="font-serif text-[23px] leading-[1.1] text-ink">{item.role}</h4>
+                    <p className="mt-1 text-[14px] text-ink/80">{item.org}</p>
                     {item.points.length > 0 ? (
-                      <ul className="mt-3 space-y-1.5">
+                      <ul className="mt-2 space-y-1">
                         {item.points.map((point) => (
                           <li
                             key={point}
-                            className="flex gap-3 text-[14px] leading-[1.7] text-muted"
+                            className="flex gap-3 text-[13.5px] leading-[1.65] text-muted"
                           >
                             <span
                               aria-hidden="true"
@@ -71,18 +71,18 @@ export function Experience() {
             </ol>
           </div>
 
-          <div data-reveal data-reveal-delay="1" className="space-y-10">
+          <div data-reveal data-reveal-delay="1" className="space-y-8">
             <div>
               <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
                 Education
               </h3>
-              <div className="edge-gradient glow-hover mt-5 rounded-[3px] border border-line bg-bg p-6">
+              <div className="edge-gradient glow-hover mt-4 rounded-[3px] border border-line bg-bg p-5">
                 {education.map((item) => (
                   <div key={item.institution}>
-                    <p className="font-serif text-[28px] leading-tight text-ink">
+                    <p className="font-serif text-[24px] leading-tight text-ink">
                       {item.institution}
                     </p>
-                    <p className="mt-2 text-[14.5px] leading-[1.7] text-muted">{item.detail}</p>
+                    <p className="mt-1.5 text-[14px] leading-[1.65] text-muted">{item.detail}</p>
                   </div>
                 ))}
               </div>
@@ -92,11 +92,11 @@ export function Experience() {
               <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
                 Certification
               </h3>
-              <div className="edge-gradient glow-hover mt-5 rounded-[3px] border border-line bg-bg p-6">
+              <div className="edge-gradient glow-hover mt-4 rounded-[3px] border border-line bg-bg p-5">
                 {certifications.map((cert) => (
                   <div key={cert.name}>
                     <div className="flex items-baseline justify-between gap-4">
-                      <p className="font-serif text-[30px] leading-none text-ink">{cert.name}</p>
+                      <p className="font-serif text-[26px] leading-none text-ink">{cert.name}</p>
                       <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
                         {cert.year}
                       </span>
