@@ -16,10 +16,11 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-line">
       <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-70" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-48 -top-64 h-[820px] w-[820px] rounded-full bg-[radial-gradient(circle_at_center,rgba(227,168,87,0.16),rgba(227,168,87,0.04)_42%,transparent_68%)]"
-      />
+      <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 opacity-90">
+        <span className="aurora-blob aurora-blob-1" />
+        <span className="aurora-blob aurora-blob-2" />
+        <span className="aurora-blob aurora-blob-3" />
+      </div>
 
       <div className="relative mx-auto max-w-shell px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-12 lg:pt-14">
         <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 xl:gap-[72px]">
@@ -29,7 +30,8 @@ export function Hero() {
               id="hero-title"
               className="rise rise-1 mt-6 font-serif text-[50px] leading-[0.95] tracking-[-0.012em] sm:text-[72px] lg:text-[84px] xl:text-[98px]"
             >
-              {profile.heroLine.lead} <em className="italic text-accent">{profile.heroLine.accent}</em>
+              {profile.heroLine.lead}{" "}
+              <em className="shimmer-text italic">{profile.heroLine.accent}</em>
             </h1>
             <p className="rise rise-2 mt-6 max-w-[34em] text-[17px] leading-[1.65] text-muted sm:text-[19px]">
               <span className="text-ink">{profile.heroOpening}</span> {profile.heroSupport}
@@ -46,7 +48,7 @@ export function Hero() {
             <p className="rise rise-3 mt-7 flex items-start gap-3 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-muted sm:items-center">
               <span
                 aria-hidden="true"
-                className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgba(227,168,87,0.16)] sm:mt-0"
+                className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgba(140,123,255,0.18)] sm:mt-0"
               />
               <span>Open to full-time · freelance · remote · on-site · relocation</span>
             </p>
@@ -79,16 +81,16 @@ export function Hero() {
               aria-hidden="true"
               width={220}
               height={620}
-              className="pointer-events-none absolute -top-14 right-0 hidden w-[210px] select-none opacity-[0.09] mix-blend-screen md:block lg:-right-4 lg:w-[240px]"
+              className="pointer-events-none absolute -top-14 right-0 hidden w-[210px] select-none opacity-[0.14] mix-blend-screen [filter:grayscale(1)_sepia(1)_hue-rotate(222deg)_saturate(2.6)_brightness(1.1)] md:block lg:-right-4 lg:w-[240px]"
             />
             <figure className="relative w-full max-w-[420px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-10 right-2 select-none font-serif text-[150px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,239,230,0.10)] sm:text-[200px]"
+                className="pointer-events-none absolute -top-10 right-2 select-none font-serif text-[150px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(241,239,255,0.10)] sm:text-[200px]"
               >
                 01
               </span>
-              <div className="relative border border-line bg-surface/60 p-3 sm:p-3.5">
+              <div className="edge-gradient relative border border-line bg-surface/60 p-3 sm:p-3.5">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -left-px -top-px h-6 w-6 border-l border-t border-accent"
@@ -109,7 +111,7 @@ export function Hero() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,14,12,0.05)_0%,rgba(15,14,12,0)_40%,rgba(15,14,12,0.62)_100%)]"
+                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,13,0.05)_0%,rgba(7,6,13,0)_40%,rgba(7,6,13,0.66)_100%)]"
                   />
                   <figcaption className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-3">
                     <span className="font-serif text-[20px] leading-tight text-ink [text-shadow:0_2px_18px_rgba(0,0,0,0.65)] sm:text-[22px]">

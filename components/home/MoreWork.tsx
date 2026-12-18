@@ -99,14 +99,17 @@ export function MoreWork() {
               Solidity · Foundry · Sepolia
             </p>
           </div>
-          <div className="mt-6 border-b border-line">
+          <div data-reveal className="mt-6 border-b border-line">
             {moreBlockchainProjects.map((project) => (
               <MoreBlockchainRow key={project.repo} project={project} />
             ))}
           </div>
         </div>
 
-        <div className="mt-16 grid gap-9 border-t border-line pt-12 lg:grid-cols-[0.3fr_0.7fr] lg:gap-14">
+        <div
+          data-reveal
+          className="mt-16 grid gap-9 border-t border-line pt-12 lg:grid-cols-[0.3fr_0.7fr] lg:gap-14"
+        >
           <div>
             <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-accent">
               Backend &amp; team
@@ -135,7 +138,7 @@ export function MoreWork() {
             </div>
           </div>
 
-          <div className="border border-line bg-surface/40 p-6 sm:p-8">
+          <div className="edge-gradient glow-hover rounded-[3px] border border-line bg-surface/40 p-6 sm:p-8">
             <p className="max-w-[52em] text-[16px] leading-[1.8] text-ink/90">
               {backendProject.description}
             </p>
@@ -156,7 +159,7 @@ export function MoreWork() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-line pt-12">
+        <div data-reveal className="mt-16 border-t border-line pt-12">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 className="font-serif text-[28px] leading-none text-ink sm:text-[32px]">
               Learning &amp; foundations

@@ -51,6 +51,7 @@ function CaseSection({
     <section
       id={id}
       aria-label={label}
+      data-reveal
       className="scroll-mt-28 border-t border-line pt-10 lg:pt-12"
     >
       {wide ? (
@@ -121,7 +122,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-60" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(227,168,87,0.14),rgba(227,168,87,0.03)_42%,transparent_68%)]"
+          className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(140,123,255,0.18),rgba(110,139,255,0.05)_42%,transparent_68%)]"
         />
 
         <div className="relative mx-auto max-w-shell px-5 pb-14 pt-8 sm:px-8 lg:px-14 lg:pb-20 lg:pt-10">
@@ -254,7 +255,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
       </header>
 
       {/* Role + stack */}
-      <div className="border-b border-line bg-surface/40">
+      <div data-reveal className="border-b border-line bg-surface/40">
         <div className="mx-auto grid max-w-shell gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-14">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Role</p>
@@ -393,7 +394,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           <ol className="flex flex-col lg:flex-row lg:items-stretch">
             {study.architecture.layers.map((layer, index) => (
               <li key={layer.label} className="flex min-w-0 flex-1 flex-col lg:flex-row lg:items-stretch">
-                <div className="flex min-w-0 flex-1 flex-col border border-line bg-surface/60 p-5 sm:p-6">
+                <div className="edge-gradient glow-hover flex min-w-0 flex-1 flex-col rounded-[3px] border border-line bg-surface/60 p-5 sm:p-6">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
                     Layer {String(index + 1).padStart(2, "0")}
                   </span>
@@ -559,7 +560,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           }
           wide
         >
-          <figure className="relative overflow-hidden rounded-[4px] border border-line bg-[#0b0a08]">
+          <figure className="edge-gradient relative overflow-hidden rounded-[4px] border border-line bg-[#06050c]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l border-t border-accent"
@@ -588,6 +589,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         {/* Close */}
         <section
           aria-label="Project links"
+          data-reveal
           className="grid gap-6 border-t border-line pt-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
         >
           <div>

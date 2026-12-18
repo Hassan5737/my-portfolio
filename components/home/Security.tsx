@@ -28,7 +28,7 @@ export function Security() {
           intro="A record of the safeguards in the code, the failure paths the suites cover and the limits I will not hide. Each point is attached only to the projects where the code actually shows it."
         />
 
-        <dl className="mt-12 grid grid-cols-2 border-y border-line lg:mt-16 lg:grid-cols-4">
+        <dl data-reveal className="mt-12 grid grid-cols-2 border-y border-line lg:mt-16 lg:grid-cols-4">
           {evidenceStats.map((stat, index) => (
             <div
               key={stat.label}
@@ -54,7 +54,10 @@ export function Security() {
           ))}
         </dl>
 
-        <div className="mt-14 grid gap-12 lg:mt-16 lg:grid-cols-3 lg:gap-10 xl:gap-14">
+        <div
+          data-reveal
+          className="mt-14 grid gap-12 lg:mt-16 lg:grid-cols-3 lg:gap-10 xl:gap-14"
+        >
           {evidenceGroups.map((group) => (
             <div key={group.index}>
               <div className="flex items-baseline gap-4 border-b border-line pb-5">
@@ -89,7 +92,10 @@ export function Security() {
           ))}
         </div>
 
-        <aside className="relative mt-14 border border-accent/30 bg-bg/75 p-6 sm:p-8 lg:mt-16 lg:p-10">
+        <aside
+          data-reveal
+          className="edge-gradient glow-hover relative mt-14 rounded-[3px] border border-accent/30 bg-bg/75 p-6 sm:p-8 lg:mt-16 lg:p-10"
+        >
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -left-px -top-px h-6 w-6 border-l border-t border-accent"
@@ -127,7 +133,10 @@ export function Security() {
           </div>
         </aside>
 
-        <div className="mt-14 grid gap-8 border-t border-line pt-10 lg:mt-16 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
+        <div
+          data-reveal
+          className="mt-14 grid gap-8 border-t border-line pt-10 lg:mt-16 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16"
+        >
           <div>
             <p className="eyebrow">Honesty</p>
             <h3 className="mt-5 max-w-[12em] font-serif text-[31px] leading-[1.08] text-ink sm:text-[36px]">

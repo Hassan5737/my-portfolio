@@ -22,7 +22,7 @@ export function Experience() {
         />
 
         <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[0.62fr_0.38fr] lg:gap-16">
-          <div>
+          <div data-reveal>
             <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
               Experience
             </h3>
@@ -71,12 +71,12 @@ export function Experience() {
             </ol>
           </div>
 
-          <div className="space-y-10">
+          <div data-reveal data-reveal-delay="1" className="space-y-10">
             <div>
               <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
                 Education
               </h3>
-              <div className="mt-5 border border-line bg-bg p-6">
+              <div className="edge-gradient glow-hover mt-5 rounded-[3px] border border-line bg-bg p-6">
                 {education.map((item) => (
                   <div key={item.institution}>
                     <p className="font-serif text-[28px] leading-tight text-ink">
@@ -92,7 +92,7 @@ export function Experience() {
               <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
                 Certification
               </h3>
-              <div className="mt-5 border border-line bg-bg p-6">
+              <div className="edge-gradient glow-hover mt-5 rounded-[3px] border border-line bg-bg p-6">
                 {certifications.map((cert) => (
                   <div key={cert.name}>
                     <div className="flex items-baseline justify-between gap-4">

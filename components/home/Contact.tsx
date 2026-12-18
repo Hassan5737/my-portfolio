@@ -30,12 +30,12 @@ export function Contact() {
       <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-40" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-72 -left-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(227,168,87,0.14),rgba(227,168,87,0.03)_45%,transparent_68%)]"
+        className="pointer-events-none absolute -bottom-72 -left-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(140,123,255,0.16),rgba(110,139,255,0.05)_45%,transparent_68%)]"
       />
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 xl:gap-24">
-          <div>
+          <div data-reveal>
             <p className="eyebrow">07 — Contact</p>
             <h2
               id="contact-title"
@@ -91,14 +91,18 @@ export function Contact() {
             </ul>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-[430px] lg:justify-self-end">
+          <figure
+            data-reveal
+            data-reveal-delay="1"
+            className="relative mx-auto w-full max-w-[430px] lg:justify-self-end"
+          >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-12 -top-12 hidden select-none font-serif text-[170px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,239,230,0.09)] sm:block"
+              className="pointer-events-none absolute -left-12 -top-12 hidden select-none font-serif text-[170px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(241,239,255,0.10)] sm:block"
             >
               07
             </span>
-            <div className="relative border border-line bg-surface/60 p-3 sm:p-3.5">
+            <div className="edge-gradient relative border border-line bg-surface/60 p-3 sm:p-3.5">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-px -right-px h-6 w-6 border-b border-r border-accent"
@@ -114,7 +118,7 @@ export function Contact() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,14,12,0.04)_0%,rgba(15,14,12,0)_45%,rgba(15,14,12,0.66)_100%)]"
+                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,13,0.04)_0%,rgba(7,6,13,0)_45%,rgba(7,6,13,0.68)_100%)]"
                 />
                 <p className="absolute inset-x-5 bottom-5 z-10 font-serif text-[21px] leading-tight text-ink [text-shadow:0_2px_18px_rgba(0,0,0,0.65)]">
                   {profile.name}

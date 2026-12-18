@@ -18,23 +18,23 @@
   }
 
   ::selection {
-    background: rgba(227, 168, 87, 0.28);
-    color: #f4efe6;
+    background: rgba(140, 123, 255, 0.32);
+    color: #f1efff;
   }
 
   :focus-visible {
-    outline: 2px solid #e3a857;
+    outline: 2px solid #8c7bff;
     outline-offset: 3px;
   }
 }
 
 @layer components {
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-accent bg-accent font-mono font-semibold uppercase text-accent-ink transition duration-200 ease-out hover:bg-[#efbb6f] hover:shadow-[0_20px_56px_-16px_rgba(227,168,87,0.6)] active:translate-y-px;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-accent bg-accent font-mono font-semibold uppercase text-accent-ink transition duration-200 ease-out hover:border-[#a192ff] hover:bg-[#a192ff] hover:shadow-[0_18px_56px_-14px_rgba(140,123,255,0.65)] active:translate-y-px;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-line font-mono font-medium uppercase tracking-[0.14em] text-ink transition duration-200 ease-out hover:border-accent/60 hover:text-accent;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-line font-mono font-medium uppercase tracking-[0.14em] text-ink transition duration-200 ease-out hover:border-accent/60 hover:text-accent hover:shadow-[0_16px_46px_-20px_rgba(140,123,255,0.6)];
   }
 
   .btn-quiet {
@@ -67,9 +67,204 @@
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 71px,
-    rgba(244, 239, 230, 0.045) 71px 72px
+    rgba(198, 192, 255, 0.05) 71px 72px
   );
   background-position: 0 24px;
+}
+
+html.reveal-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.reveal-js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+[data-reveal-delay="1"] {
+  --reveal-delay: 90ms;
+}
+
+[data-reveal-delay="2"] {
+  --reveal-delay: 170ms;
+}
+
+[data-reveal-delay="3"] {
+  --reveal-delay: 250ms;
+}
+
+.edge-gradient {
+  position: relative;
+}
+
+.edge-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(140, 123, 255, 0.6),
+    rgba(110, 139, 255, 0.12) 34%,
+    rgba(155, 216, 255, 0.32) 66%,
+    rgba(140, 123, 255, 0.42)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.edge-gradient:hover::after,
+.group:hover .edge-gradient::after {
+  opacity: 0.95;
+}
+
+.glow-hover {
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.glow-hover:hover {
+  border-color: rgba(140, 123, 255, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(140, 123, 255, 0.16),
+    0 26px 70px -34px rgba(140, 123, 255, 0.55);
+}
+
+.aurora {
+  overflow: hidden;
+  contain: paint;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: aurora-drift 46s ease-in-out infinite alternate;
+}
+
+.aurora-blob-1 {
+  top: -32%;
+  right: -12%;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(circle at 45% 45%, rgba(140, 123, 255, 0.22), transparent 62%);
+}
+
+.aurora-blob-2 {
+  bottom: -46%;
+  left: -18%;
+  width: 58vw;
+  height: 58vw;
+  background: radial-gradient(circle at 50% 50%, rgba(110, 139, 255, 0.16), transparent 66%);
+  animation-duration: 58s;
+  animation-delay: -14s;
+}
+
+.aurora-blob-3 {
+  top: 6%;
+  left: 34%;
+  width: 36vw;
+  height: 36vw;
+  background: radial-gradient(circle at 50% 50%, rgba(155, 216, 255, 0.1), transparent 66%);
+  animation-duration: 64s;
+  animation-delay: -26s;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(3%, -4%, 0) scale(1.04);
+  }
+}
+
+.shimmer-text {
+  background-image: linear-gradient(
+    100deg,
+    #8c7bff 0%,
+    #b9aeff 36%,
+    #9bd8ff 52%,
+    #8c7bff 74%,
+    #8c7bff 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 9s linear infinite;
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .shimmer-text {
+    background: none;
+    color: #8c7bff;
+  }
+}
+
+.btn-accent.shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-accent.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 62%
+  );
+  transform: translateX(-95%);
+  animation: sheen 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%,
+  58% {
+    transform: translateX(-95%);
+  }
+  76%,
+  100% {
+    transform: translateX(95%);
+  }
 }
 
 .hire-dialog {
@@ -88,8 +283,8 @@
 }
 
 .hire-dialog::backdrop {
-  background: rgba(6, 5, 4, 0.74);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 3, 10, 0.78);
+  backdrop-filter: blur(7px);
 }
 
 .hire-dialog[open] {
@@ -154,5 +349,24 @@
   .rise {
     animation: none;
     transform: none;
+  }
+
+  html.reveal-js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .aurora-blob {
+    animation: none;
+  }
+
+  .shimmer-text {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  .btn-accent.shimmer::after {
+    display: none;
   }
 }

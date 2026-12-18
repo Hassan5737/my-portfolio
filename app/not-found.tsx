@@ -9,7 +9,7 @@ export default function NotFound() {
         <p className="eyebrow">Error 404</p>
         <p
           aria-hidden="true"
-          className="mt-6 font-serif text-[120px] leading-[0.8] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(227,168,87,0.55)] sm:text-[180px]"
+          className="mt-6 font-serif text-[120px] leading-[0.8] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(140,123,255,0.6)] sm:text-[180px]"
         >
           404
         </p>

@@ -152,7 +152,7 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
         onClick={handleBackdrop}
         onKeyDown={handleKeyDown}
       >
-        <div className="relative max-h-[90dvh] w-[min(92vw,560px)] overflow-y-auto border border-line bg-surface p-6 text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] sm:p-9">
+        <div className="edge-gradient relative max-h-[90dvh] w-[min(92vw,560px)] overflow-y-auto rounded-[3px] border border-line bg-surface p-6 text-ink shadow-[0_40px_120px_-30px_rgba(4,3,10,0.95)] sm:p-9">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l border-t border-accent"
@@ -283,7 +283,7 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
         onClick={openDialog}
         aria-haspopup="dialog"
         aria-controls="hire-dialog"
-        className={`btn-accent min-h-[60px] px-7 text-[15px] tracking-[0.18em] sm:px-9 sm:text-[16px] ${className}`}
+        className={`btn-accent shimmer min-h-[60px] px-7 text-[15px] tracking-[0.18em] sm:px-9 sm:text-[16px] ${className}`}
       >
         Hire me
         <IconArrowRight className="h-5 w-5" />
@@ -298,7 +298,7 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
         onClick={openDialog}
         aria-haspopup="dialog"
         aria-controls="hire-dialog"
-        className={`btn-accent min-h-[52px] px-7 text-[13px] tracking-[0.16em] ${className}`}
+        className={`btn-accent shimmer min-h-[52px] px-7 text-[13px] tracking-[0.16em] ${className}`}
       >
         Hire me
         <IconArrowRight className="h-4 w-4" />
@@ -312,7 +312,7 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
       onClick={openDialog}
       aria-haspopup="dialog"
       aria-controls="hire-dialog"
-      className={`btn-accent min-h-[44px] px-4 py-2 text-[11px] tracking-[0.16em] sm:px-5 sm:text-[12px] ${className}`}
+      className={`btn-accent shimmer min-h-[44px] px-4 py-2 text-[11px] tracking-[0.16em] sm:px-5 sm:text-[12px] ${className}`}
     >
       Hire me
     </button>
