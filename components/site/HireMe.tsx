@@ -152,7 +152,7 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
         onClick={handleBackdrop}
         onKeyDown={handleKeyDown}
       >
-        <div className="relative max-h-[90dvh] w-[min(92vw,560px)] overflow-y-auto border border-line bg-surface p-6 text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] sm:p-9">
+        <div className="edge-gradient relative max-h-[90dvh] w-[min(92vw,560px)] overflow-y-auto rounded-[3px] border border-line bg-surface p-6 text-ink shadow-[0_40px_120px_-30px_rgba(4,3,10,0.95)] sm:p-9">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l border-t border-accent"

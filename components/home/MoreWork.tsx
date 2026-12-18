@@ -138,7 +138,7 @@ export function MoreWork() {
             </div>
           </div>
 
-          <div className="border border-line bg-surface/40 p-6 sm:p-8">
+          <div className="edge-gradient glow-hover rounded-[3px] border border-line bg-surface/40 p-6 sm:p-8">
             <p className="max-w-[52em] text-[16px] leading-[1.8] text-ink/90">
               {backendProject.description}
             </p>

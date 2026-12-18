@@ -59,7 +59,7 @@ export function Writing() {
           <aside
             data-reveal
             data-reveal-delay="1"
-            className="h-fit border border-line bg-surface/50 p-6 lg:sticky lg:top-28"
+            className="edge-gradient glow-hover h-fit rounded-[3px] border border-line bg-surface/50 p-6 lg:sticky lg:top-28"
           >
             <IconMedium className="h-6 w-6 text-accent" />
             <p className="mt-5 font-serif text-[26px] leading-[1.15] text-ink">

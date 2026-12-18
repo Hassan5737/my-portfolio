@@ -94,7 +94,7 @@ export function Security() {
 
         <aside
           data-reveal
-          className="relative mt-14 border border-accent/30 bg-bg/75 p-6 sm:p-8 lg:mt-16 lg:p-10"
+          className="edge-gradient glow-hover relative mt-14 rounded-[3px] border border-accent/30 bg-bg/75 p-6 sm:p-8 lg:mt-16 lg:p-10"
         >
           <span
             aria-hidden="true"

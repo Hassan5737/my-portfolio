@@ -102,7 +102,7 @@ export function Contact() {
             >
               07
             </span>
-            <div className="relative border border-line bg-surface/60 p-3 sm:p-3.5">
+            <div className="edge-gradient relative border border-line bg-surface/60 p-3 sm:p-3.5">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-px -right-px h-6 w-6 border-b border-r border-accent"

@@ -394,7 +394,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           <ol className="flex flex-col lg:flex-row lg:items-stretch">
             {study.architecture.layers.map((layer, index) => (
               <li key={layer.label} className="flex min-w-0 flex-1 flex-col lg:flex-row lg:items-stretch">
-                <div className="flex min-w-0 flex-1 flex-col border border-line bg-surface/60 p-5 sm:p-6">
+                <div className="edge-gradient glow-hover flex min-w-0 flex-1 flex-col rounded-[3px] border border-line bg-surface/60 p-5 sm:p-6">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
                     Layer {String(index + 1).padStart(2, "0")}
                   </span>
@@ -560,7 +560,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           }
           wide
         >
-          <figure className="relative overflow-hidden rounded-[4px] border border-line bg-[#06050c]">
+          <figure className="edge-gradient relative overflow-hidden rounded-[4px] border border-line bg-[#06050c]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l border-t border-accent"

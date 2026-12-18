@@ -107,6 +107,7 @@ export function FeaturedWork() {
                     alt={study.portfolio.homeAlt}
                     url={study.live ?? study.source}
                     sizes="(min-width: 1024px) 620px, 94vw"
+                    className="transition duration-500 group-hover:border-accent/40 group-hover:shadow-[0_0_0_1px_rgba(140,123,255,0.22),0_34px_90px_-36px_rgba(140,123,255,0.6)]"
                     imageClassName="transition duration-700 ease-out group-hover:scale-[1.015]"
                   />
                   <figcaption className="mt-3.5 flex items-start justify-between gap-6 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.13em] text-faint">
@@ -201,6 +202,7 @@ export function FeaturedWork() {
                     alt={frontendCaseStudy.portfolio.homeAlt}
                     url={frontendCaseStudy.live ?? frontendCaseStudy.source}
                     sizes="(min-width: 1024px) 620px, 94vw"
+                    className="transition duration-500 group-hover:border-accent/40 group-hover:shadow-[0_0_0_1px_rgba(140,123,255,0.22),0_34px_90px_-36px_rgba(140,123,255,0.6)]"
                     imageClassName="transition duration-700 ease-out group-hover:scale-[1.015]"
                   />
                   <figcaption className="mt-3.5 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.13em] text-faint">

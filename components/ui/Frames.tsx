@@ -24,7 +24,9 @@ export function BrowserFrame({
   imageClassName = "",
 }: BrowserFrameProps) {
   return (
-    <div className={`overflow-hidden rounded-[5px] border border-line bg-surface ${className}`}>
+    <div
+      className={`edge-gradient overflow-hidden rounded-[5px] border border-line bg-surface ${className}`}
+    >
       <div className="flex items-center gap-3 border-b border-line bg-[#0a0813] px-3.5 py-2.5 sm:px-4">
         <span aria-hidden="true" className="flex shrink-0 gap-1.5">
           <span className="h-2 w-2 rounded-full bg-ink/20" />
@@ -68,7 +70,7 @@ export function PhoneFrame({
 }: PhoneFrameProps) {
   return (
     <div
-      className={`relative mx-auto w-full max-w-[258px] rounded-[2.1rem] border border-ink/15 bg-[#06050b] px-2 pb-2.5 pt-7 shadow-[0_36px_80px_-28px_rgba(2,1,8,0.95)] ${className}`}
+      className={`edge-gradient relative mx-auto w-full max-w-[258px] rounded-[2.1rem] border border-ink/15 bg-[#06050b] px-2 pb-2.5 pt-7 shadow-[0_36px_80px_-28px_rgba(2,1,8,0.95)] ${className}`}
     >
       <span
         aria-hidden="true"

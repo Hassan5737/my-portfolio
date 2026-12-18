@@ -88,7 +88,10 @@ export function About() {
               </p>
               <div className="mt-6 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
                 {skillGroups.map((group, index) => (
-                  <div key={group.title} className="bg-bg p-6 sm:p-7">
+                  <div
+                    key={group.title}
+                    className="bg-bg p-6 transition-colors duration-300 hover:bg-surface sm:p-7"
+                  >
                     <span className="font-serif text-[30px] leading-none text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
