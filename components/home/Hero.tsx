@@ -18,7 +18,7 @@ export function Hero() {
       <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-70" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-48 -top-64 h-[820px] w-[820px] rounded-full bg-[radial-gradient(circle_at_center,rgba(227,168,87,0.16),rgba(227,168,87,0.04)_42%,transparent_68%)]"
+        className="pointer-events-none absolute -right-48 -top-64 h-[820px] w-[820px] rounded-full bg-[radial-gradient(circle_at_center,rgba(140,123,255,0.20),rgba(110,139,255,0.06)_42%,transparent_68%)]"
       />
 
       <div className="relative mx-auto max-w-shell px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-12 lg:pt-14">
@@ -46,7 +46,7 @@ export function Hero() {
             <p className="rise rise-3 mt-7 flex items-start gap-3 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-muted sm:items-center">
               <span
                 aria-hidden="true"
-                className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgba(227,168,87,0.16)] sm:mt-0"
+                className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgba(140,123,255,0.18)] sm:mt-0"
               />
               <span>Open to full-time · freelance · remote · on-site · relocation</span>
             </p>
@@ -79,12 +79,12 @@ export function Hero() {
               aria-hidden="true"
               width={220}
               height={620}
-              className="pointer-events-none absolute -top-14 right-0 hidden w-[210px] select-none opacity-[0.09] mix-blend-screen md:block lg:-right-4 lg:w-[240px]"
+              className="pointer-events-none absolute -top-14 right-0 hidden w-[210px] select-none opacity-[0.14] mix-blend-screen [filter:grayscale(1)_sepia(1)_hue-rotate(222deg)_saturate(2.6)_brightness(1.1)] md:block lg:-right-4 lg:w-[240px]"
             />
             <figure className="relative w-full max-w-[420px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-10 right-2 select-none font-serif text-[150px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,239,230,0.10)] sm:text-[200px]"
+                className="pointer-events-none absolute -top-10 right-2 select-none font-serif text-[150px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(241,239,255,0.10)] sm:text-[200px]"
               >
                 01
               </span>
@@ -109,7 +109,7 @@ export function Hero() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,14,12,0.05)_0%,rgba(15,14,12,0)_40%,rgba(15,14,12,0.62)_100%)]"
+                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,13,0.05)_0%,rgba(7,6,13,0)_40%,rgba(7,6,13,0.66)_100%)]"
                   />
                   <figcaption className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-3">
                     <span className="font-serif text-[20px] leading-tight text-ink [text-shadow:0_2px_18px_rgba(0,0,0,0.65)] sm:text-[22px]">

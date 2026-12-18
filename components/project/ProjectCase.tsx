@@ -121,7 +121,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-60" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(227,168,87,0.14),rgba(227,168,87,0.03)_42%,transparent_68%)]"
+          className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full bg-[radial-gradient(circle_at_center,rgba(140,123,255,0.18),rgba(110,139,255,0.05)_42%,transparent_68%)]"
         />
 
         <div className="relative mx-auto max-w-shell px-5 pb-14 pt-8 sm:px-8 lg:px-14 lg:pb-20 lg:pt-10">
@@ -559,7 +559,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           }
           wide
         >
-          <figure className="relative overflow-hidden rounded-[4px] border border-line bg-[#0b0a08]">
+          <figure className="relative overflow-hidden rounded-[4px] border border-line bg-[#06050c]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l border-t border-accent"

@@ -18,19 +18,19 @@
   }
 
   ::selection {
-    background: rgba(227, 168, 87, 0.28);
-    color: #f4efe6;
+    background: rgba(140, 123, 255, 0.32);
+    color: #f1efff;
   }
 
   :focus-visible {
-    outline: 2px solid #e3a857;
+    outline: 2px solid #8c7bff;
     outline-offset: 3px;
   }
 }
 
 @layer components {
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-accent bg-accent font-mono font-semibold uppercase text-accent-ink transition duration-200 ease-out hover:bg-[#efbb6f] hover:shadow-[0_20px_56px_-16px_rgba(227,168,87,0.6)] active:translate-y-px;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-accent bg-accent font-mono font-semibold uppercase text-accent-ink transition duration-200 ease-out hover:border-[#a192ff] hover:bg-[#a192ff] hover:shadow-[0_18px_56px_-14px_rgba(140,123,255,0.65)] active:translate-y-px;
   }
 
   .btn-outline {
@@ -67,7 +67,7 @@
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 71px,
-    rgba(244, 239, 230, 0.045) 71px 72px
+    rgba(198, 192, 255, 0.05) 71px 72px
   );
   background-position: 0 24px;
 }
@@ -88,8 +88,8 @@
 }
 
 .hire-dialog::backdrop {
-  background: rgba(6, 5, 4, 0.74);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 3, 10, 0.78);
+  backdrop-filter: blur(7px);
 }
 
 .hire-dialog[open] {

@@ -33,7 +33,7 @@ export function Footer() {
                 aria-hidden="true"
                 width={28}
                 height={56}
-                className="h-9 w-auto select-none opacity-40 mix-blend-screen"
+                className="h-9 w-auto select-none opacity-55 mix-blend-screen [filter:grayscale(1)_sepia(1)_hue-rotate(222deg)_saturate(2.6)_brightness(1.15)]"
               />
               <div>
                 <p className="font-serif text-[24px] leading-none text-ink">{profile.name}</p>

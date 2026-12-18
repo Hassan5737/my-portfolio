@@ -10,16 +10,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#0f0e0c",
-        surface: "#14120f",
-        raised: "#191612",
-        ink: "#f4efe6",
-        muted: "#a69f92",
-        faint: "#8b8478",
-        accent: "#e3a857",
-        "accent-ink": "#1a1408",
-        line: "rgba(244,239,230,0.12)",
-        "line-soft": "rgba(244,239,230,0.07)",
+        bg: "#07060d",
+        surface: "#0c0a15",
+        raised: "#131022",
+        ink: "#f1efff",
+        muted: "#a9a3c4",
+        faint: "#8b85a8",
+        accent: "#8c7bff",
+        "accent-2": "#6e8bff",
+        "accent-3": "#9bd8ff",
+        "accent-ink": "#0b0818",
+        line: "rgba(198,192,255,0.14)",
+        "line-soft": "rgba(198,192,255,0.07)",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],

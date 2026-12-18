@@ -100,7 +100,7 @@ const personJsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f0e0c",
+  themeColor: "#07060d",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
