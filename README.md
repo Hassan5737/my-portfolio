@@ -8,7 +8,8 @@ Live: [my-portfolio-dun-delta-91.vercel.app](https://my-portfolio-dun-delta-91.v
 
 ## Highlights
 
-- **Design system** — dark-only editorial "Ledger" theme with warm charcoal surfaces, one amber accent, Instrument Serif / Instrument Sans / JetBrains Mono and hairline rules.
+- **Design system** — dark-only editorial "Ledger" layout on a deep blue-violet palette: near-black `#07060D` base, slightly lifted surfaces, soft violet-white text, violet `#8C7BFF` accent, blue-lavender `#6E8BFF` and a rare `#9BD8FF` light blue. Instrument Serif / Instrument Sans / JetBrains Mono, hairline rules, thin masked gradient borders and soft violet hover glows. All text colours meet WCAG AA contrast.
+- **Motion** — a very slow CSS aurora behind the hero, a gentle gradient shimmer on the accent word and HIRE ME buttons, and one-time scroll reveals driven by a tiny `requestAnimationFrame` listener — no animation library. Every animation is transform/opacity based and stops under `prefers-reduced-motion`.
 - **Case studies** — five static pages at `/projects/[slug]`: CrowdFund, Three Key Vault, English Auction, Token Vesting and Biology Originators. Every page covers problem and approach, real screenshots, an architecture diagram, decisions and trade-offs, security notes, test results, limitations, next steps and one code excerpt.
 - **HIRE ME dialog** — a native `<dialog>` with focus trap, Escape-to-close, focus return, prefilled `mailto:` subject and a copy-email button with a live status message. Reachable from the navigation at all times and from the hero, contact section and case-study footers.
 - **Truthful content** — all project facts, test counts, coverage figures and limitations live in typed data files and match the repositories. Coverage is never presented as a security audit.
@@ -73,7 +74,7 @@ components/
   home/                   Hero, FeaturedWork, Security, About, MoreWork, Experience, Writing, Contact
   project/ProjectCase.tsx Case study layout
   site/                   Nav, MobileNav, Footer, HireMe dialog
-  ui/                     Icons, SectionHeading, Frames
+  ui/                     Icons, SectionHeading, Frames, ScrollReveal
 data/
   profile.ts              Identity, bio, socials, navigation, hero stats
   projects.ts             Case studies, more blockchain work, EduFlow
