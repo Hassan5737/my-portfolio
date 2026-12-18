@@ -3,6 +3,7 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
 import { IconArrowDown } from "@/components/ui/icons";
+import { SealStamp } from "@/components/ui/SealStamp";
 
 export function Hero() {
   return (
@@ -61,7 +62,7 @@ export function Hero() {
           </div>
 
           <figure className="soft-in relative mx-auto w-full max-w-[390px] lg:ml-auto lg:mr-0">
-            <div className="rounded-[26px] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
+            <div className="relative rounded-[26px] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[19px] bg-raised">
                 <Image
                   src="/images/portrait-hero.webp"
@@ -73,6 +74,7 @@ export function Hero() {
                   className="h-full w-full object-cover object-[50%_20%]"
                 />
               </div>
+              <SealStamp className="right-2 top-2 sm:-right-7 sm:-top-7" />
             </div>
             <figcaption className="mt-3 flex items-center justify-between gap-3 px-1">
               <span className="font-mono text-[11px] text-faint">{profile.location} · remote-friendly</span>
