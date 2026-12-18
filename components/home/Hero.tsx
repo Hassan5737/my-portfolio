@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
+import { BerserkMark } from "@/components/ui/BerserkMark";
 import { IconArrowDown } from "@/components/ui/icons";
 
 const featuredNames = [
@@ -21,6 +22,10 @@ export function Hero() {
         <span className="aurora-blob aurora-blob-2" />
         <span className="aurora-blob aurora-blob-3" />
       </div>
+      <BerserkMark
+        placement="hero"
+        className="right-[-22px] top-[96px] h-[52vh] min-h-[330px] max-h-[470px] opacity-[0.16] sm:right-[7%] sm:top-[110px] lg:left-1/2 lg:right-auto lg:top-[94px] lg:h-[52vh] lg:min-h-[400px] lg:max-h-[560px] lg:-translate-x-1/2"
+      />
 
       <div className="relative mx-auto max-w-shell px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-12 lg:pt-14">
         <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 xl:gap-[72px]">
@@ -75,14 +80,6 @@ export function Hero() {
           </div>
 
           <div className="relative flex justify-center lg:justify-end">
-            <Image
-              src="/berserk_brand.png"
-              alt=""
-              aria-hidden="true"
-              width={220}
-              height={620}
-              className="pointer-events-none absolute -top-14 right-0 hidden w-[210px] select-none opacity-[0.14] mix-blend-screen [filter:grayscale(1)_sepia(1)_hue-rotate(222deg)_saturate(2.6)_brightness(1.1)] md:block lg:-right-4 lg:w-[240px]"
-            />
             <figure className="relative w-full max-w-[420px]">
               <span
                 aria-hidden="true"

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { profile, type SocialKey } from "@/data/profile";
+import { BerserkMark } from "@/components/ui/BerserkMark";
 import {
   IconArrowUpRight,
   IconBraces,
@@ -23,6 +24,10 @@ const socialIcons: Record<SocialKey, typeof IconGitHub> = {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-bg">
+      <BerserkMark
+        placement="footer"
+        className="right-[-26px] top-[52px] h-[44%] min-h-[250px] max-h-[360px] opacity-[0.08] sm:right-[3%] lg:right-[22px] lg:top-1/2 lg:h-[78%] lg:min-h-[240px] lg:max-h-[320px] lg:-translate-y-1/2"
+      />
       <div className="relative mx-auto max-w-shell px-5 py-14 sm:px-8 lg:px-14">
         <div className="grid gap-10 md:grid-cols-[1.15fr_0.7fr_1fr]">
           <div>

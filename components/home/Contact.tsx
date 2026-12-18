@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { hireEmailHref, profile, type SocialKey } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
+import { BerserkMark } from "@/components/ui/BerserkMark";
 import {
   IconArrowUpRight,
   IconBraces,
@@ -31,6 +32,10 @@ export function Contact() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-72 -left-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(140,123,255,0.16),rgba(110,139,255,0.05)_45%,transparent_68%)]"
+      />
+      <BerserkMark
+        placement="contact"
+        className="right-[-26px] top-[64px] h-[42vh] min-h-[260px] max-h-[400px] opacity-[0.10] sm:right-[6%] lg:left-[57%] lg:right-auto lg:top-1/2 lg:h-[64%] lg:min-h-[360px] lg:max-h-[540px] lg:-translate-x-1/2 lg:-translate-y-1/2"
       />
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
