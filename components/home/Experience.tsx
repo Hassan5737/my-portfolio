@@ -22,7 +22,7 @@ export function Experience() {
         />
 
         <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[0.62fr_0.38fr] lg:gap-16">
-          <div>
+          <div data-reveal>
             <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
               Experience
             </h3>
@@ -71,7 +71,7 @@ export function Experience() {
             </ol>
           </div>
 
-          <div className="space-y-10">
+          <div data-reveal data-reveal-delay="1" className="space-y-10">
             <div>
               <h3 className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-faint">
                 Education

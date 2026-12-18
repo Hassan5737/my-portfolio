@@ -6,6 +6,7 @@ import { siteUrl } from "@/lib/site";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { HireMeProvider } from "@/components/site/HireMe";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -113,6 +114,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${instrumentSerif.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-js')}}catch(e){}",
+          }}
+        />
+        <ScrollReveal />
         <a
           href="#main"
           className="sr-only z-50 bg-accent px-4 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

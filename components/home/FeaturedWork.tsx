@@ -23,6 +23,7 @@ export function FeaturedWork() {
           {featuredCaseStudies.map((study) => (
             <article
               key={study.slug}
+              data-reveal
               className="grid gap-8 border-t border-line py-12 first:border-t-0 first:pt-0 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:py-16 lg:first:pt-0"
             >
               <div className="flex min-w-0 flex-col items-start">
@@ -123,7 +124,7 @@ export function FeaturedWork() {
         </div>
 
         {frontendCaseStudy ? (
-          <div className="mt-2 border-t border-line pt-12 lg:pt-14">
+          <div data-reveal className="mt-2 border-t border-line pt-12 lg:pt-14">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-accent">

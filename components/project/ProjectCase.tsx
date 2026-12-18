@@ -51,6 +51,7 @@ function CaseSection({
     <section
       id={id}
       aria-label={label}
+      data-reveal
       className="scroll-mt-28 border-t border-line pt-10 lg:pt-12"
     >
       {wide ? (
@@ -254,7 +255,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
       </header>
 
       {/* Role + stack */}
-      <div className="border-b border-line bg-surface/40">
+      <div data-reveal className="border-b border-line bg-surface/40">
         <div className="mx-auto grid max-w-shell gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-14">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Role</p>
@@ -588,6 +589,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         {/* Close */}
         <section
           aria-label="Project links"
+          data-reveal
           className="grid gap-6 border-t border-line pt-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
         >
           <div>

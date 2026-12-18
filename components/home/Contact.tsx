@@ -35,7 +35,7 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 xl:gap-24">
-          <div>
+          <div data-reveal>
             <p className="eyebrow">07 — Contact</p>
             <h2
               id="contact-title"
@@ -91,7 +91,11 @@ export function Contact() {
             </ul>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-[430px] lg:justify-self-end">
+          <figure
+            data-reveal
+            data-reveal-delay="1"
+            className="relative mx-auto w-full max-w-[430px] lg:justify-self-end"
+          >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -left-12 -top-12 hidden select-none font-serif text-[170px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(241,239,255,0.10)] sm:block"

@@ -19,7 +19,7 @@ export function Writing() {
         />
 
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[0.72fr_0.28fr] lg:gap-16">
-          <ol className="border-t border-line">
+          <ol data-reveal className="border-t border-line">
             {articles.map((article) => (
               <li key={article.href} className="border-b border-line">
                 <a
@@ -56,7 +56,11 @@ export function Writing() {
             ))}
           </ol>
 
-          <aside className="h-fit border border-line bg-surface/50 p-6 lg:sticky lg:top-28">
+          <aside
+            data-reveal
+            data-reveal-delay="1"
+            className="h-fit border border-line bg-surface/50 p-6 lg:sticky lg:top-28"
+          >
             <IconMedium className="h-6 w-6 text-accent" />
             <p className="mt-5 font-serif text-[26px] leading-[1.15] text-ink">
               More notes land on Medium first.
