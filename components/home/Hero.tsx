@@ -16,10 +16,11 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-line">
       <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-70" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-48 -top-64 h-[820px] w-[820px] rounded-full bg-[radial-gradient(circle_at_center,rgba(140,123,255,0.20),rgba(110,139,255,0.06)_42%,transparent_68%)]"
-      />
+      <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 opacity-90">
+        <span className="aurora-blob aurora-blob-1" />
+        <span className="aurora-blob aurora-blob-2" />
+        <span className="aurora-blob aurora-blob-3" />
+      </div>
 
       <div className="relative mx-auto max-w-shell px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-12 lg:pt-14">
         <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 xl:gap-[72px]">
@@ -29,7 +30,8 @@ export function Hero() {
               id="hero-title"
               className="rise rise-1 mt-6 font-serif text-[50px] leading-[0.95] tracking-[-0.012em] sm:text-[72px] lg:text-[84px] xl:text-[98px]"
             >
-              {profile.heroLine.lead} <em className="italic text-accent">{profile.heroLine.accent}</em>
+              {profile.heroLine.lead}{" "}
+              <em className="shimmer-text italic">{profile.heroLine.accent}</em>
             </h1>
             <p className="rise rise-2 mt-6 max-w-[34em] text-[17px] leading-[1.65] text-muted sm:text-[19px]">
               <span className="text-ink">{profile.heroOpening}</span> {profile.heroSupport}

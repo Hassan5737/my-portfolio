@@ -72,6 +72,123 @@
   background-position: 0 24px;
 }
 
+.aurora {
+  overflow: hidden;
+  contain: paint;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: aurora-drift 46s ease-in-out infinite alternate;
+}
+
+.aurora-blob-1 {
+  top: -32%;
+  right: -12%;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(circle at 45% 45%, rgba(140, 123, 255, 0.22), transparent 62%);
+}
+
+.aurora-blob-2 {
+  bottom: -46%;
+  left: -18%;
+  width: 58vw;
+  height: 58vw;
+  background: radial-gradient(circle at 50% 50%, rgba(110, 139, 255, 0.16), transparent 66%);
+  animation-duration: 58s;
+  animation-delay: -14s;
+}
+
+.aurora-blob-3 {
+  top: 6%;
+  left: 34%;
+  width: 36vw;
+  height: 36vw;
+  background: radial-gradient(circle at 50% 50%, rgba(155, 216, 255, 0.1), transparent 66%);
+  animation-duration: 64s;
+  animation-delay: -26s;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(3%, -4%, 0) scale(1.04);
+  }
+}
+
+.shimmer-text {
+  background-image: linear-gradient(
+    100deg,
+    #8c7bff 0%,
+    #b9aeff 36%,
+    #9bd8ff 52%,
+    #8c7bff 74%,
+    #8c7bff 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 9s linear infinite;
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .shimmer-text {
+    background: none;
+    color: #8c7bff;
+  }
+}
+
+.btn-accent.shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-accent.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 62%
+  );
+  transform: translateX(-95%);
+  animation: sheen 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%,
+  58% {
+    transform: translateX(-95%);
+  }
+  76%,
+  100% {
+    transform: translateX(95%);
+  }
+}
+
 .hire-dialog {
   position: fixed;
   inset: 0;
@@ -154,5 +271,18 @@
   .rise {
     animation: none;
     transform: none;
+  }
+
+  .aurora-blob {
+    animation: none;
+  }
+
+  .shimmer-text {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  .btn-accent.shimmer::after {
+    display: none;
   }
 }

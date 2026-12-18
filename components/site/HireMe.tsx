@@ -283,7 +283,7 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
         onClick={openDialog}
         aria-haspopup="dialog"
         aria-controls="hire-dialog"
-        className={`btn-accent min-h-[60px] px-7 text-[15px] tracking-[0.18em] sm:px-9 sm:text-[16px] ${className}`}
+        className={`btn-accent shimmer min-h-[60px] px-7 text-[15px] tracking-[0.18em] sm:px-9 sm:text-[16px] ${className}`}
       >
         Hire me
         <IconArrowRight className="h-5 w-5" />
@@ -298,7 +298,7 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
         onClick={openDialog}
         aria-haspopup="dialog"
         aria-controls="hire-dialog"
-        className={`btn-accent min-h-[52px] px-7 text-[13px] tracking-[0.16em] ${className}`}
+        className={`btn-accent shimmer min-h-[52px] px-7 text-[13px] tracking-[0.16em] ${className}`}
       >
         Hire me
         <IconArrowRight className="h-4 w-4" />
@@ -312,7 +312,7 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
       onClick={openDialog}
       aria-haspopup="dialog"
       aria-controls="hire-dialog"
-      className={`btn-accent min-h-[44px] px-4 py-2 text-[11px] tracking-[0.16em] sm:px-5 sm:text-[12px] ${className}`}
+      className={`btn-accent shimmer min-h-[44px] px-4 py-2 text-[11px] tracking-[0.16em] sm:px-5 sm:text-[12px] ${className}`}
     >
       Hire me
     </button>
