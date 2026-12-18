@@ -13,52 +13,41 @@ export function About() {
   const { lead, skillGroups, closing } = profile.bio;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-24 py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-28 py-14 sm:py-16 lg:py-20">
+      <div className="shell">
         <SectionHeading
           id="about-title"
-          label="03 — About"
+          label="About"
           title={
             <>
-              How I work, in <em className="italic text-accent">my own words.</em>
+              How I work, in <span className="serif-accent">my own words.</span>
             </>
           }
           intro="The contracts lead the page. Behind them sit backend engineering, systems fundamentals and a lot of C++ — the full picture is below."
         />
 
-        <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16 xl:gap-20">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-14">
           <aside data-reveal className="lg:sticky lg:top-28 lg:self-start">
             <figure>
-              <div className="relative overflow-hidden rounded-[3px] border border-line bg-surface p-2.5">
-                <div className="relative aspect-[3/2] overflow-hidden bg-raised">
+              <div className="overflow-hidden rounded-[20px] border border-line bg-surface p-1.5">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-[15px] bg-raised">
                   <Image
                     src="/images/portrait-alt.webp"
                     alt="Hassan Ahmed Hassan in a white T-shirt, smiling and giving a thumbs up in an auditorium."
                     width={960}
                     height={640}
-                    sizes="(min-width: 1024px) 400px, 92vw"
-                    className="h-full w-full object-cover saturate-[0.88]"
+                    sizes="(min-width: 1024px) 380px, 92vw"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </div>
-              <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint">
-                <span>
-                  Fig. 02 — <span className="text-muted">off the clock</span>
-                </span>
-                <span>{profile.location}</span>
-              </figcaption>
             </figure>
 
-            <dl className="mt-6 border-t border-line">
+            <dl className="mt-6">
               {atAGlance.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid grid-cols-[92px_1fr] gap-4 border-b border-line-soft py-2.5"
-                >
-                  <dt className="font-mono text-[9.5px] uppercase leading-[1.7] tracking-[0.14em] text-faint">
-                    {row.label}
-                  </dt>
-                  <dd className="text-[14px] leading-[1.6] text-ink/90">{row.value}</dd>
+                <div key={row.label} className="grid grid-cols-[86px_1fr] gap-4 border-t border-line-soft py-3 last:border-b">
+                  <dt className="font-mono text-[11px] leading-[1.8] text-faint">{row.label}</dt>
+                  <dd className="text-[13.5px] leading-[1.6] text-ink">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -71,8 +60,8 @@ export function About() {
                   key={paragraph.slice(0, 32)}
                   className={
                     index === 0
-                      ? "font-serif text-[25px] leading-[1.28] text-ink sm:text-[30px] sm:leading-[1.26]"
-                      : "max-w-[44em] text-[16px] leading-[1.75] text-muted"
+                      ? "text-[19px] leading-[1.6] text-ink sm:text-[21px]"
+                      : "max-w-[44em] text-[15.5px] leading-[1.78] text-muted"
                   }
                 >
                   {paragraph}
@@ -80,31 +69,21 @@ export function About() {
               ))}
             </div>
 
-            <div className="mt-9 border-t border-line pt-6">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-accent">
-                Skills, grouped
-              </p>
-              <div className="mt-5 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-                {skillGroups.map((group, index) => (
-                  <div
-                    key={group.title}
-                    className="bg-bg p-5 transition-colors duration-300 hover:bg-surface sm:p-6"
-                  >
-                    <span className="font-serif text-[26px] leading-none text-accent">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-3 font-serif text-[23px] leading-tight text-ink">
-                      {group.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[1.7] text-muted">{group.body}</p>
+            <div className="mt-10">
+              <p className="label">Skills, grouped</p>
+              <div className="mt-4 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-3">
+                {skillGroups.map((group) => (
+                  <div key={group.title} className="bg-surface p-5">
+                    <h3 className="text-[15px] font-medium leading-snug text-ink">{group.title}</h3>
+                    <p className="mt-2 text-[13.5px] leading-[1.72] text-muted">{group.body}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 space-y-4 border-t border-line pt-6">
+            <div className="mt-8 space-y-3">
               {closing.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)} className="max-w-[44em] text-[16px] leading-[1.75] text-ink/85">
+                <p key={paragraph.slice(0, 32)} className="max-w-[44em] text-[15.5px] leading-[1.78] text-muted">
                   {paragraph}
                 </p>
               ))}

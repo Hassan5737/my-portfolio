@@ -8,13 +8,13 @@ Live: [my-portfolio-dun-delta-91.vercel.app](https://my-portfolio-dun-delta-91.v
 
 ## Highlights
 
-- **Design system** — dark-only editorial "Ledger" layout on a deep blue-violet palette: near-black `#07060D` base, slightly lifted surfaces, soft violet-white text, violet `#8C7BFF` accent, blue-lavender `#6E8BFF` and a rare `#9BD8FF` light blue. Instrument Serif / Instrument Sans / JetBrains Mono, hairline rules, thin masked gradient borders and soft violet hover glows. All text colours meet WCAG AA contrast.
-- **Motion** — a very slow CSS aurora behind the hero, a gentle gradient shimmer on the accent word and HIRE ME buttons, and one-time scroll reveals driven by a tiny `requestAnimationFrame` listener — no animation library. Every animation is transform/opacity based and stops under `prefers-reduced-motion`.
+- **Design system** — paper-and-ink layout in three colours: warm paper `#F4F2EC`, near-black ink `#15150F` and one seal-red accent `#A53F28` used sparingly. Outfit for display, Geist for text, Geist Mono for small technical labels, Instrument Serif italic only for the accent word in a heading. Liquid-glass navigation and dialog, soft 20px surfaces, no gradient text and no decorative borders. Full light and dark themes driven by CSS custom properties, both checked for WCAG AA text contrast.
+- **Motion** — one deliberate motion moment: the theme switch reveals the other theme in a circle that grows from the toggle, using the View Transitions API. Everything else is a short transform/opacity reveal driven by a small `requestAnimationFrame` listener and one CSS entrance on the hero — no animation library. Every animation stops under `prefers-reduced-motion`.
 - **Case studies** — four static pages at `/projects/[slug]`: CrowdFund, Three Key Vault, English Auction and Token Vesting. Every page covers problem and approach, real screenshots, an architecture diagram, decisions and trade-offs, security notes, test results, limitations, next steps and one code excerpt.
 - **HIRE ME dialog** — a native `<dialog>` with focus trap, Escape-to-close, focus return, prefilled `mailto:` subject and a copy-email button with a live status message. Reachable from the navigation at all times and from the hero, contact section and case-study footers.
 - **Truthful content** — all project facts, test counts, coverage figures and limitations live in typed data files and match the repositories. Coverage is never presented as a security audit.
 - **Performance and SEO** — static rendering, minimal client JavaScript, AVIF/WebP images, metadata and per-case Open Graph tags, generated OG image, JSON-LD `Person`, sitemap, robots and SVG favicon.
-- **Accessibility** — semantic landmarks, skip link, keyboard-operable navigation and dialog, visible focus rings, descriptive alt text and `prefers-reduced-motion` support.
+- **Accessibility** — semantic landmarks, skip link, keyboard-operable navigation and dialog, visible focus rings, descriptive alt text, AA text contrast in both themes and `prefers-reduced-motion` support.
 - **Security headers** — Content Security Policy, HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` configured in `next.config.ts`. External links use `rel="noopener noreferrer"`.
 
 ## Tech stack
@@ -24,7 +24,7 @@ Live: [my-portfolio-dun-delta-91.vercel.app](https://my-portfolio-dun-delta-91.v
 | Framework | Next.js 15 (App Router) |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS 3 with CSS custom properties |
-| Fonts | `next/font` self-hosted Google Fonts |
+| Fonts | `next/font` self-hosted Google Fonts (Outfit, Geist, Geist Mono, Instrument Serif) |
 | Images | `next/image` with `sharp` |
 | Hosting | Vercel |
 
