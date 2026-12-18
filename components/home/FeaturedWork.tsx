@@ -6,7 +6,7 @@ import { IconArrowRight, IconArrowUpRight } from "@/components/ui/icons";
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-24 py-20 sm:py-24 lg:py-28">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-24 py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-shell px-5 sm:px-8 lg:px-14">
         <SectionHeading
           id="work-title"
@@ -19,12 +19,12 @@ export function FeaturedWork() {
           intro="Four blockchain builds, each with a live demo on Ethereum Sepolia, verified source and a case study covering the decisions, the tests and the limits — not just the happy path."
         />
 
-        <div className="mt-12 lg:mt-16">
+        <div className="mt-10 lg:mt-12">
           {featuredCaseStudies.map((study) => (
             <article
               key={study.slug}
               data-reveal
-              className="grid gap-8 border-t border-line py-12 first:border-t-0 first:pt-0 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:py-16 lg:first:pt-0"
+              className="grid gap-6 border-t border-line py-9 first:border-t-0 first:pt-0 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:py-12 lg:first:pt-0"
             >
               <div className="flex min-w-0 flex-col items-start">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em]">
@@ -33,27 +33,27 @@ export function FeaturedWork() {
                   <span className="text-faint">{study.eyebrow}</span>
                 </p>
 
-                <h3 className="mt-5 font-serif text-[42px] leading-[0.98] tracking-[-0.01em] sm:text-[50px] lg:text-[54px]">
+                <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.01em] sm:text-[46px] lg:text-[50px]">
                   <Link href={`/projects/${study.slug}`} className="transition-colors hover:text-accent">
                     {study.name}
                   </Link>
                 </h3>
-                <p className="mt-4 max-w-[26em] font-serif text-[22px] italic leading-[1.3] text-ink/90">
+                <p className="mt-3 max-w-[26em] font-serif text-[20px] italic leading-[1.3] text-ink/90 sm:text-[22px]">
                   {study.tagline}
                 </p>
-                <p className="mt-4 max-w-[35em] text-[15px] leading-[1.75] text-muted">
+                <p className="mt-3 max-w-[35em] text-[14.5px] leading-[1.7] text-muted">
                   {study.summary}
                 </p>
 
-                <dl className="mt-7 grid w-full grid-cols-3 border-y border-line">
+                <dl className="mt-5 grid w-full grid-cols-3 border-y border-line">
                   {study.cardMetrics.map((metric, index) => (
                     <div
                       key={metric.label}
-                      className={`py-4 pr-3 ${index > 0 ? "border-l border-line pl-4" : ""}`}
+                      className={`py-3 pr-3 ${index > 0 ? "border-l border-line pl-4" : ""}`}
                     >
                       <dt className="sr-only">{metric.label}</dt>
                       <dd>
-                        <span className="block font-serif text-[25px] leading-none text-ink sm:text-[28px]">
+                        <span className="block font-serif text-[23px] leading-none text-ink sm:text-[27px]">
                           {metric.value}
                         </span>
                         <span className="mt-2 block font-mono text-[9px] uppercase leading-[1.5] tracking-[0.1em] text-faint">
@@ -64,11 +64,11 @@ export function FeaturedWork() {
                   ))}
                 </dl>
 
-                <p className="mt-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
+                <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
                   {study.stack.slice(0, 6).join(" · ")}
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3.5">
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3.5">
                   <Link
                     href={`/projects/${study.slug}`}
                     className="btn-accent min-h-[48px] px-5 text-[11.5px] tracking-[0.16em]"
@@ -110,7 +110,7 @@ export function FeaturedWork() {
                     className="transition duration-500 group-hover:border-accent/40 group-hover:shadow-[0_0_0_1px_rgba(140,123,255,0.22),0_34px_90px_-36px_rgba(140,123,255,0.6)]"
                     imageClassName="transition duration-700 ease-out group-hover:scale-[1.015]"
                   />
-                  <figcaption className="mt-3.5 flex items-start justify-between gap-6 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.13em] text-faint">
+                  <figcaption className="mt-2.5 flex items-start justify-between gap-6 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.13em] text-faint">
                     <span>
                       Fig. {study.index} — <span className="text-muted">{study.portfolio.caption}</span>
                     </span>

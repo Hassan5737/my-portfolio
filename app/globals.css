@@ -26,6 +26,10 @@
     outline: 2px solid #8c7bff;
     outline-offset: 3px;
   }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer components {
@@ -70,6 +74,36 @@
     rgba(198, 192, 255, 0.05) 71px 72px
   );
   background-position: 0 24px;
+}
+
+.berserk-mark {
+  background-color: #8c7bff;
+  -webkit-mask-image:
+    url("/berserk_symbol.png"),
+    radial-gradient(
+      ellipse 64% 58% at 50% 46%,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, 0.72) 68%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-position: center, center;
+  -webkit-mask-size: contain, 100% 100%;
+  mask-image:
+    url("/berserk_symbol.png"),
+    radial-gradient(
+      ellipse 64% 58% at 50% 46%,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, 0.72) 68%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+  mask-repeat: no-repeat, no-repeat;
+  mask-position: center, center;
+  mask-size: contain, 100% 100%;
 }
 
 html.reveal-js [data-reveal] {
