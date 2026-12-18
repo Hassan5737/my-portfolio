@@ -33,11 +33,11 @@ export function Hero() {
               </Link>
             </div>
 
-            <p className="rise rise-3 mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13.5px] text-muted">
-              <span aria-hidden="true" className="relative flex h-2 w-2">
-                <span className="absolute inset-0 rounded-full bg-accent opacity-30" />
-                <span className="relative m-auto h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
+            <p className="rise rise-3 mt-7 text-[13.5px] leading-relaxed text-muted">
+              <span
+                aria-hidden="true"
+                className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-accent align-middle"
+              />
               {profile.availability.join(" · ")}
             </p>
 
