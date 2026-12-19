@@ -9,8 +9,6 @@ import {
   IconLinkedIn,
   IconMail,
   IconMedium,
-  IconPen,
-  IconShield,
 } from "@/components/ui/icons";
 
 /**
@@ -19,8 +17,6 @@ import {
  */
 const sections = [
   { key: "work", label: "Work", href: "/#work", Icon: IconLayers },
-  { key: "security", label: "Security", href: "/#security", Icon: IconShield },
-  { key: "writing", label: "Writing", href: "/#writing", Icon: IconPen },
   { key: "contact", label: "Contact", href: "/#contact", Icon: IconMail },
 ];
 
