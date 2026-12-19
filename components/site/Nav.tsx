@@ -35,7 +35,7 @@ export function Nav() {
     <header
       className={`sticky top-0 z-50 pt-5 transition-transform duration-300 ${
         hidden ? "-translate-y-[130%]" : "translate-y-0"
-      }`}
+      } ${condensed ? "nav-veil" : ""}`}
     >
       <div className="shell flex items-start justify-between gap-3">
         <Link

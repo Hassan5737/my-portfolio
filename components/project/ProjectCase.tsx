@@ -1,26 +1,15 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { getCaseStudyNeighbours, type CaseStudy } from "@/data/projects";
-import { BrowserFrame, PhoneFrame } from "@/components/ui/Frames";
 import { ContractWalkthrough } from "@/components/project/ContractWalkthrough";
-import { HireMeButton } from "@/components/site/HireMe";
 import { IconArrowRight, IconArrowUpRight, IconCheck } from "@/components/ui/icons";
 
-function ExternalLink({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1.5 text-[13px] text-muted transition hover:text-accent ${className}`}
+      className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[13.5px] text-muted transition hover:text-accent"
     >
       {children}
       <IconArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -28,478 +17,138 @@ function ExternalLink({
   );
 }
 
-function CaseSection({
-  id,
-  label,
-  title,
-  children,
-  wide = false,
-}: {
-  id: string;
-  label?: string;
-  title: ReactNode;
-  children: ReactNode;
-  wide?: boolean;
-}) {
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-label={label} className="scroll-mt-28">
-      <div className={wide ? "" : "grid gap-6 lg:grid-cols-[0.32fr_0.68fr] lg:gap-14"}>
-        <header>
-          <h2 className="display max-w-[16em] text-[24px] leading-[1.12] sm:text-[28px]">
-            {title}
-          </h2>
-        </header>
-        <div className={wide ? "mt-8 min-w-0" : "min-w-0"}>{children}</div>
-      </div>
+    <section id={id} aria-label={title} className="scroll-mt-24">
+      <h2 className="display text-[24px] font-semibold leading-[32px] sm:text-[20px] sm:leading-[30px]">{title}</h2>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
 
-function SubLabel({ children }: { children: ReactNode }) {
-  return <h3 className="text-[15px] font-medium text-ink">{children}</h3>;
-}
-
 export function ProjectCase({ study }: { study: CaseStudy }) {
   const { previous, next } = getCaseStudyNeighbours(study.slug);
-  const galleryDesktop = study.screenshots.filter(
-    (shot) => shot.device === "desktop" && shot.src !== study.portfolio.home,
-  );
-  const mobileShots = study.screenshots.filter((shot) => shot.device === "mobile");
-  const totalDesktop = study.screenshots.filter((shot) => shot.device === "desktop").length;
 
   return (
-    <article className="pt-6 sm:pt-8">
-      <header className="shell pb-12 sm:pb-16">
-        <nav aria-label="Breadcrumb" className="text-[12px] text-faint">
-          <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <li>
-              <Link href="/" className="transition hover:text-accent">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/#work" className="transition hover:text-accent">
-                Work
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-muted" aria-current="page">
-              {study.name}
-            </li>
-          </ol>
-        </nav>
+    <article className="space-y-8 pb-10 pt-6">
+      <header className="shell">
+        <Link href="/#work" className="text-[13px] text-muted transition hover:text-accent">
+          Work
+        </Link>
+        <h1 className="display mt-3 text-[28px] font-semibold leading-[34px] sm:text-[32px] sm:leading-[38px]">
+          {study.name}
+        </h1>
+        <p className="mt-1 font-mono text-[11px] text-faint">{study.eyebrow}</p>
+        <p className="mt-3 max-w-[38em] text-[16px] leading-[24px] text-muted">{study.tagline}</p>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-14">
-          <div className="min-w-0">
-            <h1
-              id="case-title"
-              className="display mt-4 text-[42px] leading-[1.0] sm:text-[56px] lg:text-[62px]"
-            >
-              {study.name}
-            </h1>
-            <p className="mt-4 max-w-[26em] text-[18px] leading-[1.55] text-muted sm:text-[19px]">
-              {study.tagline}
-            </p>
-            <p className="mt-4 max-w-[40em] text-[15.5px] leading-[1.78] text-muted">{study.summary}</p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              {study.live ? (
-                <a
-                  href={study.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary h-11 px-4 text-[13.5px]"
-                >
-                  Live demo
-                  <IconArrowUpRight className="h-4 w-4" />
-                </a>
-              ) : null}
-              <a
-                href={study.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-glass h-11 px-4 text-[13.5px]"
-              >
-                Source code
-                <IconArrowUpRight className="h-4 w-4" />
-              </a>
-              {study.verified ? (
-                <a
-                  href={study.verified.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-glass h-11 px-4 text-[13.5px]"
-                >
-                  <IconCheck className="h-4 w-4 text-accent" />
-                  Verified contract
-                </a>
-              ) : null}
-            </div>
-
-            {study.address ? (
-              <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px]">
-                <span className="text-accent">Sepolia</span>
-                <span className="break-all text-faint">{study.address}</span>
-              </p>
-            ) : null}
-          </div>
-
-          <figure className="min-w-0">
-            <BrowserFrame
-              src={study.portfolio.home}
-              alt={study.portfolio.homeAlt}
-              url={study.live ?? study.source}
-              priority
-              sizes="(min-width: 1024px) 520px, 94vw"
-            />
-            <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-faint">
-              {study.portfolio.caption}
-            </figcaption>
-          </figure>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+          {study.live ? <ExternalLink href={study.live}>Live demo</ExternalLink> : null}
+          <ExternalLink href={study.source}>Source</ExternalLink>
+          {study.verified ? <ExternalLink href={study.verified.href}>{study.verified.label}</ExternalLink> : null}
+          {study.sourcify ? <ExternalLink href={study.sourcify.href}>{study.sourcify.label}</ExternalLink> : null}
         </div>
       </header>
 
-      <ContractWalkthrough study={study} />
-
-      <div className="shell pt-8">
-        <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <p className="max-w-[46em] text-[14.5px] leading-[1.75] text-ink">{study.role}</p>
-          <p className="max-w-[34em] text-[13.5px] leading-[1.8] text-muted">
-            {study.stack.join(" · ")}
-          </p>
-        </div>
+      <div className="shell">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={study.portfolio.home}
+          alt={study.portfolio.homeAlt}
+          width={study.portfolio.homeWidth}
+          height={study.portfolio.homeHeight}
+          className="w-full rounded-[12px]"
+        />
+        <p className="mt-2 text-[12.5px] leading-[18px] text-faint">{study.portfolio.caption}</p>
       </div>
 
-      <div className="shell space-y-12 py-10 sm:space-y-14 sm:py-12">
-        <CaseSection id="problem" label="Problem & approach" title={<>What it had to solve, and how it does.</>}>
-          <div>
-            <SubLabel>The problem</SubLabel>
-            <div className="mt-3 space-y-3.5">
-              {study.problem.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="max-w-[44em] text-[15px] leading-[1.8] text-muted">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+      <div className="shell">
+        <ContractWalkthrough study={study} />
+      </div>
 
-            <SubLabel>
-              <span className="mt-9 block">The approach</span>
-            </SubLabel>
-            <div className="mt-3 space-y-3.5">
-              {study.solution.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="max-w-[44em] text-[15px] leading-[1.8] text-ink">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </CaseSection>
-
-        <CaseSection
-          id="screenshots"
-          title={
-            <>
-              The product, on screen.
-            </>
-          }
-          wide
-        >
-          <div className={`grid gap-x-6 gap-y-9 ${galleryDesktop.length > 1 ? "lg:grid-cols-2" : ""}`}>
-            {galleryDesktop.map((shot) => (
-              <figure key={shot.src} className={`min-w-0 ${galleryDesktop.length === 1 ? "max-w-[860px]" : ""}`}>
-                <BrowserFrame
-                  src={shot.src}
-                  alt={shot.alt}
-                  url={study.live ?? study.source}
-                  sizes={
-                    galleryDesktop.length > 1
-                      ? "(min-width: 1024px) 520px, 94vw"
-                      : "(min-width: 1024px) 860px, 94vw"
-                  }
-                />
-                <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-faint">
-                  {shot.caption}
-                </figcaption>
-              </figure>
+      <div className="shell space-y-8">
+        <Section id="problem" title="The problem">
+          <div className="space-y-3">
+            {study.problem.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)} className="max-w-[40em] text-[16px] leading-[24px] text-muted">
+                {paragraph}
+              </p>
             ))}
           </div>
+        </Section>
 
-          {mobileShots.length > 0 ? (
-            <div className="mt-14 grid items-center gap-9 lg:grid-cols-[0.32fr_0.68fr] lg:gap-14">
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-                {mobileShots.map((shot) => (
-                  <figure key={shot.src}>
-                    <PhoneFrame src={shot.src} alt={shot.alt} />
-                    <figcaption className="mt-3 text-center font-mono text-[11px] text-faint">
-                      {shot.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              <div>
-                <h3 className="display mt-3 max-w-[16em] text-[24px] leading-[1.12] sm:text-[28px]">
-                  Every frame is a real screenshot.
-                </h3>
-                <p className="mt-4 max-w-[36em] text-[14.5px] leading-[1.8] text-muted">
-                  Desktop captures are taken at 1440&times;900. Phone captures are taken at
-                  390&times;844 at 2&times; pixel density. States are read-only, exactly as a
-                  visitor without a wallet sees them &mdash; no interface was staged and no
-                  on-chain value was invented. Images are only resized and compressed.
-                </p>
-                <p className="mt-3 max-w-[36em] text-[13.5px] leading-[1.75] text-faint">
-                  Wallet-connected states are not shown here yet; they will be added from real
-                  transactions only.
-                </p>
-              </div>
-            </div>
-          ) : null}
-        </CaseSection>
-
-        <CaseSection
-          id="architecture"
-          title={
-            <>
-              How the pieces connect.
-            </>
-          }
-          wide
-        >
-          <ol className="grid gap-3 lg:grid-cols-3 lg:gap-4">
-            {study.architecture.layers.map((layer) => (
-              <li key={layer.label} className="rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)]">
-                <p className="font-mono text-[11px] text-faint">{layer.label}</p>
-                <ul className="mt-3.5 space-y-2">
-                  {layer.items.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-[13.5px] leading-[1.6] text-muted">
-                      <span className="break-words">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
+        <Section id="built" title="What I built">
+          <div className="space-y-3">
+            {study.solution.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)} className="max-w-[40em] text-[16px] leading-[24px] text-muted">
+                {paragraph}
+              </p>
             ))}
-          </ol>
-          <p className="mt-5 max-w-[52em] border-l border-accent pl-4 text-[14px] leading-[1.78] text-muted">
-            {study.architecture.note}
-          </p>
-        </CaseSection>
+          </div>
+          <p className="mt-4 max-w-[40em] text-[14px] leading-[20px] text-ink">{study.role}</p>
+          <p className="mt-1 font-mono text-[11px] leading-relaxed text-faint">{study.stack.join(" · ")}</p>
+        </Section>
 
-        <CaseSection id="decisions" label="Decisions & trade-offs" title={<>The choices behind the code.</>}>
-          <ol>
+        <Section id="decisions" title="The decisions">
+          <ul className="space-y-4">
             {study.decisions.map((decision) => (
-              <li key={decision.title} className=" py-5 last:border-b">
-                <h3 className="text-[15px] font-medium leading-snug text-ink">{decision.title}</h3>
-                <p className="mt-2 max-w-[44em] text-[14.5px] leading-[1.8] text-muted">{decision.body}</p>
+              <li key={decision.title}>
+                <h3 className="text-[15px] font-medium leading-[22px] text-ink">{decision.title}</h3>
+                <p className="mt-1 max-w-[40em] text-[14px] leading-[21px] text-muted">{decision.body}</p>
               </li>
             ))}
-          </ol>
-        </CaseSection>
+          </ul>
+        </Section>
 
-        <CaseSection id="security" label="Security & tests" title={<>What the code guards against.</>}>
-          <div>
-            <SubLabel>Security decisions</SubLabel>
-            <ul className="mt-3">
-              {study.security.map((item) => (
-                <li
-                  key={item.slice(0, 44)}
-                  className="flex gap-3  py-3 text-[14.5px] leading-[1.75] text-ink last:border-b"
-                >
-                  <IconCheck className="mt-[4px] h-3.5 w-3.5 shrink-0 text-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+        <Section id="proof" title="The proof">
+          <ul className="space-y-2">
+            {study.tests.map((test) => (
+              <li key={test.name} className="grid gap-1 sm:grid-cols-[0.62fr_0.38fr] sm:gap-6">
+                <span className="flex items-start gap-2 text-[14px] leading-[21px] text-ink">
+                  <IconCheck className="mt-[3px] h-3.5 w-3.5 shrink-0 text-accent" />
+                  {test.name}
+                </span>
+                <span className="text-[14px] leading-[21px] text-muted">{test.result}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 max-w-[40em] text-[13px] leading-[20px] text-faint">{study.testNote}</p>
+          <ul className="mt-4 space-y-1.5">
+            {study.security.map((line) => (
+              <li key={line.slice(0, 32)} className="max-w-[40em] text-[14px] leading-[21px] text-muted">
+                {line}
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-            <SubLabel>
-              <span className="mt-9 block">Test results</span>
-            </SubLabel>
-            <ul className="mt-3">
-              {study.tests.map((test) => (
-                <li
-                  key={test.name}
-                  className="grid gap-1.5  py-4 last:border-b sm:grid-cols-[0.34fr_0.66fr] sm:gap-6"
-                >
-                  <div>
-                    <p className="font-mono text-[11px] text-faint">{test.name}</p>
-                    <p className="mt-1.5 font-display text-[18px] font-medium leading-tight text-ink">
-                      {test.result}
-                    </p>
-                  </div>
-                  <p className="max-w-[40em] text-[13.5px] leading-[1.75] text-muted sm:pt-0.5">
-                    {test.detail}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-5 flex gap-3 rounded-[14px] bg-surface p-4 text-[13.5px] leading-[1.75] text-ink">
-              <span>{study.testNote}</span>
-            </p>
-
-            {study.address ? (
-              <div className="mt-6 rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)]">
-                <p className="mt-2.5 break-all font-mono text-[12px] leading-relaxed text-ink">
-                  {study.address}
-                </p>
-                <div className="mt-3.5 flex flex-wrap gap-x-5 gap-y-2">
-                  {study.verified ? (
-                    <ExternalLink href={study.verified.href}>{study.verified.label}</ExternalLink>
-                  ) : null}
-                  {study.sourcify ? (
-                    <ExternalLink href={study.sourcify.href}>{study.sourcify.label}</ExternalLink>
-                  ) : null}
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </CaseSection>
-
-        <CaseSection id="limits" label="Limits & next steps" title={<>What it does not do yet.</>}>
-          <div className="grid gap-9 sm:grid-cols-2 sm:gap-8">
-            <div>
-              <SubLabel>Known limitations</SubLabel>
-              <ul className="mt-3">
-                {study.limitations.map((item) => (
-                  <li
-                    key={item.slice(0, 44)}
-                    className="flex gap-3  py-3 text-[14px] leading-[1.75] text-muted last:border-b"
-                  >
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <SubLabel>Next steps</SubLabel>
-              <ol className="mt-3">
-                {study.nextSteps.map((item, index) => (
-                  <li
-                    key={item.slice(0, 44)}
-                    className="flex gap-3  py-3 text-[14px] leading-[1.75] text-muted last:border-b"
-                  >
-                    <span className="shrink-0 font-mono text-[11px] leading-[1.9] text-accent">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </CaseSection>
-
-
-        <section
-          aria-label="Project links"
-         
-          className="grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
-        >
-          <div>
-            <p className="mt-3 max-w-[38em] text-[15px] leading-[1.75] text-muted">
-              Open the live demo on Sepolia, read the source on GitHub, or check the verified
-              contract yourself. Every link goes to the real deployment.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            {study.live ? (
-              <a
-                href={study.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary h-11 px-4 text-[13.5px]"
-              >
-                Live demo
-                <IconArrowUpRight className="h-4 w-4" />
-              </a>
-            ) : null}
-            <a
-              href={study.source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-glass h-11 px-4 text-[13.5px]"
-            >
-              Source code
-              <IconArrowUpRight className="h-4 w-4" />
-            </a>
-            {study.verified ? (
-              <a
-                href={study.verified.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-glass h-11 px-4 text-[13.5px]"
-              >
-                Verified contract
-                <IconCheck className="h-4 w-4 text-accent" />
-              </a>
-            ) : null}
-          </div>
-        </section>
+        <Section id="limits" title="What it does not do">
+          <ul className="space-y-1.5">
+            {study.limitations.map((line) => (
+              <li key={line.slice(0, 32)} className="max-w-[40em] text-[14px] leading-[21px] text-muted">
+                {line}
+              </li>
+            ))}
+          </ul>
+        </Section>
       </div>
 
-      <nav aria-label="More case studies" className="">
-        <div className="shell py-10">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {previous ? (
-              <Link
-                href={`/projects/${previous.slug}`}
-                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] transition hover:border-accent"
-              >
-                <span className="font-mono text-[11px] text-faint">← Previous</span>
-                <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
-                  {previous.name}
-                </span>
-                <span className="mt-1 block text-[13px] text-muted">{previous.eyebrow}</span>
-              </Link>
-            ) : (
-              <Link
-                href="/#work"
-                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] transition hover:border-accent"
-              >
-                <span className="font-mono text-[11px] text-faint">← Back to</span>
-                <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
-                  All work
-                </span>
-                <span className="mt-1 block text-[13px] text-muted">
-                  Featured contracts and the wider ledger.
-                </span>
-              </Link>
-            )}
-
-            {next ? (
-              <Link
-                href={`/projects/${next.slug}`}
-                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] text-left transition hover:border-accent sm:text-right"
-              >
-                <span className="font-mono text-[11px] text-faint">Next →</span>
-                <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
-                  {next.name}
-                </span>
-                <span className="mt-1 block text-[13px] text-muted">{next.eyebrow}</span>
-              </Link>
-            ) : (
-              <Link
-                href="/#contact"
-                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] text-left transition hover:border-accent sm:text-right"
-              >
-                <span className="font-mono text-[11px] text-faint">Next →</span>
-                <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
-                  Get in touch
-                </span>
-                <span className="mt-1 block text-[13px] text-muted">
-                  Open to full-time, freelance and remote work.
-                </span>
-              </Link>
-            )}
-          </div>
-
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/#work" className="inline-flex items-center gap-2 text-[14px] text-muted transition hover:text-accent">
-              All case studies
-              <IconArrowRight className="h-4 w-4" />
-            </Link>
-            <HireMeButton variant="inline" />
-          </div>
-        </div>
+      <nav className="shell flex items-center justify-between gap-4 pt-2" aria-label="More case studies">
+        {previous ? (
+          <Link href={`/projects/${previous.slug}`} className="text-[14px] text-muted transition hover:text-accent">
+            {previous.name}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link
+            href={`/projects/${next.slug}`}
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink transition hover:text-accent"
+          >
+            {next.name}
+            <IconArrowRight className="h-4 w-4" />
+          </Link>
+        ) : null}
       </nav>
     </article>
   );

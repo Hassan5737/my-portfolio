@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
   IconGitHub,
   IconLayers,
@@ -109,37 +110,38 @@ export function Dock() {
         ))}
       </nav>
 
-      <nav
-        aria-label="Sections and links"
-        className={`dock-glass fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-0.5 p-1.5 transition-transform duration-300 xl:hidden ${
-          tucked ? "translate-y-[150%]" : "translate-y-0"
+      <div
+        className={`fixed bottom-[18px] left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 transition-transform duration-300 xl:hidden ${
+          tucked ? "translate-y-[180%]" : "translate-y-0"
         }`}
       >
-        {sections.map(({ key, label, href, Icon }) => (
-          <Link
-            key={key}
-            href={href}
-            aria-label={label}
-            aria-current={active === key ? "true" : undefined}
-            className={`dock-item ${active === key ? "dock-item-active" : ""}`}
-          >
-            <Icon className="h-[18px] w-[18px]" />
-          </Link>
-        ))}
-        <span aria-hidden className="block h-4 w-1" />
-        {socials.map(({ key, label, href, Icon }) => (
-          <a
-            key={key}
-            href={href}
-            aria-label={label}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="dock-item"
-          >
-            <Icon className="h-[18px] w-[18px]" />
-          </a>
-        ))}
-      </nav>
+        <nav aria-label="Sections and links" className="dock-glass flex items-center gap-0.5 p-1">
+          {sections.map(({ key, label, href, Icon }) => (
+            <Link
+              key={key}
+              href={href}
+              aria-label={label}
+              aria-current={active === key ? "true" : undefined}
+              className={`dock-item ${active === key ? "dock-item-active" : ""}`}
+            >
+              <Icon className="h-[18px] w-[18px]" />
+            </Link>
+          ))}
+          {socials.map(({ key, label, href, Icon }) => (
+            <a
+              key={key}
+              href={href}
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="dock-item"
+            >
+              <Icon className="h-[18px] w-[18px]" />
+            </a>
+          ))}
+        </nav>
+        <ThemeToggle className="dock-glass dock-round" />
+      </div>
     </>
   );
 }
