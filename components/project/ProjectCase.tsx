@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { getCaseStudyNeighbours, type CaseStudy } from "@/data/projects";
 import { BrowserFrame, PhoneFrame } from "@/components/ui/Frames";
+import { ContractWalkthrough, SourceView } from "@/components/project/ContractWalkthrough";
 import { HireMeButton } from "@/components/site/HireMe";
 import { IconArrowRight, IconArrowUpRight, IconCheck } from "@/components/ui/icons";
 
@@ -172,6 +173,10 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           </figure>
         </div>
       </header>
+
+      <ContractWalkthrough study={study} />
+
+      <SourceView study={study} />
 
       <div data-reveal className="border-y border-line-soft">
         <div className="shell grid gap-7 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
