@@ -46,7 +46,7 @@ export function FeaturedWork() {
                 <span className="font-mono text-[11px] text-faint">{study.eyebrow}</span>
               </div>
 
-              <p className="mt-1 text-[14px] leading-[20px] text-muted">{study.tagline}</p>
+              <p className="mt-1 max-w-[52em] text-[14px] leading-[20px] text-muted">{study.tagline}</p>
 
               <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link
