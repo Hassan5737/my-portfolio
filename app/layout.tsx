@@ -100,8 +100,8 @@ const personJsonLd = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#101010" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0f" },
   ],
   colorScheme: "light dark",
   width: "device-width",
