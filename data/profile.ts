@@ -35,6 +35,7 @@ export interface Profile {
   location: string;
   email: string;
   heroLine: { lead: string; accent: string };
+  heroIntro: string[];
   heroOpening: string;
   heroSupport: string;
   availability: string[];
@@ -50,6 +51,11 @@ export const profile: Profile = {
   location: "Egypt",
   email: "hasanhazem2016@gmail.com",
   heroLine: { lead: "Contracts that keep their", accent: "word." },
+  heroIntro: [
+    "I'm Hassan, a software engineer from Egypt. I write Solidity contracts for Ethereum and the Go and PostgreSQL services behind them.",
+    "Most of my time goes on the parts that are easy to get wrong: what happens when funds move, who is allowed to call what, and what the tests actually prove. The work below runs on Ethereum's testnet with the source verified, so you can read it rather than take my word for it.",
+    "I started out teaching programming at Al-Tarooti Center, then two Digital Egypt Pioneers Program tracks and an ITI internship, and now freelance work for companies in Egypt and the Gulf, alongside a STEM education degree at Zagazig University.",
+  ],
   heroOpening:
     "I'm a Software Engineer focused on Backend Engineering and Blockchain & Web3.",
   heroSupport:
@@ -101,7 +107,6 @@ export const profile: Profile = {
   navLinks: [
     { label: "Work", href: "/#work" },
     { label: "Security", href: "/#security" },
-    { label: "About", href: "/#about" },
     { label: "Writing", href: "/#writing" },
   ],
   bio: {

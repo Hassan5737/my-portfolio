@@ -5,7 +5,7 @@ export function Activity() {
   return (
     <section aria-label="Activity" className="py-4">
       <div className="shell">
-        <div data-reveal>
+        <div>
           <GitHubStreak />
         </div>
       </div>

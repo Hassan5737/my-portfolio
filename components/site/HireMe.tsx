@@ -157,7 +157,7 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
             type="button"
             onClick={closeDialog}
             aria-label="Close dialog"
-            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
+            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:border-accent hover:text-accent"
           >
             <IconClose className="h-4 w-4" />
           </button>
@@ -205,7 +205,7 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
             </p>
           </div>
 
-          <div className="mt-5 border-t border-line-soft pt-4">
+          <div className="mt-5  pt-4">
             <p className="label">Or reach me directly</p>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px]">
               {directLinks.map(({ label, href, Icon }) => (

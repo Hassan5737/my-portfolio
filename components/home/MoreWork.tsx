@@ -25,7 +25,7 @@ function ExternalText({ href, children }: { href: string; children: ReactNode })
 
 function MoreBlockchainRow({ project }: { project: MoreProject }) {
   return (
-    <article className="grid gap-4 border-t border-line-soft py-6 first:border-t-0 first:pt-0 sm:grid-cols-[0.42fr_0.58fr] sm:gap-8">
+    <article className="grid gap-4  py-6 first:pt-0 sm:grid-cols-[0.42fr_0.58fr] sm:gap-8">
       <div className="min-w-0">
         <h4 className="display text-[19px] leading-tight text-ink">{project.name}</h4>
         <p className="mt-1.5 max-w-[26em] text-[13.5px] leading-[1.6] text-muted">{project.tagline}</p>
@@ -42,7 +42,7 @@ function MoreBlockchainRow({ project }: { project: MoreProject }) {
       <div className="min-w-0">
         <p className="max-w-[42em] text-[13.5px] leading-[1.7] text-muted">{project.description}</p>
         {project.note ? (
-          <p className="mt-2.5 max-w-[42em] border-l border-accent pl-3 text-[12.5px] leading-[1.6] text-faint">
+          <p className="mt-2.5 max-w-[42em] text-[12.5px] leading-[1.6] text-faint">
             {project.note}
           </p>
         ) : null}
@@ -64,21 +64,15 @@ function MoreBlockchainRow({ project }: { project: MoreProject }) {
 
 export function MoreWork() {
   return (
-    <section id="more" aria-labelledby="more-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="more" aria-labelledby="more-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="more-title"
-          title={
-            <>
-              The wider ledger.
-            </>
-          }
-          intro="More Solidity builds, a team backend and the learning repositories behind the main work."
+          title="More work"
         />
 
         <div className="mt-8">
-          <h3 className="text-[16px] font-medium text-ink">More blockchain work</h3>
-          <div data-reveal className="mt-4">
+          <div className="mt-4">
             {moreBlockchainProjects.map((project) => (
               <MoreBlockchainRow key={project.repo} project={project} />
             ))}
@@ -86,8 +80,7 @@ export function MoreWork() {
         </div>
 
         <div
-          data-reveal
-          className="mt-10 grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-12"
+          className="mt-10 grid gap-6 lg:grid-cols-[0.36fr_0.64fr] lg:gap-12"
         >
           <div>
             <h3 className="display mt-3 text-[24px] leading-none text-ink">{backendProject.name}</h3>
@@ -125,7 +118,7 @@ export function MoreWork() {
                 {backendProject.evidence.map((point) => (
                   <li
                     key={point.slice(0, 40)}
-                    className="flex gap-3 border-t border-line-soft py-3 text-[13.5px] leading-[1.68] text-muted last:border-b"
+                    className="flex gap-3  py-3 text-[13.5px] leading-[1.68] text-muted"
                   >
                     <span>{point}</span>
                   </li>
@@ -138,11 +131,11 @@ export function MoreWork() {
           </div>
         </div>
 
-        <div data-reveal className="mt-6">
+        <div className="mt-6">
           <Disclosure summary="Learning & foundations" meta={`${learningItems.length} repositories`}>
             <ul className="grid sm:grid-cols-2 sm:gap-x-10">
               {learningItems.map((item) => (
-                <li key={item.href} className="min-w-0 border-t border-line-soft">
+                <li key={item.href} className="min-w-0 ">
                   <a
                     href={item.href}
                     target="_blank"

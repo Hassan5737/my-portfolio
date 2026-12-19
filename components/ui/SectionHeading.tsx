@@ -9,8 +9,8 @@ interface SectionHeadingProps {
 /** A plain title and one line of context. No kicker, no chip, no rule. */
 export function SectionHeading({ title, intro, id }: SectionHeadingProps) {
   return (
-    <header data-reveal className="max-w-[44em]">
-      <h2 id={id} className="display text-[27px] leading-[1.12] sm:text-[32px] lg:text-[34px]">
+    <header>
+      <h2 id={id} className="display text-[24px] font-semibold leading-[32px] sm:text-[20px] sm:leading-[30px]">
         {title}
       </h2>
       {intro ? (

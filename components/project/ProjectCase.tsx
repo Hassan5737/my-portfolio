@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { getCaseStudyNeighbours, type CaseStudy } from "@/data/projects";
 import { BrowserFrame, PhoneFrame } from "@/components/ui/Frames";
+import { ContractWalkthrough } from "@/components/project/ContractWalkthrough";
 import { HireMeButton } from "@/components/site/HireMe";
 import { IconArrowRight, IconArrowUpRight, IconCheck } from "@/components/ui/icons";
 
@@ -41,7 +42,7 @@ function CaseSection({
   wide?: boolean;
 }) {
   return (
-    <section id={id} aria-label={label} data-reveal className="scroll-mt-28">
+    <section id={id} aria-label={label} className="scroll-mt-28">
       <div className={wide ? "" : "grid gap-6 lg:grid-cols-[0.32fr_0.68fr] lg:gap-14"}>
         <header>
           <h2 className="display max-w-[16em] text-[24px] leading-[1.12] sm:text-[28px]">
@@ -69,7 +70,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
   return (
     <article className="pt-6 sm:pt-8">
       <header className="shell pb-12 sm:pb-16">
-        <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-faint">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-faint">
           <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <li>
               <Link href="/" className="transition hover:text-accent">
@@ -101,20 +102,6 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
               {study.tagline}
             </p>
             <p className="mt-4 max-w-[40em] text-[15.5px] leading-[1.78] text-muted">{study.summary}</p>
-
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-              {study.metrics.map((metric) => (
-                <div key={metric.label}>
-                  <dt className="sr-only">{metric.label}</dt>
-                  <dd>
-                    <span className="block font-display text-[24px] font-medium leading-none tracking-[-0.02em] text-ink">
-                      {metric.value}
-                    </span>
-                    <span className="mt-2 block text-[12px] leading-snug text-muted">{metric.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               {study.live ? (
@@ -173,24 +160,18 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         </div>
       </header>
 
-      <div data-reveal className="border-y border-line-soft">
-        <div className="shell grid gap-7 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <div>
-            <p className="mt-2.5 max-w-[46em] text-[14.5px] leading-[1.75] text-ink">{study.role}</p>
-          </div>
-          <div>
-            <ul className="mt-2.5 flex flex-wrap gap-1.5">
-              {study.stack.map((item) => (
-                <li key={item} className="chip">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <ContractWalkthrough study={study} />
+
+      <div className="shell pt-8">
+        <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <p className="max-w-[46em] text-[14.5px] leading-[1.75] text-ink">{study.role}</p>
+          <p className="max-w-[34em] text-[13.5px] leading-[1.8] text-muted">
+            {study.stack.join(" · ")}
+          </p>
         </div>
       </div>
 
-      <div className="shell space-y-16 py-14 sm:space-y-20 sm:py-16">
+      <div className="shell space-y-12 py-10 sm:space-y-14 sm:py-12">
         <CaseSection id="problem" label="Problem & approach" title={<>What it had to solve, and how it does.</>}>
           <div>
             <SubLabel>The problem</SubLabel>
@@ -306,7 +287,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         <CaseSection id="decisions" label="Decisions & trade-offs" title={<>The choices behind the code.</>}>
           <ol>
             {study.decisions.map((decision) => (
-              <li key={decision.title} className="border-t border-line-soft py-5 last:border-b">
+              <li key={decision.title} className=" py-5 last:border-b">
                 <h3 className="text-[15px] font-medium leading-snug text-ink">{decision.title}</h3>
                 <p className="mt-2 max-w-[44em] text-[14.5px] leading-[1.8] text-muted">{decision.body}</p>
               </li>
@@ -321,7 +302,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
               {study.security.map((item) => (
                 <li
                   key={item.slice(0, 44)}
-                  className="flex gap-3 border-t border-line-soft py-3 text-[14.5px] leading-[1.75] text-ink last:border-b"
+                  className="flex gap-3  py-3 text-[14.5px] leading-[1.75] text-ink last:border-b"
                 >
                   <IconCheck className="mt-[4px] h-3.5 w-3.5 shrink-0 text-accent" />
                   <span>{item}</span>
@@ -336,7 +317,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
               {study.tests.map((test) => (
                 <li
                   key={test.name}
-                  className="grid gap-1.5 border-t border-line-soft py-4 last:border-b sm:grid-cols-[0.34fr_0.66fr] sm:gap-6"
+                  className="grid gap-1.5  py-4 last:border-b sm:grid-cols-[0.34fr_0.66fr] sm:gap-6"
                 >
                   <div>
                     <p className="font-mono text-[11px] text-faint">{test.name}</p>
@@ -351,7 +332,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
               ))}
             </ul>
 
-            <p className="mt-5 flex gap-3 rounded-[14px] border border-line bg-surface p-4 text-[13.5px] leading-[1.75] text-ink">
+            <p className="mt-5 flex gap-3 rounded-[14px] bg-surface p-4 text-[13.5px] leading-[1.75] text-ink">
               <span>{study.testNote}</span>
             </p>
 
@@ -381,7 +362,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
                 {study.limitations.map((item) => (
                   <li
                     key={item.slice(0, 44)}
-                    className="flex gap-3 border-t border-line-soft py-3 text-[14px] leading-[1.75] text-muted last:border-b"
+                    className="flex gap-3  py-3 text-[14px] leading-[1.75] text-muted last:border-b"
                   >
                     <span>{item}</span>
                   </li>
@@ -394,7 +375,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
                 {study.nextSteps.map((item, index) => (
                   <li
                     key={item.slice(0, 44)}
-                    className="flex gap-3 border-t border-line-soft py-3 text-[14px] leading-[1.75] text-muted last:border-b"
+                    className="flex gap-3  py-3 text-[14px] leading-[1.75] text-muted last:border-b"
                   >
                     <span className="shrink-0 font-mono text-[11px] leading-[1.9] text-accent">
                       {String(index + 1).padStart(2, "0")}
@@ -407,38 +388,10 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           </div>
         </CaseSection>
 
-        <CaseSection
-          id="code"
-          title={
-            <>
-              One piece worth reading.
-            </>
-          }
-          wide
-        >
-          <figure className="code-panel overflow-hidden rounded-[18px]">
-            <figcaption className="flex flex-col gap-2 border-b px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6" style={{ borderColor: "var(--code-line)" }}>
-              <span className="font-mono text-[11.5px] text-accent">{study.excerpt.file}</span>
-              <span className="max-w-[42em] text-[12.5px] leading-[1.65] opacity-70 sm:text-right">
-                {study.excerpt.note}
-              </span>
-            </figcaption>
-            <div
-              role="region"
-              aria-label={`Code excerpt from ${study.excerpt.file}`}
-              tabIndex={0}
-              className="overflow-x-auto p-5 sm:p-6"
-            >
-              <pre className="font-mono text-[12px] leading-[1.85] sm:text-[12.5px]">
-                <code>{study.excerpt.code}</code>
-              </pre>
-            </div>
-          </figure>
-        </CaseSection>
 
         <section
           aria-label="Project links"
-          data-reveal
+         
           className="grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
         >
           <div>
@@ -483,7 +436,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         </section>
       </div>
 
-      <nav aria-label="More case studies" className="border-t border-line-soft">
+      <nav aria-label="More case studies" className="">
         <div className="shell py-10">
           <div className="grid gap-3 sm:grid-cols-2">
             {previous ? (

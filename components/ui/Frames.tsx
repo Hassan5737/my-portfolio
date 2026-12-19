@@ -24,8 +24,8 @@ export function BrowserFrame({
   imageClassName = "",
 }: BrowserFrameProps) {
   return (
-    <div className={`overflow-hidden rounded-[16px] border border-line bg-surface ${className}`}>
-      <div className="flex items-center justify-between gap-3 border-b border-line-soft px-3.5 py-2.5">
+    <div className={`overflow-hidden rounded-[16px] bg-surface ${className}`}>
+      <div className="flex items-center justify-between gap-3 -soft px-3.5 py-2.5">
         <span className="truncate font-mono text-[11px] text-faint">{displayHost(url)}</span>
         <span className="shrink-0 font-mono text-[10.5px] text-faint">live</span>
       </div>
@@ -58,9 +58,9 @@ export function PhoneFrame({
 }: PhoneFrameProps) {
   return (
     <div
-      className={`relative mx-auto w-full max-w-[240px] rounded-[30px] border border-line bg-surface p-1.5 shadow-[var(--shadow-card)] ${className}`}
+      className={`relative mx-auto w-full max-w-[240px] rounded-[30px] bg-surface p-1.5 shadow-[var(--shadow-card)] ${className}`}
     >
-      <div className="relative aspect-[780/1688] overflow-hidden rounded-[24px] border border-line-soft bg-raised">
+      <div className="relative aspect-[780/1688] overflow-hidden rounded-[24px]  bg-raised">
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
       </div>
     </div>

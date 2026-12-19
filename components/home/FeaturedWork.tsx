@@ -6,44 +6,37 @@ import { IconArrowRight, IconArrowUpRight } from "@/components/ui/icons";
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="work-title"
-          title={
-            <>
-              Contracts built to be inspected.
-            </>
-          }
-          intro="Four blockchain builds, each with a live demo on Ethereum Sepolia, verified source and a case study covering the decisions, the tests and the limits — not just the happy path."
+          title="Work"
         />
 
-        <div className="mt-9 grid gap-x-6 gap-y-14 sm:grid-cols-2">
+        <div className="mt-6 space-y-10">
           {featuredCaseStudies.map((study, index) => (
             <article
               key={study.slug}
-              data-reveal
-              data-reveal-delay={index % 2 === 0 ? undefined : "1"}
               className="group min-w-0"
             >
               <Link
                 href={`/projects/${study.slug}`}
-                className="block rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-card)]"
+                className="block overflow-hidden rounded-[16px] transition duration-300 hover:-translate-y-0.5"
                 aria-label={`${study.name} case study`}
               >
                 <BrowserFrame
                   src={study.portfolio.home}
                   alt={study.portfolio.homeAlt}
                   url={study.live ?? study.source}
-                  sizes="(min-width: 640px) 520px, 92vw"
+                  sizes="(min-width: 640px) 624px, 92vw"
                   className="border-line-soft"
                   imageClassName="transition duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </Link>
 
-              <div className="mt-5 px-0.5">
+              <div className="mt-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="display text-[23px] leading-tight">
+                  <h3 className="text-[16px] font-medium leading-[24px] text-ink">
                     <Link href={`/projects/${study.slug}`} className="transition hover:text-accent">
                       {study.name}
                     </Link>
@@ -51,32 +44,14 @@ export function FeaturedWork() {
                   <span className="font-mono text-[11px] text-faint">{study.eyebrow}</span>
                 </div>
 
-                <p className="mt-2 max-w-[34em] text-[15px] leading-[1.7] text-muted">
+                <p className="mt-1 text-[14px] leading-[20px] text-muted">
                   {study.tagline}
                 </p>
 
-                <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  {study.cardMetrics.map((metric) => (
-                    <div key={metric.label} className="flex items-baseline gap-1.5">
-                      <dt className="sr-only">{metric.label}</dt>
-                      <dd className="flex items-baseline gap-1.5">
-                        <span className="font-display text-[15px] font-medium text-ink">
-                          {metric.value}
-                        </span>
-                        <span className="text-[12.5px] text-faint">{metric.label}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <p className="mt-4 font-mono text-[11px] leading-relaxed text-faint">
-                  {study.stack.slice(0, 5).join(" · ")}
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
                   <Link
                     href={`/projects/${study.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink transition hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[14px] font-medium text-ink transition hover:text-accent"
                   >
                     Read the case study
                     <IconArrowRight className="h-4 w-4" />
@@ -85,7 +60,7 @@ export function FeaturedWork() {
                     href={study.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[13.5px] text-muted transition hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[13.5px] text-muted transition hover:text-accent"
                   >
                     Live demo
                     <IconArrowUpRight className="h-3.5 w-3.5" />
@@ -94,7 +69,7 @@ export function FeaturedWork() {
                     href={study.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[13.5px] text-muted transition hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[13.5px] text-muted transition hover:text-accent"
                   >
                     Source
                     <IconArrowUpRight className="h-3.5 w-3.5" />

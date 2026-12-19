@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { hireEmailHref, profile, type SocialKey } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   IconArrowUpRight,
   IconBraces,
@@ -22,26 +22,17 @@ const socialIcons: Record<SocialKey, typeof IconGitHub> = {
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24">
       <div className="shell">
-        <div
-          data-reveal
-          className="grid items-center gap-10 rounded-[24px] bg-surface shadow-[var(--shadow-soft)] p-7 sm:p-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:p-12"
-        >
-          <div className="min-w-0">
-            <h2
-              id="contact-title"
-              className="display mt-4 max-w-[10em] text-[34px] leading-[1.04] sm:text-[44px] lg:text-[48px]"
-            >
-              Let&rsquo;s build something reliable.
-            </h2>
-            <p className="mt-5 max-w-[32em] text-[15.5px] leading-[1.75] text-muted">
-              Open to any opportunity &mdash; full-time or freelance, remote or on-site in Egypt or
-              abroad, and ready to relocate. If you have a role, a contract to review or a backend
-              to build, my inbox is open.
-            </p>
+        <SectionHeading
+          id="contact-title"
+          title="Contact"
+          intro="Open to full-time or freelance work, remote or on-site, and ready to relocate."
+        />
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-3">
               <HireMeButton variant="inline" />
               <a
                 href={hireEmailHref("Project inquiry — via portfolio")}
@@ -51,8 +42,10 @@ export function Contact() {
                 {profile.email}
               </a>
             </div>
+          </div>
 
-            <ul className="mt-8 grid gap-2 sm:grid-cols-3">
+          <div className="min-w-0">
+            <ul className="grid gap-1">
               {profile.socials.map((social) => {
                 const Icon = socialIcons[social.key];
                 const external = social.key !== "email";
@@ -61,10 +54,10 @@ export function Contact() {
                     <a
                       href={social.href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-2.5 rounded-[12px] border border-line px-3 py-2.5 transition hover:border-accent"
+                      className="group flex items-center gap-2.5 rounded-[12px] px-1 py-2.5 transition hover:text-accent"
                     >
                       <Icon className="h-4 w-4 shrink-0 text-muted transition group-hover:text-accent" />
-                      <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink">{social.label}</span>
+                      <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink transition group-hover:text-accent">{social.label}</span>
                       {external ? (
                         <IconArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint transition group-hover:text-accent" />
                       ) : null}
@@ -73,26 +66,8 @@ export function Contact() {
                 );
               })}
             </ul>
+            <p className="mt-4 px-1 text-[13px] text-muted">{profile.location}</p>
           </div>
-
-          <figure className="relative mx-auto w-full max-w-[360px] lg:ml-auto lg:mr-0">
-            <div className="overflow-hidden rounded-[22px] border border-line bg-bg p-1.5">
-              <div className="relative aspect-[5/6] overflow-hidden rounded-[17px] bg-raised">
-                <Image
-                  src="/images/portrait-sea.webp"
-                  alt="Hassan Ahmed Hassan by the sea, wearing a black jacket and glasses."
-                  width={900}
-                  height={864}
-                  sizes="(min-width: 1024px) 360px, 88vw"
-                  className="h-full w-full object-cover object-[50%_35%]"
-                />
-              </div>
-            </div>
-            <figcaption className="mt-3 flex items-center justify-between gap-3 px-1 font-mono text-[11px] text-faint">
-              <span>{profile.name}</span>
-              <span>{profile.location}</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
