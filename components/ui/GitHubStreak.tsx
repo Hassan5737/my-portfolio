@@ -97,7 +97,7 @@ export function GitHubStreak({ className = "" }: { className?: string }) {
       <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-faint">
         <span className="text-ink">{total}</span> contributions in the last year
         <span aria-hidden="true"> · </span>
-        {contributionSummary.currentStreak}-day streak · longest {contributionSummary.longestStreak}
+        longest streak {contributionSummary.longestStreak} days
       </figcaption>
     </figure>
   );

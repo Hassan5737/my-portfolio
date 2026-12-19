@@ -23,8 +23,8 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
-      <div className="mx-auto flex w-full max-w-[1120px] items-start justify-between gap-3">
+    <header className="sticky top-0 z-50 pt-4">
+      <div className="shell flex items-start justify-between gap-3">
         <div className="flex items-center">
           <MobileNav condensed={condensed} />
         </div>
