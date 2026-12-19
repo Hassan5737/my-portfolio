@@ -318,3 +318,10 @@ html.theme-transition::view-transition-new(root) {
     color: var(--ink);
     background: color-mix(in srgb, var(--ink) 7%, transparent);
   }
+
+/* The bottom dock floats over the page on small screens; leave room for it. */
+@media (max-width: 1279px) {
+  body {
+    padding-bottom: 84px;
+  }
+}
