@@ -380,6 +380,11 @@ html.reveal-js [data-reveal].is-revealed {
   font-size: 11.2px;
   font-weight: 600;
   letter-spacing: 0.9px;
+  /* A whisper of the page colour behind the letters, so they hold on the photo. */
+  paint-order: stroke fill;
+  stroke: color-mix(in srgb, var(--bg) 62%, transparent);
+  stroke-width: 1.3px;
+  stroke-linejoin: round;
 }
 
 .seal-check {
