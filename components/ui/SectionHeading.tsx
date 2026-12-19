@@ -10,7 +10,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, intro, id }: SectionHeadingProps) {
   return (
     <header>
-      <h2 id={id} className="display text-[20px] font-semibold leading-[30px]">
+      <h2 id={id} className="display text-[24px] font-semibold leading-[32px] sm:text-[20px] sm:leading-[30px]">
         {title}
       </h2>
       {intro ? (

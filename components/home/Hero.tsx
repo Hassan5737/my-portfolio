@@ -30,8 +30,8 @@ export function Hero() {
               key={paragraph.slice(0, 24)}
               className={
                 index === 0
-                  ? "mt-4 text-[16px] leading-[24px] text-ink"
-                  : "mt-4 text-[16px] leading-[24px] text-muted"
+                  ? "mt-4 text-[14px] leading-[22px] text-ink sm:text-[16px] sm:leading-[24px]"
+                  : "mt-4 text-[14px] leading-[22px] text-muted sm:text-[16px] sm:leading-[24px]"
               }
             >
               {paragraph}
