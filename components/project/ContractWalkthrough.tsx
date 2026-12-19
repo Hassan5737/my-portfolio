@@ -345,8 +345,8 @@ export function ContractWalkthrough({ study }: { study: CaseStudy }) {
   return (
     <section aria-labelledby="walkthrough-title" className="scroll-mt-24 py-7 sm:py-9 lg:py-11">
       <div className="shell">
-        <h2 id="walkthrough-title" className="text-[clamp(1.5rem,3vw,2rem)] font-medium tracking-[-0.02em] text-ink">
-          Watch the money move.
+        <h2 id="walkthrough-title" className="display text-[24px] font-semibold leading-[32px] text-ink sm:text-[20px] sm:leading-[30px]">
+          How it works
         </h2>
         <p className="mt-3 max-w-[42em] text-[15px] leading-[1.75] text-muted">
           {study.name} in five moments: what enters, what the contract holds, what leaves, and who can move it.
