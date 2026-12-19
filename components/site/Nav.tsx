@@ -6,6 +6,7 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { IconMail } from "@/components/ui/icons";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 /**
  * Floating pieces, nothing behind them: the portrait and name on the left,
@@ -65,6 +66,7 @@ export function Nav() {
           <span className="whitespace-nowrap text-[12.5px] leading-none text-ink">
             {profile.name.split(" ").slice(0, 2).join(" ")}
           </span>
+          <BrandMark className="h-[18px] w-auto shrink-0 text-muted" />
         </Link>
 
         <div className="flex items-center gap-2">
