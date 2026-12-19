@@ -449,3 +449,14 @@ html.theme-transition::view-transition-new(root) {
     font-size: 12px;
   }
 }
+
+/* The mark in the footer: thin, cut into the paper rather than printed on it. */
+.engrave {
+  color: var(--muted);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+}
+
+html[data-theme="dark"] .engrave {
+  color: var(--faint);
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55));
+}
