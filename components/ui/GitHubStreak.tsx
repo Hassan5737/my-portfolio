@@ -41,7 +41,7 @@ export function GitHubStreak({ className = "" }: { className?: string }) {
       className={`max-w-[660px] ${className}`}
       aria-label={`GitHub activity for ${contributionSummary.login}: ${total} contributions in the last 12 months, current streak ${contributionSummary.currentStreak} days, longest ${contributionSummary.longestStreak} days`}
     >
-      <div className="-mx-6 px-6 sm:mx-0 sm:px-0">
+      <div>
       <div className="hidden min-w-0 gap-2 sm:flex sm:gap-2.5">
         <div
           aria-hidden="true"

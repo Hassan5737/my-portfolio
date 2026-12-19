@@ -351,7 +351,10 @@ html.theme-transition::view-transition-new(root) {
 
   @media (max-width: 639px) {
     .stack-card {
-      width: 132px;
+      /* Four fanned cards inside the phone's text column: the width follows
+         the screen so the stack never runs past the edge. Anything wider
+         makes the whole page pan sideways and drags the header with it. */
+      width: clamp(92px, 26vw, 132px);
     }
 
     .stack-card + .stack-card {
