@@ -47,7 +47,7 @@ export function MobileNav() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="glass fixed left-4 right-4 top-[84px] z-50 overflow-hidden rounded-[18px] p-2 sm:left-auto sm:right-6 sm:top-[92px] sm:w-[280px]"
+          className="glass-solid fixed left-4 right-4 top-[84px] z-50 overflow-hidden rounded-[18px] p-2 sm:left-auto sm:right-6 sm:top-[92px] sm:w-[280px]"
         >
           <ul>
             {[...profile.navLinks, { label: "Contact", href: "/#contact" }].map((link) => (
