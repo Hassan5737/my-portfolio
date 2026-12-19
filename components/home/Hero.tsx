@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
-import { HireMeButton } from "@/components/site/HireMe";
+import { IconArrowRight } from "@/components/ui/icons";
 
 /**
  * An intro, not a billboard: the availability chip, two paragraphs in Hassan's
- * own words, two ways in. No portrait, no job-title tag, no stat block.
+ * own words, one way in. No portrait, no job-title tag, no stat block.
  */
 const facts = [
   { label: "Based in", value: "Egypt" },
@@ -46,10 +46,13 @@ export function Hero() {
             ))}
           </dl>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <HireMeButton variant="hero" />
-            <Link href="#work" className="btn-glass group">
+          <div className="mt-10">
+            <Link
+              href="#work"
+              className="group inline-flex items-center gap-3 font-display text-[21px] font-medium leading-none tracking-[-0.02em] text-ink transition-colors duration-200 hover:text-accent sm:text-[23px]"
+            >
               See the work
+              <IconArrowRight className="h-[19px] w-[19px] text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-accent" />
             </Link>
           </div>
         </div>
