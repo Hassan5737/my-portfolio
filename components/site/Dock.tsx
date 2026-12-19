@@ -108,6 +108,8 @@ export function Dock() {
             <Icon className="h-[18px] w-[18px]" />
           </a>
         ))}
+        <span aria-hidden className="block h-2 w-full" />
+        <ThemeToggle className="dock-item" />
       </nav>
 
       <div
