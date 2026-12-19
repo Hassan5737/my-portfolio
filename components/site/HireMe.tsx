@@ -264,7 +264,6 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
       className={`btn-primary ${size} ${className}`}
     >
       Hire me
-      <IconArrowRight className="h-4 w-4" />
     </button>
   );
 }
