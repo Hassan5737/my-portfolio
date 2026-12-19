@@ -41,10 +41,11 @@ export function GitHubStreak({ className = "" }: { className?: string }) {
       className={`max-w-[660px] ${className}`}
       aria-label={`GitHub activity for ${contributionSummary.login}: ${total} contributions in the last 12 months, current streak ${contributionSummary.currentStreak} days, longest ${contributionSummary.longestStreak} days`}
     >
-      <div className="flex gap-2.5">
+      <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0">
+      <div className="flex min-w-[520px] gap-2.5 sm:min-w-0">
         <div
           aria-hidden="true"
-          className="grid w-7 shrink-0 grid-rows-7 gap-[3px] pb-[1px] pt-[19px] font-mono text-[9.5px] leading-none text-faint"
+          className="grid w-7 shrink-0 grid-rows-7 gap-[2px] sm:gap-[3px] pb-[1px] pt-[19px] font-mono text-[9.5px] leading-none text-faint"
           style={{ gridTemplateRows: "repeat(7, minmax(0, 1fr))" }}
         >
           <span />
@@ -71,7 +72,7 @@ export function GitHubStreak({ className = "" }: { className?: string }) {
 
           <div
             aria-hidden="true"
-            className="mt-1 grid gap-[3px]"
+            className="mt-1 grid gap-[2px] sm:gap-[3px]"
             style={{
               gridTemplateColumns: `repeat(${contributionWeeks.length}, minmax(0, 1fr))`,
               gridTemplateRows: "repeat(7, minmax(0, 1fr))",
@@ -92,6 +93,7 @@ export function GitHubStreak({ className = "" }: { className?: string }) {
             )}
           </div>
         </div>
+      </div>
       </div>
 
       <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-faint">
