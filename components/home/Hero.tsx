@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
-import { IconArrowDown } from "@/components/ui/icons";
 
 /**
  * An intro, not a billboard: the availability chip, two paragraphs in Hassan's
@@ -51,7 +50,6 @@ export function Hero() {
             <HireMeButton variant="hero" />
             <Link href="#work" className="btn-glass group">
               See the work
-              <IconArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
             </Link>
           </div>
         </div>
