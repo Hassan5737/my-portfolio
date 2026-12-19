@@ -22,19 +22,18 @@ const socialIcons: Record<SocialKey, typeof IconGitHub> = {
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 py-14 sm:py-16 lg:py-20">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <div
           data-reveal
-          className="grid items-center gap-10 rounded-[28px] border border-line bg-surface p-7 sm:p-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:p-12"
+          className="grid items-center gap-10 rounded-[24px] bg-surface shadow-[var(--shadow-soft)] p-7 sm:p-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:p-12"
         >
           <div className="min-w-0">
-            <p className="label">Contact</p>
             <h2
               id="contact-title"
               className="display mt-4 max-w-[10em] text-[34px] leading-[1.04] sm:text-[44px] lg:text-[48px]"
             >
-              Let&rsquo;s build something <span className="serif-accent">reliable.</span>
+              Let&rsquo;s build something reliable.
             </h2>
             <p className="mt-5 max-w-[32em] text-[15.5px] leading-[1.75] text-muted">
               Open to any opportunity &mdash; full-time or freelance, remote or on-site in Egypt or

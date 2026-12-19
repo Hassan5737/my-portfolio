@@ -27,10 +27,7 @@ export function BrowserFrame({
     <div className={`overflow-hidden rounded-[16px] border border-line bg-surface ${className}`}>
       <div className="flex items-center justify-between gap-3 border-b border-line-soft px-3.5 py-2.5">
         <span className="truncate font-mono text-[11px] text-faint">{displayHost(url)}</span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] text-faint">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-          live
-        </span>
+        <span className="shrink-0 font-mono text-[10.5px] text-faint">live</span>
       </div>
       <div className="relative aspect-[16/10] overflow-hidden bg-raised">
         <Image

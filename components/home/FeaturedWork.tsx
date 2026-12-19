@@ -6,20 +6,19 @@ import { IconArrowRight, IconArrowUpRight } from "@/components/ui/icons";
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-14 sm:py-16 lg:py-20">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="work-title"
-          label="Selected work"
           title={
             <>
-              Contracts built to be <span className="serif-accent">inspected.</span>
+              Contracts built to be inspected.
             </>
           }
           intro="Four blockchain builds, each with a live demo on Ethereum Sepolia, verified source and a case study covering the decisions, the tests and the limits — not just the happy path."
         />
 
-        <div className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2">
+        <div className="mt-9 grid gap-x-6 gap-y-14 sm:grid-cols-2">
           {featuredCaseStudies.map((study, index) => (
             <article
               key={study.slug}
@@ -29,7 +28,7 @@ export function FeaturedWork() {
             >
               <Link
                 href={`/projects/${study.slug}`}
-                className="block rounded-[22px] border border-line bg-surface p-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-card)]"
+                className="block rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-card)]"
                 aria-label={`${study.name} case study`}
               >
                 <BrowserFrame

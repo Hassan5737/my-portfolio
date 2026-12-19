@@ -64,20 +64,19 @@ function MoreBlockchainRow({ project }: { project: MoreProject }) {
 
 export function MoreWork() {
   return (
-    <section id="more" aria-labelledby="more-title" className="scroll-mt-28 py-14 sm:py-16 lg:py-20">
+    <section id="more" aria-labelledby="more-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="more-title"
-          label="More work"
           title={
             <>
-              The wider <span className="serif-accent">ledger.</span>
+              The wider ledger.
             </>
           }
           intro="More Solidity builds, a team backend and the learning repositories behind the main work."
         />
 
-        <div className="mt-11">
+        <div className="mt-8">
           <h3 className="text-[16px] font-medium text-ink">More blockchain work</h3>
           <div data-reveal className="mt-4">
             {moreBlockchainProjects.map((project) => (
@@ -88,10 +87,9 @@ export function MoreWork() {
 
         <div
           data-reveal
-          className="mt-10 grid gap-6 rounded-[22px] border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-12"
+          className="mt-10 grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-12"
         >
           <div>
-            <p className="label">Backend &amp; team</p>
             <h3 className="display mt-3 text-[24px] leading-none text-ink">{backendProject.name}</h3>
             <p className="mt-3 max-w-[24em] text-[13.5px] leading-[1.65] text-muted">
               {backendProject.eyebrow}
@@ -129,7 +127,6 @@ export function MoreWork() {
                     key={point.slice(0, 40)}
                     className="flex gap-3 border-t border-line-soft py-3 text-[13.5px] leading-[1.68] text-muted last:border-b"
                   >
-                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{point}</span>
                   </li>
                 ))}

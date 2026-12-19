@@ -13,20 +13,19 @@ export function About() {
   const { lead, skillGroups, closing } = profile.bio;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-28 py-14 sm:py-16 lg:py-20">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="about-title"
-          label="About"
           title={
             <>
-              How I work, in <span className="serif-accent">my own words.</span>
+              How I work, in my own words.
             </>
           }
           intro="The contracts lead the page. Behind them sit backend engineering, systems fundamentals and a lot of C++ — the full picture is below."
         />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-14">
+        <div className="mt-9 grid gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-14">
           <aside data-reveal className="lg:sticky lg:top-28 lg:self-start">
             <figure>
               <div className="overflow-hidden rounded-[20px] border border-line bg-surface p-1.5">
@@ -70,7 +69,6 @@ export function About() {
             </div>
 
             <div className="mt-10">
-              <p className="label">Skills, grouped</p>
               <div className="mt-4 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-3">
                 {skillGroups.map((group) => (
                   <div key={group.title} className="bg-surface p-5">

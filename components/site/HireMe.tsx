@@ -174,7 +174,6 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-faint">
             {profile.availability.map((item, index) => (
               <span key={item} className="inline-flex items-center gap-2">
-                {index > 0 ? <span aria-hidden="true" className="h-1 w-1 rounded-full bg-faint" /> : null}
                 {item}
               </span>
             ))}
