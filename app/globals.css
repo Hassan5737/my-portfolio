@@ -293,7 +293,7 @@ html.theme-transition::view-transition-new(root) {
   /* The floating dock: liquid glass with barely visible edges, no glow. */
   .dock-glass {
     border-radius: 20px;
-    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    background: color-mix(in srgb, #141418 86%, transparent);
     -webkit-backdrop-filter: blur(22px) saturate(150%);
     backdrop-filter: blur(22px) saturate(150%);
     box-shadow: 0 16px 40px -30px rgba(13, 13, 15, 0.45);
@@ -359,6 +359,23 @@ html.theme-transition::view-transition-new(root) {
     }
   }
 
+  /* Once the page moves, the header sits on a veil so nothing shows through. */
+  .nav-veil::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0 -22px;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 62%,
+      transparent 100%
+    );
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    z-index: -1;
+    pointer-events: none;
+  }
+
   .dock-item {
     display: inline-flex;
     height: 40px;
@@ -366,18 +383,27 @@ html.theme-transition::view-transition-new(root) {
     align-items: center;
     justify-content: center;
     border-radius: 13px;
-    color: var(--muted);
+    color: rgba(255, 255, 255, 0.6);
     transition: color 180ms ease, background-color 180ms ease;
   }
 
   .dock-item-active {
-    color: var(--ink);
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .dock-item:hover {
-    color: var(--ink);
-    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dock-round {
+    display: inline-flex;
+    height: 46px;
+    width: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
   }
 
 /* The bottom dock floats over the page on small screens; leave room for it. */
