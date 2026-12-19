@@ -25,7 +25,7 @@ function ExternalText({ href, children }: { href: string; children: ReactNode })
 
 function MoreBlockchainRow({ project }: { project: MoreProject }) {
   return (
-    <article className="grid gap-4 border-t border-line-soft py-6 first:border-t-0 first:pt-0 sm:grid-cols-[0.42fr_0.58fr] sm:gap-8">
+    <article className="grid gap-4  py-6 first:border-t-0 first:pt-0 sm:grid-cols-[0.42fr_0.58fr] sm:gap-8">
       <div className="min-w-0">
         <h4 className="display text-[19px] leading-tight text-ink">{project.name}</h4>
         <p className="mt-1.5 max-w-[26em] text-[13.5px] leading-[1.6] text-muted">{project.tagline}</p>
@@ -64,7 +64,7 @@ function MoreBlockchainRow({ project }: { project: MoreProject }) {
 
 export function MoreWork() {
   return (
-    <section id="more" aria-labelledby="more-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="more" aria-labelledby="more-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <SectionHeading
           id="more-title"
@@ -124,7 +124,7 @@ export function MoreWork() {
                 {backendProject.evidence.map((point) => (
                   <li
                     key={point.slice(0, 40)}
-                    className="flex gap-3 border-t border-line-soft py-3 text-[13.5px] leading-[1.68] text-muted last:border-b"
+                    className="flex gap-3  py-3 text-[13.5px] leading-[1.68] text-muted last:border-b"
                   >
                     <span>{point}</span>
                   </li>
@@ -141,7 +141,7 @@ export function MoreWork() {
           <Disclosure summary="Learning & foundations" meta={`${learningItems.length} repositories`}>
             <ul className="grid sm:grid-cols-2 sm:gap-x-10">
               {learningItems.map((item) => (
-                <li key={item.href} className="min-w-0 border-t border-line-soft">
+                <li key={item.href} className="min-w-0 ">
                   <a
                     href={item.href}
                     target="_blank"

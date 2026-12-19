@@ -5,293 +5,297 @@ import { contractSources } from "@/data/source";
 import type { CaseStudy } from "@/data/projects";
 
 /**
- * The contract's own state, moving as the reader scrolls: the real function
- * that fires, the lines it lives on in the repository, and the fields it
- * writes. Amounts are illustrative; the functions, line numbers, events and
- * test counts are read from the deployed repository snapshot.
+ * The contract's own state, moving as the reader scrolls: money entering the
+ * contract, the status flipping, and the balance leaving again. No code, no
+ * line numbers - the state is the visual. Amounts are illustrative and the
+ * panel says so; the states, fields and test count come from the repository.
  */
-interface Step {
-  fn: string;
-  caption: string;
-  status: string;
-  fields: [string, string][];
-  event: string;
+type Unit = "" | "HSN" | "ETH" | "USDC";
+
+interface Field {
+  label: string;
+  value: number;
+  unit: Unit;
 }
 
-const scripts: Record<string, { subject: string; steps: Step[] }> = {
+interface Step {
+  status: string;
+  caption: string;
+  fields: Field[];
+  log: string;
+}
+
+interface Script {
+  subject: string;
+  goal?: { value: number; unit: Unit; label: string };
+  steps: Step[];
+}
+
+const scripts: Record<string, Script> = {
   crowdfunding: {
-    subject: "Campaign 1 · 20,000 HSN goal · 30-day window",
+    subject: "Campaign 1 · 30-day window",
+    goal: { value: 20000, unit: "HSN", label: "Goal" },
     steps: [
       {
-        fn: "launch",
-        caption: "The creator opens a campaign and the contract stores the terms.",
         status: "Open",
+        caption: "The creator opens a campaign. Nothing has moved yet.",
         fields: [
-          ["Goal", "20,000 HSN"],
-          ["Pledged", "0 HSN"],
-          ["Deadline", "30 days out"],
-          ["Claimed", "false"],
+          { label: "Pledged", value: 0, unit: "HSN" },
+          { label: "Backers", value: 0, unit: "" },
+          { label: "Held by the contract", value: 0, unit: "HSN" },
+          { label: "Creator received", value: 0, unit: "HSN" },
         ],
-        event: "Launch(1, creator, 20000e18, startAt, endAt)",
+        log: "Campaign opened with a 20,000 HSN goal",
       },
       {
-        fn: "pledge",
-        caption: "A backer pledges. The tokens move into the contract, not to the creator.",
         status: "Open",
+        caption: "A first backer pledges. The money goes to the contract, not to the creator.",
         fields: [
-          ["Goal", "20,000 HSN"],
-          ["Pledged", "6,000 HSN"],
-          ["Backers", "1"],
-          ["Contract holds", "6,000 HSN"],
+          { label: "Pledged", value: 6000, unit: "HSN" },
+          { label: "Backers", value: 1, unit: "" },
+          { label: "Held by the contract", value: 6000, unit: "HSN" },
+          { label: "Creator received", value: 0, unit: "HSN" },
         ],
-        event: "Pledge(1, backer, 6000e18)",
+        log: "Backer 1 pledged 6,000 HSN",
       },
       {
-        fn: "pledge",
-        caption: "More pledges. The campaign is still short of its goal, so nothing can be claimed.",
         status: "Open",
+        caption: "More backers join. Still short of the goal, so nothing can be claimed.",
         fields: [
-          ["Goal", "20,000 HSN"],
-          ["Pledged", "15,000 HSN"],
-          ["Backers", "3"],
-          ["Contract holds", "15,000 HSN"],
+          { label: "Pledged", value: 15000, unit: "HSN" },
+          { label: "Backers", value: 3, unit: "" },
+          { label: "Held by the contract", value: 15000, unit: "HSN" },
+          { label: "Creator received", value: 0, unit: "HSN" },
         ],
-        event: "Pledge(1, backer, 5000e18)",
+        log: "Backers 2 and 3 pledged 9,000 HSN",
       },
       {
-        fn: "pledge",
-        caption: "The goal is crossed. The deadline still has to pass before any money moves.",
         status: "Funded",
+        caption: "The goal is crossed. The deadline still has to pass before any money moves.",
         fields: [
-          ["Goal", "20,000 HSN"],
-          ["Pledged", "22,000 HSN"],
-          ["Backers", "4"],
-          ["Contract holds", "22,000 HSN"],
+          { label: "Pledged", value: 22000, unit: "HSN" },
+          { label: "Backers", value: 4, unit: "" },
+          { label: "Held by the contract", value: 22000, unit: "HSN" },
+          { label: "Creator received", value: 0, unit: "HSN" },
         ],
-        event: "Pledge(1, backer, 7000e18)",
+        log: "Goal crossed with 22,000 HSN pledged",
       },
       {
-        fn: "claim",
-        caption: "After the deadline, the creator claims once. The flag makes a second claim impossible.",
         status: "Claimed",
+        caption: "After the deadline the creator claims once, and the contract empties.",
         fields: [
-          ["Pledged", "22,000 HSN"],
-          ["Claimed", "true"],
-          ["Contract holds", "0 HSN"],
-          ["Creator received", "22,000 HSN"],
+          { label: "Pledged", value: 22000, unit: "HSN" },
+          { label: "Backers", value: 4, unit: "" },
+          { label: "Held by the contract", value: 0, unit: "HSN" },
+          { label: "Creator received", value: 22000, unit: "HSN" },
         ],
-        event: "Claim(1)",
+        log: "Creator claimed 22,000 HSN",
       },
     ],
   },
   "three-key-vault": {
-    subject: "Escrow · buyer, seller, arbiter · 1.0 ETH held",
+    subject: "Escrow · buyer, seller and arbiter",
+    goal: { value: 1, unit: "ETH", label: "Held" },
     steps: [
       {
-        fn: "approveByBuyer",
-        caption: "The buyer confirms delivery. One approval is not enough to move the funds.",
-        status: "Buyer approved",
+        status: "Locked",
+        caption: "The buyer's money sits in the contract. Neither side can move it alone.",
         fields: [
-          ["Held", "1.0 ETH"],
-          ["Buyer approved", "true"],
-          ["Seller approved", "false"],
-          ["Dispute", "none"],
+          { label: "Held by the contract", value: 1, unit: "ETH" },
+          { label: "Buyer approved", value: 0, unit: "" },
+          { label: "Seller approved", value: 0, unit: "" },
+          { label: "Paid out", value: 0, unit: "ETH" },
         ],
-        event: "Approved(buyer)",
+        log: "Buyer funded the escrow with 1.0 ETH",
       },
       {
-        fn: "releaseIfAgreed",
-        caption: "Still locked: releaseIfAgreed() needs both sides before it will send anything.",
         status: "One of two",
+        caption: "The buyer confirms delivery. One approval is not enough.",
         fields: [
-          ["Held", "1.0 ETH"],
-          ["Buyer approved", "true"],
-          ["Seller approved", "false"],
-          ["Released", "false"],
+          { label: "Held by the contract", value: 1, unit: "ETH" },
+          { label: "Buyer approved", value: 1, unit: "" },
+          { label: "Seller approved", value: 0, unit: "" },
+          { label: "Paid out", value: 0, unit: "ETH" },
         ],
-        event: "— no release",
+        log: "Buyer approved",
       },
       {
-        fn: "approveBySeller",
-        caption: "The seller agrees. The next call releases to the seller.",
-        status: "Both approved",
+        status: "One of two",
+        caption: "The seller agrees. Both sides are in, so the next step releases the funds.",
         fields: [
-          ["Held", "1.0 ETH"],
-          ["Buyer approved", "true"],
-          ["Seller approved", "true"],
-          ["Released", "false"],
+          { label: "Held by the contract", value: 1, unit: "ETH" },
+          { label: "Buyer approved", value: 1, unit: "" },
+          { label: "Seller approved", value: 1, unit: "" },
+          { label: "Paid out", value: 0, unit: "ETH" },
         ],
-        event: "Approved(seller)",
+        log: "Seller approved",
       },
       {
-        fn: "releaseIfAgreed",
-        caption: "Both approvals present, so the escrow pays the seller and closes.",
         status: "Released",
+        caption: "Two approvals, one payout. The escrow closes and the contract holds nothing.",
         fields: [
-          ["Held", "0 ETH"],
-          ["Seller received", "1.0 ETH"],
-          ["Released", "true"],
-          ["Arbiter used", "no"],
+          { label: "Held by the contract", value: 0, unit: "ETH" },
+          { label: "Buyer approved", value: 1, unit: "" },
+          { label: "Seller approved", value: 1, unit: "" },
+          { label: "Paid out", value: 1, unit: "ETH" },
         ],
-        event: "Released(seller, 1.0 ETH)",
+        log: "Released 1.0 ETH to the seller",
       },
       {
-        fn: "resolveDispute",
-        caption: "The other path: a dispute hands the decision to the arbiter, who can pay either side once.",
-        status: "Resolved",
+        status: "Disputed",
+        caption: "The other path: a dispute hands the decision to the arbiter, who pays one side, once.",
         fields: [
-          ["Dispute", "raised"],
-          ["Arbiter decided", "for seller"],
-          ["Paid out", "1.0 ETH"],
-          ["Released", "true"],
+          { label: "Held by the contract", value: 0, unit: "ETH" },
+          { label: "Buyer approved", value: 0, unit: "" },
+          { label: "Seller approved", value: 1, unit: "" },
+          { label: "Paid out", value: 1, unit: "ETH" },
         ],
-        event: "DisputeResolved(seller, 1.0 ETH)",
+        log: "Arbiter resolved a dispute for the seller",
       },
     ],
   },
   "english-auction": {
     subject: "Auction · one NFT · seven-day clock",
+    goal: { value: 0.75, unit: "ETH", label: "Highest bid" },
     steps: [
       {
-        fn: "start",
-        caption: "The seller starts the clock. Bidding is only open while the window is running.",
         status: "Running",
+        caption: "The seller starts the clock with the NFT already in the contract.",
         fields: [
-          ["Item", "1 NFT in escrow"],
-          ["Highest bid", "0 ETH"],
-          ["Ends", "7 days out"],
-          ["Ended", "false"],
+          { label: "Highest bid", value: 0, unit: "ETH" },
+          { label: "Bidders", value: 0, unit: "" },
+          { label: "Held by the contract", value: 0, unit: "ETH" },
+          { label: "Owed back to bidders", value: 0, unit: "ETH" },
         ],
-        event: "Start()",
+        log: "Auction started, seven days on the clock",
       },
       {
-        fn: "bid",
-        caption: "A first bid enters. The contract holds it and remembers who sent it.",
         status: "Running",
+        caption: "A first bid enters and the contract holds it.",
         fields: [
-          ["Highest bid", "0.40 ETH"],
-          ["Highest bidder", "bidder A"],
-          ["Ends", "6 days out"],
-          ["Ended", "false"],
+          { label: "Highest bid", value: 0.4, unit: "ETH" },
+          { label: "Bidders", value: 1, unit: "" },
+          { label: "Held by the contract", value: 0.4, unit: "ETH" },
+          { label: "Owed back to bidders", value: 0, unit: "ETH" },
         ],
-        event: "Bid(bidderA, 0.40 ETH)",
+        log: "Bidder 1 bid 0.40 ETH",
       },
       {
-        fn: "bid",
-        caption: "A higher bid replaces the leader. The outbid amount stays claimable, not lost.",
         status: "Running",
+        caption: "A higher bid takes the lead. The outbid money stays claimable, never lost.",
         fields: [
-          ["Highest bid", "0.75 ETH"],
-          ["Highest bidder", "bidder B"],
-          ["Pending withdrawals", "0.40 ETH"],
-          ["Ended", "false"],
+          { label: "Highest bid", value: 0.75, unit: "ETH" },
+          { label: "Bidders", value: 2, unit: "" },
+          { label: "Held by the contract", value: 1.15, unit: "ETH" },
+          { label: "Owed back to bidders", value: 0.4, unit: "ETH" },
         ],
-        event: "Bid(bidderB, 0.75 ETH)",
+        log: "Bidder 2 bid 0.75 ETH",
       },
       {
-        fn: "withdraw",
-        caption: "The outbid account pulls its own money back with a pull payment, not a push.",
         status: "Running",
+        caption: "The outbid account pulls its own money back. The contract owes nothing.",
         fields: [
-          ["Highest bid", "0.75 ETH"],
-          ["Highest bidder", "bidder B"],
-          ["Pending withdrawals", "0 ETH"],
-          ["Ended", "false"],
+          { label: "Highest bid", value: 0.75, unit: "ETH" },
+          { label: "Bidders", value: 2, unit: "" },
+          { label: "Held by the contract", value: 0.75, unit: "ETH" },
+          { label: "Owed back to bidders", value: 0, unit: "ETH" },
         ],
-        event: "Withdraw(bidderA, 0.40 ETH)",
+        log: "Bidder 1 withdrew 0.40 ETH",
       },
       {
-        fn: "end",
-        caption: "After the clock, end() settles once: the NFT to the winner, the bid to the seller.",
         status: "Ended",
+        caption: "The clock runs out. The NFT goes to the winner, the bid to the seller, once.",
         fields: [
-          ["Winner", "bidder B"],
-          ["Paid", "0.75 ETH"],
-          ["Seller received", "0.75 ETH"],
-          ["Ended", "true"],
+          { label: "Highest bid", value: 0.75, unit: "ETH" },
+          { label: "Bidders", value: 2, unit: "" },
+          { label: "Held by the contract", value: 0, unit: "ETH" },
+          { label: "Owed back to bidders", value: 0, unit: "ETH" },
         ],
-        event: "End(bidderB, 0.75 ETH)",
+        log: "Winner took the NFT, seller received 0.75 ETH",
       },
     ],
   },
   "token-vesting": {
-    subject: "Vesting · 100 USDC over 12 months · 3-month cliff",
+    subject: "Vesting · 12 months · 3-month cliff",
+    goal: { value: 100, unit: "USDC", label: "Schedule" },
     steps: [
       {
-        fn: "release",
-        caption: "Before the cliff nothing is releasable, whatever the calendar says.",
         status: "Cliff",
+        caption: "Before the cliff nothing is releasable, whatever the calendar says.",
         fields: [
-          ["Schedule", "100 USDC / 12 months"],
-          ["Cliff", "3 months"],
-          ["Vested", "0 USDC"],
-          ["Released", "0 USDC"],
+          { label: "Vested", value: 0, unit: "USDC" },
+          { label: "Released", value: 0, unit: "USDC" },
+          { label: "Releasable now", value: 0, unit: "USDC" },
+          { label: "Held by the contract", value: 100, unit: "USDC" },
         ],
-        event: "— releasableAmount() returns 0",
+        log: "Schedule funded with 100 USDC",
       },
       {
-        fn: "releasableAmount",
-        caption: "Past the cliff the schedule is linear: vested minus what has already gone out.",
         status: "Vesting",
+        caption: "Past the cliff the schedule is linear, and anything unreleased is claimable.",
         fields: [
-          ["Vested", "25 USDC"],
-          ["Released", "0 USDC"],
-          ["Releasable", "25 USDC"],
-          ["Cliff", "passed"],
+          { label: "Vested", value: 25, unit: "USDC" },
+          { label: "Released", value: 0, unit: "USDC" },
+          { label: "Releasable now", value: 25, unit: "USDC" },
+          { label: "Held by the contract", value: 100, unit: "USDC" },
         ],
-        event: "— releasableAmount() returns 25e6",
+        log: "Three months passed, 25 USDC vested",
       },
       {
-        fn: "release",
-        caption: "Anyone can call release(); the tokens only ever go to the beneficiary.",
         status: "Released",
+        caption: "A release sends exactly what has vested to the beneficiary, and no more.",
         fields: [
-          ["Vested", "25 USDC"],
-          ["Released", "25 USDC"],
-          ["Releasable", "0 USDC"],
-          ["Beneficiary", "paid"],
+          { label: "Vested", value: 25, unit: "USDC" },
+          { label: "Released", value: 25, unit: "USDC" },
+          { label: "Releasable now", value: 0, unit: "USDC" },
+          { label: "Held by the contract", value: 75, unit: "USDC" },
         ],
-        event: "TokensReleased(beneficiary, 25e6)",
+        log: "Beneficiary released 25 USDC",
       },
       {
-        fn: "vestedAmount",
-        caption: "Twelve months in, the whole schedule has vested and the contract is empty.",
         status: "Complete",
+        caption: "Twelve months in, the whole schedule has vested and the contract is empty.",
         fields: [
-          ["Vested", "100 USDC"],
-          ["Released", "100 USDC"],
-          ["Releasable", "0 USDC"],
-          ["Contract holds", "0 USDC"],
+          { label: "Vested", value: 100, unit: "USDC" },
+          { label: "Released", value: 100, unit: "USDC" },
+          { label: "Releasable now", value: 0, unit: "USDC" },
+          { label: "Held by the contract", value: 0, unit: "USDC" },
         ],
-        event: "TokensReleased(beneficiary, 75e6)",
+        log: "Beneficiary released the final 75 USDC",
       },
     ],
   },
 };
 
-function useStepCount(sectionRef: React.RefObject<HTMLDivElement | null>, count: number) {
-  const [index, setIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
+const decimals: Record<Unit, number> = { "": 0, HSN: 0, ETH: 2, USDC: 0 };
+
+function format(value: number, unit: Unit) {
+  const digits = decimals[unit];
+  const text = value.toLocaleString("en-US", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+  return unit ? `${text} ${unit}` : text;
+}
+
+function useScrollProgress(sectionRef: React.RefObject<HTMLDivElement | null>, count: number) {
+  const [ratio, setRatio] = useState(0);
 
   useEffect(() => {
     const node = sectionRef.current;
     if (!node) return;
-
     let frame = 0;
     const measure = () => {
       frame = 0;
       const rect = node.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
       const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(travel, 1));
-      const ratio = travel > 0 ? scrolled / travel : 0;
-      setProgress(ratio);
-      setIndex(Math.min(count - 1, Math.floor(ratio * count)));
+      setRatio(travel > 0 ? scrolled / travel : 0);
     };
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(measure);
     };
-
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -302,171 +306,132 @@ function useStepCount(sectionRef: React.RefObject<HTMLDivElement | null>, count:
     };
   }, [sectionRef, count]);
 
-  return { index, progress };
+  return ratio;
 }
 
 export function ContractWalkthrough({ study }: { study: CaseStudy }) {
-  const source = contractSources[study.slug];
   const script = scripts[study.slug];
+  const source = contractSources[study.slug];
   const sectionRef = useRef<HTMLDivElement>(null);
-  const stepCount = script?.steps.length ?? 0;
-  const { index, progress } = useStepCount(sectionRef, Math.max(stepCount, 1));
+  const stepCount = script?.steps.length ?? 1;
+  const ratio = useScrollProgress(sectionRef, stepCount);
 
-  if (!source || !script) return null;
+  if (!script) return null;
 
-  const step = script.steps[Math.min(index, stepCount - 1)];
-  const fn = source.functions.find((entry) => entry.name === step.fn);
-  const start = fn ? Math.max(fn.line - 2, 1) : 1;
-  const excerpt = source.lines.slice(start - 1, start + 9);
-  const fileUrl = `https://github.com/${source.repo}/blob/${source.commit}/${source.path}#L${fn?.line ?? 1}`;
+  const position = Math.min(ratio * (stepCount - 1), stepCount - 1);
+  const index = Math.floor(position);
+  const blend = position - index;
+  const current = script.steps[index];
+  const next = script.steps[Math.min(index + 1, stepCount - 1)];
+  const status = blend > 0.55 && next.status !== current.status ? next.status : current.status;
+
+  const fields = current.fields.map((field, fieldIndex) => {
+    const target = next.fields[fieldIndex] ?? field;
+    const value = field.value + (target.value - field.value) * blend;
+    return { ...field, shown: format(value, field.unit) };
+  });
+
+  const logs = script.steps.slice(0, index + 1).map((step) => step.log);
+  const goal = script.goal;
+  const fill = goal
+    ? Math.min(
+        (current.fields[0].value + ((next.fields[0]?.value ?? 0) - current.fields[0].value) * blend) / goal.value,
+        1,
+      )
+    : 0;
+
+  const repoUrl = source ? `https://github.com/${source.repo}` : study.source;
 
   return (
-    <section aria-labelledby="walkthrough-title" className="scroll-mt-24 py-10 sm:py-12 lg:py-14">
+    <section aria-labelledby="walkthrough-title" className="scroll-mt-24 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <h2 id="walkthrough-title" className="text-[clamp(1.5rem,3vw,2rem)] font-medium tracking-[-0.02em] text-ink">
-          Follow the contract as it runs.
+          Watch the money move.
         </h2>
         <p className="mt-3 max-w-[42em] text-[15px] leading-[1.75] text-muted">
-          The same function calls that the test suite exercises, in order, with the fields they write. The code on the
-          right is {source.path} at commit {source.commit.slice(0, 7)}, not a drawing of it.
+          {study.name} in five moments: what enters, what the contract holds, what leaves, and who can move it.
         </p>
       </div>
 
-      <div ref={sectionRef} className="relative mt-8" style={{ height: `${stepCount * 70 + 40}vh` }}>
-        <div className="sticky top-0 flex min-h-[100svh] items-start pb-16 pt-24 sm:pt-28">
+      <div ref={sectionRef} className="relative mt-8" style={{ height: `${stepCount * 68 + 40}vh` }}>
+        <div className="sticky top-0 flex min-h-[100svh] items-start pb-14 pt-24 sm:pt-28">
           <div className="shell w-full">
-            <div className="grid gap-8 rounded-[20px] bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+            <div className="grid gap-8 rounded-[20px] bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
               <div>
-                <p className="text-[12px] text-faint">{script.subject}</p>
-                <div className="mt-4 flex items-baseline gap-3">
-                  <span className="text-[28px] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[32px]">
-                    {step.status}
-                  </span>
-                  <span className="text-[12px] text-faint">
-                    step {Math.min(index + 1, stepCount)} of {stepCount}
-                  </span>
-                </div>
-                <p className="mt-3 max-w-[34em] text-[14.5px] leading-[1.7] text-muted">{step.caption}</p>
+                <p className="text-[12.5px] text-faint">{script.subject}</p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
-                  {step.fields.map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="text-[12px] text-faint">{label}</dt>
-                      <dd className="mt-1 text-[15px] text-ink">{value}</dd>
+                <p className="mt-5 text-[26px] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[30px]">
+                  {status}
+                </p>
+
+                <p className="mt-3 max-w-[34em] text-[14.5px] leading-[1.7] text-muted">{current.caption}</p>
+
+                {goal ? (
+                  <div className="mt-7">
+                    <div className="flex items-baseline justify-between text-[12.5px] text-faint">
+                      <span>{goal.label}</span>
+                      <span>{format(goal.value, goal.unit)}</span>
+                    </div>
+                    <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-raised">
+                      <div
+                        className="h-full rounded-full bg-ink transition-[width] duration-200 ease-out"
+                        style={{ width: `${Math.max(fill * 100, 0)}%` }}
+                      />
+                    </div>
+                  </div>
+                ) : null}
+
+                <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5">
+                  {fields.map((field) => (
+                    <div key={field.label}>
+                      <dt className="text-[12px] text-faint">{field.label}</dt>
+                      <dd className="mt-1 text-[17px] tabular-nums text-ink">{field.shown}</dd>
                     </div>
                   ))}
                 </dl>
-
-                <p className="mt-6 border-t border-line-soft pt-4 font-mono text-[11.5px] leading-relaxed text-muted">
-                  {step.event}
-                </p>
               </div>
 
-              <div className="min-w-0">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-mono text-[11.5px] text-faint">
-                    {source.path}:{start}
-                  </span>
+              <div className="min-w-0 lg:pl-10">
+                <p className="text-[12px] text-faint">What has happened</p>
+                <ol className="mt-4 space-y-3">
+                  {logs.map((line, lineIndex) => (
+                    <li
+                      key={line}
+                      className="text-[14px] leading-[1.6] text-ink transition-opacity duration-300"
+                      style={{ opacity: lineIndex === logs.length - 1 ? 1 : 0.55 }}
+                    >
+                      {line}
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 text-[12px] leading-relaxed text-faint">
+                  {source
+                    ? `${source.testCount} tests cover these paths. Amounts are illustrative; the states and fields are the contract's own.`
+                    : "Amounts are illustrative."}{" "}
                   <a
-                    href={fileUrl}
+                    href={repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[12px] text-muted underline decoration-line underline-offset-4 transition hover:text-ink"
+                    className="underline decoration-line underline-offset-4 transition hover:text-muted"
                   >
-                    {step.fn}() on GitHub
+                    The contract on GitHub
                   </a>
-                </div>
-                <pre className="mt-3 overflow-x-auto rounded-[12px] bg-raised p-4 font-mono text-[11px] leading-[1.7] text-ink">
-                  <code>
-                    {excerpt.map((line, offset) => {
-                      const number = start + offset;
-                      const active = number === fn?.line;
-                      return (
-                        <span key={number} className={active ? "block bg-line-soft/60" : "block"}>
-                          <span className="mr-3 inline-block w-7 select-none text-right text-faint">{number}</span>
-                          {line}
-                        </span>
-                      );
-                    })}
-                  </code>
-                </pre>
-                <p className="mt-4 text-[12px] leading-relaxed text-faint">
-                  {source.testCount} test functions in {source.testPath}, counted from the repository. Amounts above are
-                  illustrative; the states, fields, function names and line numbers are the contract&apos;s own.
+                  .
                 </p>
               </div>
             </div>
 
             <div className="mt-6 flex gap-1.5" aria-hidden="true">
-              {script.steps.map((entry, position) => (
+              {script.steps.map((step, stepIndex) => (
                 <span
-                  key={`${entry.fn}-${position}`}
-                  className="h-[2px] flex-1 rounded-full"
-                  style={{
-                    background:
-                      position / Math.max(stepCount - 1, 1) <= progress || position <= index
-                        ? "var(--ink)"
-                        : "var(--line)",
-                  }}
+                  key={`${step.status}-${stepIndex}`}
+                  className="h-[2px] flex-1 rounded-full transition-colors duration-300"
+                  style={{ background: stepIndex <= position + 0.001 ? "var(--ink)" : "var(--line)" }}
                 />
               ))}
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function SourceView({ study }: { study: CaseStudy }) {
-  const source = contractSources[study.slug];
-  if (!source) return null;
-  const fileUrl = `https://github.com/${source.repo}/blob/${source.commit}/${source.path}`;
-
-  return (
-    <section aria-labelledby="source-title" className="scroll-mt-24 py-10 sm:py-12 lg:py-14">
-      <div className="shell">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="source-title" className="text-[clamp(1.5rem,3vw,2rem)] font-medium tracking-[-0.02em] text-ink">
-            The contract itself.
-          </h2>
-          <a
-            href={fileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[13px] text-muted underline decoration-line underline-offset-4 transition hover:text-ink"
-          >
-            {source.repo} · {source.commit.slice(0, 7)}
-          </a>
-        </div>
-        <p className="mt-3 max-w-[42em] text-[15px] leading-[1.75] text-muted">
-          {source.path}, all {source.lineCount} lines, as it is at that commit. No excerpting.
-        </p>
-
-        <details className="group mt-6 rounded-[16px] bg-surface shadow-[var(--shadow-soft)]">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-[13.5px] text-ink">
-            <span>
-              Read {source.path}
-              <span className="ml-2 text-[12px] text-faint">{source.lineCount} lines</span>
-            </span>
-            <span className="text-[12px] text-faint group-open:hidden">Open</span>
-            <span className="hidden text-[12px] text-faint group-open:inline">Close</span>
-          </summary>
-          <pre className="max-h-[520px] overflow-auto border-t border-line-soft p-5 font-mono text-[11px] leading-[1.7] text-ink">
-            <code>
-              {source.lines.map((line, index) => {
-                const number = index + 1;
-                const fn = source.functions.find((entry) => entry.line === number);
-                return (
-                  <span key={number} className={fn ? "block bg-line-soft/50" : "block"}>
-                    <span className="mr-3 inline-block w-8 select-none text-right text-faint">{number}</span>
-                    {line}
-                  </span>
-                );
-              })}
-            </code>
-          </pre>
-        </details>
       </div>
     </section>
   );

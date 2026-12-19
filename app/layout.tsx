@@ -4,6 +4,7 @@ import "./globals.css";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
 import { Nav } from "@/components/site/Nav";
+import { Dock } from "@/components/site/Dock";
 import { Footer } from "@/components/site/Footer";
 import { HireMeProvider } from "@/components/site/HireMe";
 
@@ -129,6 +130,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <HireMeProvider>
           <Nav />
+        <Dock />
           <main id="main" className="flex-1">
             {children}
           </main>

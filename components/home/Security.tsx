@@ -1,6 +1,5 @@
 import {
   evidenceGroups,
-  evidenceStats,
   limitations,
   malwareAnalysis,
 } from "@/data/security";
@@ -10,7 +9,7 @@ import { IconArrowUpRight } from "@/components/ui/icons";
 
 export function Security() {
   return (
-    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <SectionHeading
           id="security-title"
@@ -21,22 +20,6 @@ export function Security() {
           }
           intro="The safeguards the code actually shows, the failure paths the suites cover and the limits I will not hide."
         />
-
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
-          {evidenceStats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="block font-display text-[32px] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[38px]">
-                  {stat.value}
-                </span>
-                <span className="mt-2.5 block text-[12.5px] leading-snug text-muted">
-                  {stat.label}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
 
         <p className="mt-6 max-w-[58em] text-[13.5px] leading-[1.7] text-faint">
           <span className="text-muted">Tests and coverage are not a security audit.</span> Every
@@ -86,7 +69,7 @@ export function Security() {
 
                 <ul className="mt-4">
                   {group.items.map((item) => (
-                    <li key={item.title} className="border-t border-line-soft py-3.5">
+                    <li key={item.title} className=" py-3.5">
                       <h4 className="text-[14px] font-medium leading-snug text-ink">{item.title}</h4>
                       <p className="mt-1.5 text-[13.5px] leading-[1.7] text-muted">{item.body}</p>
                       {item.projects ? (
@@ -105,7 +88,7 @@ export function Security() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-6 border-t border-line-soft pt-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-14">
+          <div className="mt-10 grid gap-6  pt-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-14">
             <div>
               <h3 className="display mt-3 max-w-[13em] text-[22px] leading-[1.15]">
                 What these numbers do not prove.
@@ -119,7 +102,7 @@ export function Security() {
               {limitations.map((limitation) => (
                 <li
                   key={limitation}
-                  className="flex gap-3.5 border-t border-line-soft py-3.5 text-[13.5px] leading-[1.7] text-muted last:border-b"
+                  className="flex gap-3.5  py-3.5 text-[13.5px] leading-[1.7] text-muted last:border-b"
                 >
                   <span>{limitation}</span>
                 </li>

@@ -5,7 +5,7 @@ import { IconArrowUpRight, IconMedium } from "@/components/ui/icons";
 
 export function Writing() {
   return (
-    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <SectionHeading
           id="writing-title"
@@ -19,7 +19,7 @@ export function Writing() {
 
         <ol className="mt-8">
           {articles.map((article) => (
-            <li key={article.href} className="border-t border-line-soft last:border-b">
+            <li key={article.href} className=" last:border-b">
               <a
                 href={article.href}
                 target="_blank"

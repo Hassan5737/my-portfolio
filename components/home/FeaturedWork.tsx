@@ -6,7 +6,7 @@ import { IconArrowRight, IconArrowUpRight } from "@/components/ui/icons";
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <SectionHeading
           id="work-title"
@@ -51,24 +51,6 @@ export function FeaturedWork() {
 
                 <p className="mt-2 max-w-[34em] text-[15px] leading-[1.7] text-muted">
                   {study.tagline}
-                </p>
-
-                <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  {study.cardMetrics.map((metric) => (
-                    <div key={metric.label} className="flex items-baseline gap-1.5">
-                      <dt className="sr-only">{metric.label}</dt>
-                      <dd className="flex items-baseline gap-1.5">
-                        <span className="font-display text-[15px] font-medium text-ink">
-                          {metric.value}
-                        </span>
-                        <span className="text-[12.5px] text-faint">{metric.label}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <p className="mt-4 font-mono text-[11px] leading-relaxed text-faint">
-                  {study.stack.slice(0, 5).join(" · ")}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">

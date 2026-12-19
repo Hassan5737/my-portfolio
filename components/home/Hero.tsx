@@ -16,7 +16,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="display mt-7 text-[30px] leading-[1.16] sm:text-[36px] lg:text-[40px]"
+            className="display mt-7 text-[28px] leading-[1.18] sm:text-[33px] lg:text-[36px]"
           >
             {profile.heroLine.lead}{" "}
             <span className="accent-text">{profile.heroLine.accent}</span>
@@ -24,10 +24,6 @@ export function Hero() {
 
           <p className="mt-6 max-w-[42em] text-[17px] leading-[1.78] text-ink sm:text-[18.5px]">
             {profile.heroOpening} {profile.heroSupport}
-          </p>
-
-          <p className="mt-4 max-w-[44em] text-[15.5px] leading-[1.8] text-muted sm:text-[16.5px]">
-            {profile.bio.lead[1]}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

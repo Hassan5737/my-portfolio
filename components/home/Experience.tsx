@@ -4,7 +4,7 @@ import { IconArrowUpRight, IconCheck } from "@/components/ui/icons";
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <SectionHeading
           id="experience-title"
@@ -23,7 +23,7 @@ export function Experience() {
               {experience.map((item) => (
                 <li
                   key={`${item.role}-${item.org}`}
-                  className="grid gap-1.5 border-t border-line-soft py-5 sm:grid-cols-[0.32fr_0.68fr] sm:gap-6"
+                  className="grid gap-1.5  py-5 sm:grid-cols-[0.32fr_0.68fr] sm:gap-6"
                 >
                   <div>
                     <p className="font-mono text-[11px] leading-relaxed text-faint">{item.period}</p>

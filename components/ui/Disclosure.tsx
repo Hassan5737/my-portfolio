@@ -17,7 +17,7 @@ export function Disclosure({
 }: DisclosureProps) {
   return (
     <details className={`group ${className}`} open={defaultOpen}>
-      <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-[14px] border border-line px-4 py-3.5 transition hover:border-accent [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-[14px] px-4 py-3.5 transition hover:border-accent [&::-webkit-details-marker]:hidden">
         <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="text-[14.5px] font-medium text-ink">{summary}</span>
           {meta ? <span className="font-mono text-[11.5px] text-faint">{meta}</span> : null}

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { profile } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -13,7 +12,7 @@ export function About() {
   const { lead, skillGroups, closing } = profile.bio;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
       <div className="shell">
         <SectionHeading
           id="about-title"
@@ -25,28 +24,13 @@ export function About() {
           intro="The contracts lead the page. Behind them sit backend engineering, systems fundamentals and a lot of C++ — the full picture is below."
         />
 
-        <div className="mt-9 grid gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-14">
+        <div className="mt-9 grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-14">
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <figure>
-              <div className="overflow-hidden rounded-[20px] border border-line bg-surface p-1.5">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-[15px] bg-raised">
-                  <Image
-                    src="/images/portrait-alt.webp"
-                    alt="Hassan Ahmed Hassan in a white T-shirt, smiling and giving a thumbs up in an auditorium."
-                    width={960}
-                    height={640}
-                    sizes="(min-width: 1024px) 380px, 92vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
-            </figure>
-
-            <dl className="mt-6">
+            <dl className="space-y-5">
               {atAGlance.map((row) => (
-                <div key={row.label} className="grid grid-cols-[86px_1fr] gap-4 border-t border-line-soft py-3 last:border-b">
-                  <dt className="font-mono text-[11px] leading-[1.8] text-faint">{row.label}</dt>
-                  <dd className="text-[13.5px] leading-[1.6] text-ink">{row.value}</dd>
+                <div key={row.label}>
+                  <dt className="text-[12px] text-faint">{row.label}</dt>
+                  <dd className="mt-1 text-[14px] leading-[1.55] text-ink">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -69,7 +53,7 @@ export function About() {
             </div>
 
             <div className="mt-10">
-              <div className="mt-4 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-3">
+              <div className="mt-4 grid gap-px overflow-hidden rounded-[16px] bg-line md:grid-cols-3">
                 {skillGroups.map((group) => (
                   <div key={group.title} className="bg-surface p-5">
                     <h3 className="text-[15px] font-medium leading-snug text-ink">{group.title}</h3>
