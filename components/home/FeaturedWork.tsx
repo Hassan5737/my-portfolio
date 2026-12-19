@@ -6,16 +6,11 @@ import { IconArrowRight, IconArrowUpRight } from "@/components/ui/icons";
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="work-title"
-          title={
-            <>
-              Contracts built to be inspected.
-            </>
-          }
-          intro="Four blockchain builds, each with a live demo on Ethereum Sepolia, verified source and a case study covering the decisions, the tests and the limits — not just the happy path."
+          title="Work"
         />
 
         <div className="mt-9 grid gap-x-6 gap-y-14 sm:grid-cols-2">
@@ -26,7 +21,7 @@ export function FeaturedWork() {
             >
               <Link
                 href={`/projects/${study.slug}`}
-                className="block rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-card)]"
+                className="block overflow-hidden rounded-[16px] transition duration-300 hover:-translate-y-0.5"
                 aria-label={`${study.name} case study`}
               >
                 <BrowserFrame
@@ -56,7 +51,7 @@ export function FeaturedWork() {
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">
                   <Link
                     href={`/projects/${study.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink transition hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[14px] font-medium text-ink transition hover:text-accent"
                   >
                     Read the case study
                     <IconArrowRight className="h-4 w-4" />
@@ -65,7 +60,7 @@ export function FeaturedWork() {
                     href={study.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[13.5px] text-muted transition hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[13.5px] text-muted transition hover:text-accent"
                   >
                     Live demo
                     <IconArrowUpRight className="h-3.5 w-3.5" />
@@ -74,7 +69,7 @@ export function FeaturedWork() {
                     href={study.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[13.5px] text-muted transition hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[13.5px] text-muted transition hover:text-accent"
                   >
                     Source
                     <IconArrowUpRight className="h-3.5 w-3.5" />

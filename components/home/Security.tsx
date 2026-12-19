@@ -9,25 +9,16 @@ import { IconArrowUpRight } from "@/components/ui/icons";
 
 export function Security() {
   return (
-    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
+    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="security-title"
-          title={
-            <>
-              Trust is shown, not claimed.
-            </>
-          }
-          intro="The safeguards the code actually shows, the failure paths the suites cover and the limits I will not hide."
+          title="Security"
+          intro="Testnet and educational builds. Tests are not an audit."
         />
 
-        <p className="mt-6 max-w-[58em] text-[13.5px] leading-[1.7] text-faint">
-          <span className="text-muted">Tests and coverage are not a security audit.</span> Every
-          contract here is a testnet or educational build.
-        </p>
-
         <aside
-          className="mt-9 grid gap-7 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-12"
+          className="mt-8 grid gap-7 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-12"
         >
           <div>
             <h3 className="display mt-3 max-w-[26em] text-[22px] leading-[1.2] sm:text-[26px]">
@@ -37,7 +28,7 @@ export function Security() {
               {malwareAnalysis.summary}
             </p>
           </div>
-          <div className="flex flex-col items-start gap-4 lg:border-l lg:border-line-soft lg:pl-8">
+          <div className="flex flex-col items-start gap-4">
             <p className="max-w-[26em] text-[13.5px] leading-[1.7] text-muted">
               {malwareAnalysis.takeaway}
             </p>
@@ -55,8 +46,8 @@ export function Security() {
 
         <Disclosure
           className="mt-6"
-          summary="The evidence behind those numbers"
-          meta="Tests, failure paths and limitations"
+          summary="Evidence"
+          meta="Tests, failure paths and limits"
         >
           <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
             {evidenceGroups.map((group) => (
@@ -102,7 +93,7 @@ export function Security() {
               {limitations.map((limitation) => (
                 <li
                   key={limitation}
-                  className="flex gap-3.5  py-3.5 text-[13.5px] leading-[1.7] text-muted last:border-b"
+                  className="flex gap-3.5  py-3.5 text-[13.5px] leading-[1.7] text-muted"
                 >
                   <span>{limitation}</span>
                 </li>

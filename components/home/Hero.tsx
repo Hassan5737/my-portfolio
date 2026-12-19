@@ -16,14 +16,13 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="display mt-7 text-[28px] leading-[1.18] sm:text-[33px] lg:text-[36px]"
+            className="display mt-6 text-[30px] leading-[1.15] sm:text-[34px] lg:text-[38px]"
           >
-            {profile.heroLine.lead}{" "}
-            <span className="accent-text">{profile.heroLine.accent}</span>
+            {profile.name.split(" ").slice(0, 2).join(" ")}
           </h1>
 
-          <p className="mt-6 max-w-[42em] text-[17px] leading-[1.78] text-ink sm:text-[18.5px]">
-            {profile.heroOpening} {profile.heroSupport}
+          <p className="mt-4 max-w-[38em] text-[16px] leading-[1.7] text-muted sm:text-[17px]">
+            {profile.heroOpening}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

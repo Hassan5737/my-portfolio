@@ -5,21 +5,16 @@ import { IconArrowUpRight, IconMedium } from "@/components/ui/icons";
 
 export function Writing() {
   return (
-    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-28 py-7 sm:py-9 lg:py-11">
+    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="writing-title"
-          title={
-            <>
-              Notes from the build.
-            </>
-          }
-          intro="What I am learning in public — smart contract patterns, how wallets actually work and the first weeks of a deeper Web3 track."
+          title="Writing"
         />
 
         <ol className="mt-8">
           {articles.map((article) => (
-            <li key={article.href} className=" last:border-b">
+            <li key={article.href} className="">
               <a
                 href={article.href}
                 target="_blank"

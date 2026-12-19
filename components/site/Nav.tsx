@@ -69,7 +69,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle className="chip-icon !border-0" />
-          <Link href="/#contact" className="chip-glass" aria-label="Contact">
+          <Link href="/#contact" className="chip-glass min-h-[40px]" aria-label="Contact">
             <IconMail className="h-4 w-4 text-muted" />
             <span className="hidden sm:inline">Contact</span>
           </Link>
