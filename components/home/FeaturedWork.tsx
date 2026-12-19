@@ -6,14 +6,14 @@ import { IconArrowRight, IconArrowUpRight } from "@/components/ui/icons";
 
 export function FeaturedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="work-title"
           title="Work"
         />
 
-        <div className="mt-9 grid gap-x-6 gap-y-14 sm:grid-cols-2">
+        <div className="mt-6 space-y-10">
           {featuredCaseStudies.map((study, index) => (
             <article
               key={study.slug}
@@ -28,15 +28,15 @@ export function FeaturedWork() {
                   src={study.portfolio.home}
                   alt={study.portfolio.homeAlt}
                   url={study.live ?? study.source}
-                  sizes="(min-width: 640px) 520px, 92vw"
+                  sizes="(min-width: 640px) 624px, 92vw"
                   className="border-line-soft"
                   imageClassName="transition duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </Link>
 
-              <div className="mt-5 px-0.5">
+              <div className="mt-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="display text-[23px] leading-tight">
+                  <h3 className="text-[16px] font-medium leading-[24px] text-ink">
                     <Link href={`/projects/${study.slug}`} className="transition hover:text-accent">
                       {study.name}
                     </Link>
@@ -44,11 +44,11 @@ export function FeaturedWork() {
                   <span className="font-mono text-[11px] text-faint">{study.eyebrow}</span>
                 </div>
 
-                <p className="mt-2 max-w-[34em] text-[15px] leading-[1.7] text-muted">
+                <p className="mt-1 text-[14px] leading-[20px] text-muted">
                   {study.tagline}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
                   <Link
                     href={`/projects/${study.slug}`}
                     className="inline-flex min-h-[40px] items-center gap-1.5 py-1 text-[14px] font-medium text-ink transition hover:text-accent"

@@ -131,7 +131,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <HireMeProvider>
           <Nav />
         <Dock />
-          <main id="main" className="flex-1">
+          <main id="main" className="flex-1 space-y-8 pb-8">
             {children}
           </main>
           <Footer />

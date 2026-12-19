@@ -7,23 +7,45 @@ import { IconArrowDown } from "@/components/ui/icons";
  * An intro, not a billboard: the availability chip, two paragraphs in Hassan's
  * own words, two ways in. No portrait, no job-title tag, no stat block.
  */
+const facts = [
+  { label: "Based in", value: "Egypt" },
+  { label: "Focus", value: "Blockchain & Web3, with backend engineering" },
+  { label: "Core stack", value: "Solidity · Foundry · Ethereum · Go · PostgreSQL" },
+  { label: "Also", value: "Teaching, testing, and the systems behind the contracts" },
+];
+
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pb-6 pt-10 sm:pt-12 lg:pt-16">
+    <section aria-labelledby="hero-title" className="pt-6">
       <div className="shell">
-        <div className="max-w-[46em]">
-          <p className="text-[13px] text-muted">{profile.availability.join(" · ")}</p>
-
-          <h1
-            id="hero-title"
-            className="display mt-6 text-[30px] leading-[1.15] sm:text-[34px] lg:text-[38px]"
-          >
-            {profile.name.split(" ").slice(0, 2).join(" ")}
+        <div className="max-w-[42em]">
+          <h1 id="hero-title" className="sr-only">
+            {profile.name}
           </h1>
 
-          <p className="mt-4 max-w-[38em] text-[16px] leading-[1.7] text-muted sm:text-[17px]">
-            {profile.heroOpening}
-          </p>
+          <p className="text-[13px] text-muted">{profile.availability.join(" · ")}</p>
+
+          {profile.heroIntro.map((paragraph, index) => (
+            <p
+              key={paragraph.slice(0, 24)}
+              className={
+                index === 0
+                  ? "mt-4 text-[16px] leading-[24px] text-ink"
+                  : "mt-4 text-[16px] leading-[24px] text-muted"
+              }
+            >
+              {paragraph}
+            </p>
+          ))}
+
+          <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {facts.map((row) => (
+              <div key={row.label}>
+                <dt className="text-[12px] text-faint">{row.label}</dt>
+                <dd className="mt-0.5 text-[14px] leading-[20px] text-ink">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <HireMeButton variant="hero" />

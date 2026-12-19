@@ -4,7 +4,7 @@ import { IconArrowUpRight, IconCheck } from "@/components/ui/icons";
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="experience-title"

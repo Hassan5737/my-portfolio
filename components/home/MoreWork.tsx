@@ -64,7 +64,7 @@ function MoreBlockchainRow({ project }: { project: MoreProject }) {
 
 export function MoreWork() {
   return (
-    <section id="more" aria-labelledby="more-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
+    <section id="more" aria-labelledby="more-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="more-title"

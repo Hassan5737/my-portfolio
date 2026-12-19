@@ -9,7 +9,7 @@ import { IconArrowUpRight } from "@/components/ui/icons";
 
 export function Security() {
   return (
-    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
+    <section id="security" aria-labelledby="security-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="security-title"

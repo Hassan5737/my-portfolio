@@ -5,7 +5,7 @@ import { IconArrowUpRight, IconMedium } from "@/components/ui/icons";
 
 export function Writing() {
   return (
-    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
+    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="writing-title"

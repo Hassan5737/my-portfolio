@@ -22,7 +22,7 @@ const socialIcons: Record<SocialKey, typeof IconGitHub> = {
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 py-9 sm:py-11 lg:py-14">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24">
       <div className="shell">
         <SectionHeading
           id="contact-title"

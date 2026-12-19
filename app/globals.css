@@ -83,7 +83,7 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[880px] px-6 sm:px-7;
+    @apply mx-auto w-full max-w-[624px] px-4 sm:px-0;
   }
 
   .label {
@@ -307,7 +307,7 @@ html.theme-transition::view-transition-new(root) {
      880px wide with 28px of padding, and the strip keeps a 38px gap to it. */
   .dock-rail {
     left: auto;
-    right: max(16px, calc(50% + 450px));
+    right: max(16px, calc(50% + 350px));
   }
 
   .dock-link {
@@ -335,6 +335,11 @@ html.theme-transition::view-transition-new(root) {
     border-radius: 13px;
     color: var(--muted);
     transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .dock-item-active {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
 
   .dock-item:hover {
