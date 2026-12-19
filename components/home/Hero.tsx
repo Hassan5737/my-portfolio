@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
+import { LineMark } from "@/components/ui/BrandMark";
 
 /**
  * An intro, not a billboard: the availability chip, two paragraphs in Hassan's
@@ -15,7 +16,10 @@ const facts = [
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-6">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-6">
+      <div className="mark-watermark pointer-events-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2">
+        <LineMark className="h-[380px] w-auto text-ink opacity-[0.06]" strokeWidth={1.1} />
+      </div>
       <div className="shell">
         <div className="max-w-[42em]">
           <h1 id="hero-title" className="sr-only">

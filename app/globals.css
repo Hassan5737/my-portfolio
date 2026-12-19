@@ -439,3 +439,38 @@ html.theme-transition::view-transition-new(root) {
     font-size: 12px;
   }
 }
+
+/* Preview only: which of the three mark placements is on screen. */
+.mark-ink,
+.mark-watermark,
+.mark-footer {
+  display: none;
+}
+
+html[data-mark="ink"] .mark-ink {
+  display: inline-flex;
+}
+
+html[data-mark="watermark"] .mark-watermark {
+  display: block;
+}
+
+html[data-mark="footer"] .mark-footer {
+  display: inline-flex;
+}
+
+@media (max-width: 640px) {
+  html[data-mark="watermark"] .mark-watermark {
+    display: none;
+  }
+}
+
+.engrave {
+  color: var(--muted);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+}
+
+html[data-theme="dark"] .engrave {
+  color: var(--faint);
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55));
+}

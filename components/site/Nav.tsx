@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { IconMail } from "@/components/ui/icons";
+import { InkMark } from "@/components/ui/BrandMark";
 
 /**
  * Floating pieces, nothing behind them: the portrait and name on the left,
@@ -63,6 +64,9 @@ export function Nav() {
           </span>
           <span className="whitespace-nowrap text-[12.5px] leading-none text-ink">
             {profile.name.split(" ").slice(0, 2).join(" ")}
+          </span>
+          <span className="mark-ink items-center">
+            <InkMark className="h-[22px] w-auto shrink-0 text-ink" />
           </span>
         </Link>
 
