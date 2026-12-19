@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
 import { IconArrowDown } from "@/components/ui/icons";
 import { SealStamp } from "@/components/ui/SealStamp";
+import { GitHubStreak } from "@/components/ui/GitHubStreak";
 
 export function Hero() {
   return (
@@ -61,7 +62,8 @@ export function Hero() {
             </dl>
           </div>
 
-          <figure className="soft-in relative mx-auto w-full max-w-[390px] lg:ml-auto lg:mr-0">
+          <div className="soft-in mx-auto w-full max-w-[300px] sm:max-w-[318px] lg:ml-auto lg:mr-0">
+          <figure className="relative">
             <div className="relative rounded-[26px] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[19px] bg-raised">
                 <Image
@@ -84,6 +86,9 @@ export function Hero() {
               </span>
             </figcaption>
           </figure>
+
+          <GitHubStreak className="mt-4" />
+          </div>
         </div>
       </div>
     </section>

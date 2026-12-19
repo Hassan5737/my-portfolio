@@ -20,8 +20,8 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 px-4 pb-2 pt-3 sm:px-6 sm:pt-4">
       <div
-        className={`glass mx-auto flex w-full max-w-[1120px] items-center justify-between gap-3 rounded-[18px] pl-4 pr-2.5 transition-all duration-300 sm:pl-5 ${
-          condensed ? "h-[58px] shadow-[0_20px_40px_-34px_rgba(21,21,15,0.9)]" : "h-[64px]"
+        className={`glass mx-auto flex w-full max-w-[1120px] items-center justify-between gap-3 rounded-full pl-4 pr-2 transition-all duration-300 sm:pl-5 ${
+          condensed ? "h-[56px] shadow-[0_20px_40px_-34px_rgba(21,21,15,0.9)]" : "h-[62px]"
         }`}
       >
         <Link href="/" className="group flex min-w-0 items-center gap-2.5" aria-label={`${profile.name} — home`}>
