@@ -5,7 +5,9 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import { IconClose, IconMenu } from "@/components/ui/icons";
 
-export function MobileNav() {
+const links = [...profile.navLinks, { label: "Contact", href: "/#contact" }];
+
+export function MobileNav({ condensed = false }: { condensed?: boolean }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -18,7 +20,7 @@ export function MobileNav() {
     const handlePointer = (event: PointerEvent) => {
       const target = event.target as Element | null;
       if (containerRef.current?.contains(target)) return;
-      if (target?.closest?.("#mobile-nav")) return;
+      if (target?.closest?.("#site-menu")) return;
       setOpen(false);
     };
 
@@ -31,31 +33,32 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative lg:hidden">
+    <div ref={containerRef} className="relative">
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="mobile-nav"
-        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-controls="site-menu"
+        aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition hover:border-accent hover:text-accent"
+        className={`chip-glass ${condensed ? "!py-2" : "!py-2.5"}`}
       >
-        {open ? <IconClose className="h-[17px] w-[17px]" /> : <IconMenu className="h-[17px] w-[17px]" />}
+        {open ? <IconClose className="h-4 w-4" /> : <IconMenu className="h-4 w-4" />}
+        <span className="hidden sm:inline">Menu</span>
       </button>
 
       {open ? (
         <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="glass-solid fixed left-4 right-4 top-[84px] z-50 overflow-hidden rounded-[18px] p-2 sm:left-auto sm:right-6 sm:top-[92px] sm:w-[280px]"
+          id="site-menu"
+          aria-label="Sections"
+          className="glass-solid absolute left-0 top-[calc(100%+10px)] w-[220px] overflow-hidden rounded-[20px] p-1.5"
         >
           <ul>
-            {[...profile.navLinks, { label: "Contact", href: "/#contact" }].map((link) => (
+            {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-[12px] px-3.5 py-3 text-[15px] text-ink transition hover:bg-raised"
+                  className="block rounded-[14px] px-3.5 py-2.5 text-[14px] text-ink transition hover:bg-raised"
                 >
                   {link.label}
                 </Link>

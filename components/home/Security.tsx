@@ -10,20 +10,19 @@ import { IconArrowUpRight } from "@/components/ui/icons";
 
 export function Security() {
   return (
-    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-14 sm:py-16 lg:py-20">
+    <section id="security" aria-labelledby="security-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <SectionHeading
           id="security-title"
-          label="Security & testing"
           title={
             <>
-              Trust is shown, <span className="serif-accent">not claimed.</span>
+              Trust is shown, not claimed.
             </>
           }
           intro="The safeguards the code actually shows, the failure paths the suites cover and the limits I will not hide."
         />
 
-        <dl data-reveal className="mt-11 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+        <dl data-reveal className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {evidenceStats.map((stat) => (
             <div key={stat.label}>
               <dt className="sr-only">{stat.label}</dt>
@@ -46,10 +45,9 @@ export function Security() {
 
         <aside
           data-reveal
-          className="mt-12 grid gap-7 rounded-[22px] border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-12"
+          className="mt-9 grid gap-7 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-12"
         >
           <div>
-            <p className="label">A real incident, handled</p>
             <h3 className="display mt-3 max-w-[26em] text-[22px] leading-[1.2] sm:text-[26px]">
               {malwareAnalysis.title}
             </h3>
@@ -110,7 +108,6 @@ export function Security() {
 
           <div className="mt-10 grid gap-6 border-t border-line-soft pt-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-14">
             <div>
-              <p className="label">Honesty</p>
               <h3 className="display mt-3 max-w-[13em] text-[22px] leading-[1.15]">
                 What these numbers do not prove.
               </h3>
@@ -125,7 +122,6 @@ export function Security() {
                   key={limitation}
                   className="flex gap-3.5 border-t border-line-soft py-3.5 text-[13.5px] leading-[1.7] text-muted last:border-b"
                 >
-                  <span aria-hidden="true" className="mt-[0.62em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   <span>{limitation}</span>
                 </li>
               ))}

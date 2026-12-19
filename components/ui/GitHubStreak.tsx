@@ -1,11 +1,16 @@
 import { contributionSummary, contributionWeeks, type ContributionLevel } from "@/data/contributions";
 
-const levelClass: Record<ContributionLevel, string> = {
-  0: "bg-line",
-  1: "bg-accent opacity-30",
-  2: "bg-accent opacity-45",
-  3: "bg-accent opacity-70",
-  4: "bg-accent",
+/**
+ * The contribution calendar, drawn the way Anwar's own portfolio draws it:
+ * no card, month labels above, weekday labels on the left, cells shaded in the
+ * page ink so the density reads as data rather than decoration.
+ */
+const levelOpacity: Record<ContributionLevel, number> = {
+  0: 0.07,
+  1: 0.18,
+  2: 0.34,
+  3: 0.58,
+  4: 1,
 };
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -33,65 +38,69 @@ export function GitHubStreak({ className = "" }: { className?: string }) {
 
   return (
     <figure
-      className={`rounded-[18px] border border-line bg-surface p-4 ${className}`}
-      aria-label={`GitHub activity: ${total} contributions in the last 12 months, current streak ${contributionSummary.currentStreak} days`}
+      className={`max-w-[660px] ${className}`}
+      aria-label={`GitHub activity for ${contributionSummary.login}: ${total} contributions in the last 12 months, current streak ${contributionSummary.currentStreak} days, longest ${contributionSummary.longestStreak} days`}
     >
-      <div className="flex items-baseline justify-between gap-3">
-        <figcaption className="label">GitHub</figcaption>
-        <a
-          href={`https://github.com/${contributionSummary.login}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono text-[11px] text-faint transition hover:text-accent"
-        >
-          @{contributionSummary.login}
-        </a>
-      </div>
-
-      <p className="mt-2 flex items-baseline gap-1.5">
-        <span className="font-display text-[19px] font-medium leading-none tracking-[-0.02em] text-ink">
-          {total}
-        </span>
-        <span className="text-[12.5px] text-muted">contributions in the last year</span>
-      </p>
-
-      <div aria-hidden="true" className="mt-3">
+      <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0">
+      <div className="flex min-w-[520px] gap-2.5 sm:min-w-0">
         <div
-          className="grid w-full gap-[2px]"
-          style={{
-            gridTemplateColumns: `repeat(${contributionWeeks.length}, minmax(0, 1fr))`,
-            gridTemplateRows: "repeat(7, minmax(0, 1fr))",
-            gridAutoFlow: "column",
-          }}
+          aria-hidden="true"
+          className="grid w-7 shrink-0 grid-rows-7 gap-[2px] sm:gap-[3px] pb-[1px] pt-[19px] font-mono text-[9.5px] leading-none text-faint"
+          style={{ gridTemplateRows: "repeat(7, minmax(0, 1fr))" }}
         >
-          {contributionWeeks.flatMap((week) =>
-            week.map((day) => (
-              <span
-                key={day.date}
-                className={`aspect-square rounded-[1.5px] ${levelClass[day.level]}`}
-                title={`${day.count} on ${day.date}`}
-              />
-            )),
-          )}
+          <span />
+          <span>Mon</span>
+          <span />
+          <span>Wed</span>
+          <span />
+          <span>Fri</span>
+          <span />
         </div>
 
-        <div className="relative mt-1.5 h-3">
-          {labels.map(({ index, label }) => (
-            <span
-              key={`${label}-${index}`}
-              className="absolute top-0 font-mono text-[9.5px] leading-none text-faint"
-              style={{ left: `${(index / contributionWeeks.length) * 100}%` }}
-            >
-              {label}
-            </span>
-          ))}
+        <div className="min-w-0 flex-1">
+          <div className="relative h-3.5" aria-hidden="true">
+            {labels.map(({ index, label }) => (
+              <span
+                key={`${label}-${index}`}
+                className="absolute top-0 font-mono text-[9.5px] leading-none text-faint"
+                style={{ left: `${(index / contributionWeeks.length) * 100}%` }}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="mt-1 grid gap-[2px] sm:gap-[3px]"
+            style={{
+              gridTemplateColumns: `repeat(${contributionWeeks.length}, minmax(0, 1fr))`,
+              gridTemplateRows: "repeat(7, minmax(0, 1fr))",
+              gridAutoFlow: "column",
+            }}
+          >
+            {contributionWeeks.flatMap((week) =>
+              week.map((day) => (
+                <span
+                  key={day.date}
+                  title={`${day.count} on ${day.date}`}
+                  className="aspect-square rounded-[2px]"
+                  style={{
+                    background: `color-mix(in srgb, var(--ink) ${levelOpacity[day.level] * 100}%, transparent)`,
+                  }}
+                />
+              )),
+            )}
+          </div>
         </div>
       </div>
+      </div>
 
-      <p className="mt-1 font-mono text-[10.5px] leading-relaxed text-faint">
-        {contributionSummary.currentStreak}-day streak · longest{" "}
-        {contributionSummary.longestStreak}
-      </p>
+      <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-faint">
+        <span className="text-ink">{total}</span> contributions in the last year
+        <span aria-hidden="true"> · </span>
+        longest streak {contributionSummary.longestStreak} days
+      </figcaption>
     </figure>
   );
 }

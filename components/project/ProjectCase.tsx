@@ -35,7 +35,7 @@ function CaseSection({
   wide = false,
 }: {
   id: string;
-  label: string;
+  label?: string;
   title: ReactNode;
   children: ReactNode;
   wide?: boolean;
@@ -44,8 +44,7 @@ function CaseSection({
     <section id={id} aria-label={label} data-reveal className="scroll-mt-28">
       <div className={wide ? "" : "grid gap-6 lg:grid-cols-[0.32fr_0.68fr] lg:gap-14"}>
         <header>
-          <p className="label">{label}</p>
-          <h2 className="display mt-3 max-w-[16em] text-[26px] leading-[1.1] sm:text-[30px]">
+          <h2 className="display max-w-[16em] text-[24px] leading-[1.12] sm:text-[28px]">
             {title}
           </h2>
         </header>
@@ -92,14 +91,13 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-14">
           <div className="min-w-0">
-            <p className="label">{study.eyebrow}</p>
             <h1
               id="case-title"
               className="display mt-4 text-[42px] leading-[1.0] sm:text-[56px] lg:text-[62px]"
             >
               {study.name}
             </h1>
-            <p className="mt-4 max-w-[24em] font-serif text-[22px] italic leading-[1.3] text-ink sm:text-[25px]">
+            <p className="mt-4 max-w-[26em] text-[18px] leading-[1.55] text-muted sm:text-[19px]">
               {study.tagline}
             </p>
             <p className="mt-4 max-w-[40em] text-[15.5px] leading-[1.78] text-muted">{study.summary}</p>
@@ -178,11 +176,9 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
       <div data-reveal className="border-y border-line-soft">
         <div className="shell grid gap-7 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div>
-            <p className="label">Role</p>
             <p className="mt-2.5 max-w-[46em] text-[14.5px] leading-[1.75] text-ink">{study.role}</p>
           </div>
           <div>
-            <p className="label">Stack</p>
             <ul className="mt-2.5 flex flex-wrap gap-1.5">
               {study.stack.map((item) => (
                 <li key={item} className="chip">
@@ -221,10 +217,9 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
 
         <CaseSection
           id="screenshots"
-          label="Screenshots"
           title={
             <>
-              The product, <span className="serif-accent">on screen.</span>
+              The product, on screen.
             </>
           }
           wide
@@ -262,7 +257,6 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
                 ))}
               </div>
               <div>
-                <p className="label">Mobile &amp; capture notes</p>
                 <h3 className="display mt-3 max-w-[16em] text-[24px] leading-[1.12] sm:text-[28px]">
                   Every frame is a real screenshot.
                 </h3>
@@ -283,22 +277,20 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
 
         <CaseSection
           id="architecture"
-          label="Architecture"
           title={
             <>
-              How the pieces <span className="serif-accent">connect.</span>
+              How the pieces connect.
             </>
           }
           wide
         >
           <ol className="grid gap-3 lg:grid-cols-3 lg:gap-4">
             {study.architecture.layers.map((layer) => (
-              <li key={layer.label} className="rounded-[16px] border border-line bg-surface p-5">
+              <li key={layer.label} className="rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)]">
                 <p className="font-mono text-[11px] text-faint">{layer.label}</p>
                 <ul className="mt-3.5 space-y-2">
                   {layer.items.map((item) => (
                     <li key={item} className="flex gap-2.5 text-[13.5px] leading-[1.6] text-muted">
-                      <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-accent" />
                       <span className="break-words">{item}</span>
                     </li>
                   ))}
@@ -360,13 +352,11 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
             </ul>
 
             <p className="mt-5 flex gap-3 rounded-[14px] border border-line bg-surface p-4 text-[13.5px] leading-[1.75] text-ink">
-              <span aria-hidden="true" className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
               <span>{study.testNote}</span>
             </p>
 
             {study.address ? (
-              <div className="mt-6 rounded-[16px] border border-line bg-surface p-5">
-                <p className="label">Deployed contract · Sepolia</p>
+              <div className="mt-6 rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)]">
                 <p className="mt-2.5 break-all font-mono text-[12px] leading-relaxed text-ink">
                   {study.address}
                 </p>
@@ -393,7 +383,6 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
                     key={item.slice(0, 44)}
                     className="flex gap-3 border-t border-line-soft py-3 text-[14px] leading-[1.75] text-muted last:border-b"
                   >
-                    <span aria-hidden="true" className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -420,10 +409,9 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
 
         <CaseSection
           id="code"
-          label="Code excerpt"
           title={
             <>
-              One piece worth <span className="serif-accent">reading.</span>
+              One piece worth reading.
             </>
           }
           wide
@@ -451,10 +439,9 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
         <section
           aria-label="Project links"
           data-reveal
-          className="grid gap-6 rounded-[22px] border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
+          className="grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
         >
           <div>
-            <p className="label">See it running</p>
             <p className="mt-3 max-w-[38em] text-[15px] leading-[1.75] text-muted">
               Open the live demo on Sepolia, read the source on GitHub, or check the verified
               contract yourself. Every link goes to the real deployment.
@@ -502,7 +489,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
             {previous ? (
               <Link
                 href={`/projects/${previous.slug}`}
-                className="group rounded-[16px] border border-line bg-surface p-5 transition hover:border-accent"
+                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] transition hover:border-accent"
               >
                 <span className="font-mono text-[11px] text-faint">← Previous</span>
                 <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
@@ -513,7 +500,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
             ) : (
               <Link
                 href="/#work"
-                className="group rounded-[16px] border border-line bg-surface p-5 transition hover:border-accent"
+                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] transition hover:border-accent"
               >
                 <span className="font-mono text-[11px] text-faint">← Back to</span>
                 <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
@@ -528,7 +515,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
             {next ? (
               <Link
                 href={`/projects/${next.slug}`}
-                className="group rounded-[16px] border border-line bg-surface p-5 text-left transition hover:border-accent sm:text-right"
+                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] text-left transition hover:border-accent sm:text-right"
               >
                 <span className="font-mono text-[11px] text-faint">Next →</span>
                 <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">
@@ -539,7 +526,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
             ) : (
               <Link
                 href="/#contact"
-                className="group rounded-[16px] border border-line bg-surface p-5 text-left transition hover:border-accent sm:text-right"
+                className="group rounded-[16px] bg-surface p-5 shadow-[var(--shadow-soft)] text-left transition hover:border-accent sm:text-right"
               >
                 <span className="font-mono text-[11px] text-faint">Next →</span>
                 <span className="mt-2 block font-display text-[21px] font-medium text-ink transition group-hover:text-accent">

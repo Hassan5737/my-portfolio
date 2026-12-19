@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, Outfit } from "next/font/google";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { HireMeProvider } from "@/components/site/HireMe";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -24,14 +23,6 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
-  variable: "--font-serif",
   display: "swap",
 });
 
@@ -109,8 +100,8 @@ const personJsonLd = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f2ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#121210" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0f" },
   ],
   colorScheme: "light dark",
   width: "device-width",
@@ -124,19 +115,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-theme="light"
-      className={`${outfit.variable} ${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${outfit.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-js')}}catch(e){}",
-          }}
-        />
-        <ScrollReveal />
         <a
           href="#main"
           className="sr-only z-50 rounded-[10px] bg-ink px-4 py-3 text-[13px] font-medium text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
