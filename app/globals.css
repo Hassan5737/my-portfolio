@@ -460,3 +460,77 @@ html[data-theme="dark"] .engrave {
   color: var(--faint);
   filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55));
 }
+
+/* The orbit beside the intro: a faint ring with a few blocks drifting on it.
+   CSS only, and only where there is room for it. */
+.hero-orbit {
+  color: var(--ink);
+}
+
+.orbit-run {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  offset-path: ellipse(138px 136px at 85.4% 31.25%);
+  offset-rotate: auto;
+  opacity: 0.5;
+  animation: orbit-lap 70s linear infinite;
+}
+
+.orbit-run-inner {
+  offset-path: ellipse(86px 84px at 85.4% 31.25%);
+  animation-duration: 104s;
+  animation-direction: reverse;
+  opacity: 0.4;
+}
+
+@keyframes orbit-lap {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.orbit-block {
+  position: absolute;
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.orbit-block-sm {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+}
+
+.orbit-block-sm::after {
+  width: 12px;
+}
+
+/* The link trailing the block, so the pair reads as a chain and not a dot. */
+.orbit-block::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 20px;
+  height: 1px;
+  margin-top: -0.5px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-run {
+    animation: none;
+  }
+}

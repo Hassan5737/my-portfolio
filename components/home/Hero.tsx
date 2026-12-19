@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { IconArrowRight } from "@/components/ui/icons";
+import { HeroOrbit } from "@/components/home/HeroOrbit";
 
 /**
  * An intro, not a billboard: the availability chip, two paragraphs in Hassan's
@@ -16,8 +17,9 @@ const facts = [
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="pt-6">
-      <div className="shell">
-        <div>
+      <div className="shell relative">
+        <HeroOrbit />
+        <div className="relative">
           <h1 id="hero-title" className="sr-only">
             {profile.name}
           </h1>
