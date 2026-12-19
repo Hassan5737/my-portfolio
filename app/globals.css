@@ -537,3 +537,14 @@ html[data-theme="dark"] .engrave {
     animation: none;
   }
 }
+
+/* The mark, kept as a watermark under the contact links: faint ink, no emboss,
+   the same weight in both themes. */
+.watermark {
+  color: var(--faint);
+  opacity: 0.35;
+}
+
+html[data-theme="dark"] .watermark {
+  opacity: 0.45;
+}
