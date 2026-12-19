@@ -83,7 +83,7 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[720px] px-4 sm:px-0;
+    @apply mx-auto w-full max-w-[720px] px-4 sm:px-0 lg:max-w-[960px];
   }
 
   .label {
@@ -307,7 +307,7 @@ html.theme-transition::view-transition-new(root) {
      880px wide with 28px of padding, and the strip keeps a 38px gap to it. */
   .dock-rail {
     left: auto;
-    right: max(16px, calc(50% + 398px));
+    right: max(16px, calc(50% + 518px));
   }
 
   .dock-link {
@@ -356,6 +356,16 @@ html.theme-transition::view-transition-new(root) {
 
     .stack-card + .stack-card {
       margin-left: -34px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .stack-card {
+      width: 232px;
+    }
+
+    .stack-card + .stack-card {
+      margin-left: -30px;
     }
   }
 

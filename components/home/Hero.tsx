@@ -17,27 +17,29 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="pt-6">
       <div className="shell">
-        <div className="max-w-[42em]">
+        <div>
           <h1 id="hero-title" className="sr-only">
             {profile.name}
           </h1>
 
-          <p className="text-[13px] text-muted">{profile.availability.join(" · ")}</p>
+          <div className="max-w-[42em]">
+            <p className="text-[13px] text-muted">{profile.availability.join(" · ")}</p>
 
-          {profile.heroIntro.map((paragraph, index) => (
-            <p
-              key={paragraph.slice(0, 24)}
-              className={
-                index === 0
-                  ? "mt-4 text-[14px] leading-[22px] text-ink sm:text-[16px] sm:leading-[24px]"
-                  : "mt-4 text-[14px] leading-[22px] text-muted sm:text-[16px] sm:leading-[24px]"
-              }
-            >
-              {paragraph}
-            </p>
-          ))}
+            {profile.heroIntro.map((paragraph, index) => (
+              <p
+                key={paragraph.slice(0, 24)}
+                className={
+                  index === 0
+                    ? "mt-4 text-[14px] leading-[22px] text-ink sm:text-[16px] sm:leading-[24px]"
+                    : "mt-4 text-[14px] leading-[22px] text-muted sm:text-[16px] sm:leading-[24px]"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
 
-          <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
             {facts.map((row) => (
               <div key={row.label}>
                 <dt className="text-[12px] text-faint">{row.label}</dt>
