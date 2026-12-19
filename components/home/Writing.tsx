@@ -17,7 +17,7 @@ export function Writing() {
           intro="What I am learning in public — smart contract patterns, how wallets actually work and the first weeks of a deeper Web3 track."
         />
 
-        <ol data-reveal className="mt-8">
+        <ol className="mt-8">
           {articles.map((article) => (
             <li key={article.href} className="border-t border-line-soft last:border-b">
               <a
@@ -48,7 +48,7 @@ export function Writing() {
           ))}
         </ol>
 
-        <div data-reveal className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2.5 text-[13.5px] leading-[1.6] text-muted">
             <IconMedium className="h-4 w-4 shrink-0 text-accent" />
             <span>

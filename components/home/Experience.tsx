@@ -17,7 +17,7 @@ export function Experience() {
         />
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[0.62fr_0.38fr] lg:gap-14">
-          <div data-reveal>
+          <div>
             <h3 className="text-[16px] font-medium text-ink">Experience</h3>
             <ol className="mt-4">
               {experience.map((item) => (
@@ -51,7 +51,7 @@ export function Experience() {
             </ol>
           </div>
 
-          <div data-reveal data-reveal-delay="1" className="space-y-5">
+          <div className="space-y-5">
             <div className="rounded-[18px] bg-surface shadow-[var(--shadow-soft)] p-5">
               <h3 className="text-[15px] font-medium text-ink">Education</h3>
               {education.map((item) => (

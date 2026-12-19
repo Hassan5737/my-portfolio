@@ -22,7 +22,7 @@ export function Security() {
           intro="The safeguards the code actually shows, the failure paths the suites cover and the limits I will not hide."
         />
 
-        <dl data-reveal className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {evidenceStats.map((stat) => (
             <div key={stat.label}>
               <dt className="sr-only">{stat.label}</dt>
@@ -38,13 +38,12 @@ export function Security() {
           ))}
         </dl>
 
-        <p data-reveal className="mt-6 max-w-[58em] text-[13.5px] leading-[1.7] text-faint">
+        <p className="mt-6 max-w-[58em] text-[13.5px] leading-[1.7] text-faint">
           <span className="text-muted">Tests and coverage are not a security audit.</span> Every
           contract here is a testnet or educational build.
         </p>
 
         <aside
-          data-reveal
           className="mt-9 grid gap-7 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-12"
         >
           <div>

@@ -42,7 +42,7 @@ function CaseSection({
   wide?: boolean;
 }) {
   return (
-    <section id={id} aria-label={label} data-reveal className="scroll-mt-28">
+    <section id={id} aria-label={label} className="scroll-mt-28">
       <div className={wide ? "" : "grid gap-6 lg:grid-cols-[0.32fr_0.68fr] lg:gap-14"}>
         <header>
           <h2 className="display max-w-[16em] text-[24px] leading-[1.12] sm:text-[28px]">
@@ -70,7 +70,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
   return (
     <article className="pt-6 sm:pt-8">
       <header className="shell pb-12 sm:pb-16">
-        <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-faint">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-faint">
           <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <li>
               <Link href="/" className="transition hover:text-accent">
@@ -176,22 +176,12 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
 
       <ContractWalkthrough study={study} />
 
-      <SourceView study={study} />
-
-      <div data-reveal className="border-y border-line-soft">
-        <div className="shell grid gap-7 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <div>
-            <p className="mt-2.5 max-w-[46em] text-[14.5px] leading-[1.75] text-ink">{study.role}</p>
-          </div>
-          <div>
-            <ul className="mt-2.5 flex flex-wrap gap-1.5">
-              {study.stack.map((item) => (
-                <li key={item} className="chip">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className="shell pt-8">
+        <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <p className="max-w-[46em] text-[14.5px] leading-[1.75] text-ink">{study.role}</p>
+          <p className="max-w-[34em] text-[13.5px] leading-[1.8] text-muted">
+            {study.stack.join(" · ")}
+          </p>
         </div>
       </div>
 
@@ -443,7 +433,7 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
 
         <section
           aria-label="Project links"
-          data-reveal
+         
           className="grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
         >
           <div>
@@ -487,6 +477,8 @@ export function ProjectCase({ study }: { study: CaseStudy }) {
           </div>
         </section>
       </div>
+
+      <SourceView study={study} />
 
       <nav aria-label="More case studies" className="border-t border-line-soft">
         <div className="shell py-10">

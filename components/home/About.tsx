@@ -26,7 +26,7 @@ export function About() {
         />
 
         <div className="mt-9 grid gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-14">
-          <aside data-reveal className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
             <figure>
               <div className="overflow-hidden rounded-[20px] border border-line bg-surface p-1.5">
                 <div className="relative aspect-[3/2] overflow-hidden rounded-[15px] bg-raised">
@@ -52,7 +52,7 @@ export function About() {
             </dl>
           </aside>
 
-          <div data-reveal data-reveal-delay="1">
+          <div>
             <div className="space-y-4">
               {lead.map((paragraph, index) => (
                 <p

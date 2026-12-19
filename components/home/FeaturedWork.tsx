@@ -22,8 +22,6 @@ export function FeaturedWork() {
           {featuredCaseStudies.map((study, index) => (
             <article
               key={study.slug}
-              data-reveal
-              data-reveal-delay={index % 2 === 0 ? undefined : "1"}
               className="group min-w-0"
             >
               <Link

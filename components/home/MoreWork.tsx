@@ -78,7 +78,7 @@ export function MoreWork() {
 
         <div className="mt-8">
           <h3 className="text-[16px] font-medium text-ink">More blockchain work</h3>
-          <div data-reveal className="mt-4">
+          <div className="mt-4">
             {moreBlockchainProjects.map((project) => (
               <MoreBlockchainRow key={project.repo} project={project} />
             ))}
@@ -86,7 +86,6 @@ export function MoreWork() {
         </div>
 
         <div
-          data-reveal
           className="mt-10 grid gap-6 rounded-[20px] bg-surface shadow-[var(--shadow-soft)] p-6 sm:p-8 lg:grid-cols-[0.36fr_0.64fr] lg:gap-12"
         >
           <div>
@@ -138,7 +137,7 @@ export function MoreWork() {
           </div>
         </div>
 
-        <div data-reveal className="mt-6">
+        <div className="mt-6">
           <Disclosure summary="Learning & foundations" meta={`${learningItems.length} repositories`}>
             <ul className="grid sm:grid-cols-2 sm:gap-x-10">
               {learningItems.map((item) => (

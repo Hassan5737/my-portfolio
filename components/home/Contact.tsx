@@ -25,7 +25,6 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <div
-          data-reveal
           className="grid items-center gap-10 rounded-[24px] bg-surface shadow-[var(--shadow-soft)] p-7 sm:p-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:p-12"
         >
           <div className="min-w-0">
