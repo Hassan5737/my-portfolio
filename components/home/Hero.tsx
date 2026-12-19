@@ -2,76 +2,59 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { HireMeButton } from "@/components/site/HireMe";
-import { BerserkMark } from "@/components/ui/BerserkMark";
 import { IconArrowDown } from "@/components/ui/icons";
-
-const featuredNames = [
-  "CrowdFund",
-  "Three Key Vault",
-  "English Auction",
-  "Token Vesting",
-  "EduFlow · Go backend",
-];
+import { SealStamp } from "@/components/ui/SealStamp";
+import { GitHubStreak } from "@/components/ui/GitHubStreak";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-line">
-      <div aria-hidden="true" className="bg-ledger pointer-events-none absolute inset-0 opacity-70" />
-      <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 opacity-90">
-        <span className="aurora-blob aurora-blob-1" />
-        <span className="aurora-blob aurora-blob-2" />
-        <span className="aurora-blob aurora-blob-3" />
-      </div>
-      <BerserkMark
-        placement="hero"
-        className="right-[-22px] top-[96px] h-[52vh] min-h-[330px] max-h-[470px] opacity-[0.16] sm:right-[7%] sm:top-[110px] lg:left-1/2 lg:right-auto lg:top-[94px] lg:h-[52vh] lg:min-h-[400px] lg:max-h-[560px] lg:-translate-x-1/2"
-      />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pb-14 pt-8 sm:pt-10 lg:pb-20 lg:pt-14">
+      <div className="shell">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div className="min-w-0">
+            <p className="label rise">{profile.role}</p>
 
-      <div className="relative mx-auto max-w-shell px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-12 lg:pt-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 xl:gap-[72px]">
-          <div>
-            <p className="eyebrow rise">{profile.role}</p>
             <h1
               id="hero-title"
-              className="rise rise-1 mt-6 font-serif text-[50px] leading-[0.95] tracking-[-0.012em] sm:text-[72px] lg:text-[84px] xl:text-[98px]"
+              className="display rise rise-1 mt-5 text-[44px] leading-[1.0] sm:text-[60px] lg:text-[70px] xl:text-[76px]"
             >
               {profile.heroLine.lead}{" "}
-              <em className="shimmer-text italic">{profile.heroLine.accent}</em>
+              <span className="serif-accent">{profile.heroLine.accent}</span>
             </h1>
-            <p className="rise rise-2 mt-6 max-w-[34em] text-[17px] leading-[1.65] text-muted sm:text-[19px]">
+
+            <p className="rise rise-2 mt-6 max-w-[33em] text-[16.5px] leading-[1.75] text-muted sm:text-[17.5px]">
               <span className="text-ink">{profile.heroOpening}</span> {profile.heroSupport}
             </p>
 
-            <div className="rise rise-3 mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-              <HireMeButton variant="hero" className="w-full sm:w-auto" />
-              <Link href="#work" className="btn-quiet w-fit">
-                View my work
-                <IconArrowDown className="h-4 w-4 text-accent" />
+            <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3">
+              <HireMeButton variant="hero" />
+              <Link href="#work" className="btn-glass group">
+                See the work
+                <IconArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
               </Link>
             </div>
 
-            <p className="rise rise-3 mt-7 flex items-start gap-3 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-muted sm:items-center">
+            <p className="rise rise-3 mt-7 text-[13.5px] leading-relaxed text-muted">
               <span
                 aria-hidden="true"
-                className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgba(140,123,255,0.18)] sm:mt-0"
+                className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-accent align-middle"
               />
-              <span>Open to full-time · freelance · remote · on-site · relocation</span>
+              {profile.availability.join(" · ")}
             </p>
 
-            <dl className="rise rise-4 mt-9 grid grid-cols-3 border-y border-line">
-              {profile.stats.map((stat, index) => (
-                <div
-                  key={stat.label}
-                  className={`py-4 pr-3 ${index > 0 ? "border-l border-line pl-4 sm:pl-5" : ""}`}
-                >
+            <dl className="rise rise-4 mt-10 flex flex-wrap gap-x-10 gap-y-6">
+              {profile.stats.map((stat) => (
+                <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
-                    <span className="block font-serif text-[28px] leading-none text-ink sm:text-[34px]">
-                      {stat.value.replace("%", "")}
-                      {stat.value.includes("%") ? <span className="text-accent">%</span> : null}
+                    <span className="block font-display text-[26px] font-medium leading-none tracking-[-0.02em] text-ink">
+                      {stat.value}
                     </span>
-                    <span className="mt-2 block font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.1em] text-faint">
-                      {stat.label} · {stat.detail}
+                    <span className="mt-2 block text-[12.5px] leading-snug text-muted">
+                      {stat.label}
+                    </span>
+                    <span className="mt-0.5 block text-[12px] leading-snug text-faint">
+                      {stat.detail}
                     </span>
                   </dd>
                 </div>
@@ -79,67 +62,33 @@ export function Hero() {
             </dl>
           </div>
 
-          <div className="relative flex justify-center lg:justify-end">
-            <figure className="relative w-full max-w-[420px]">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 right-2 select-none font-serif text-[150px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(241,239,255,0.10)] sm:text-[200px]"
-              >
-                01
+          <div className="soft-in mx-auto w-full max-w-[300px] sm:max-w-[318px] lg:ml-auto lg:mr-0">
+          <figure className="relative">
+            <div className="relative rounded-[26px] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[19px] bg-raised">
+                <Image
+                  src="/images/portrait-hero.webp"
+                  alt="Hassan Ahmed Hassan in a black suit, standing in front of a staircase"
+                  width={960}
+                  height={1280}
+                  priority
+                  sizes="(min-width: 1024px) 390px, 88vw"
+                  className="h-full w-full object-cover object-[50%_20%]"
+                />
+              </div>
+              <SealStamp className="right-2 top-2 sm:-right-7 sm:-top-7" />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between gap-3 px-1">
+              <span className="font-mono text-[11px] text-faint">{profile.location} · remote-friendly</span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-faint">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Sepolia · verified
               </span>
-              <div className="edge-gradient relative border border-line bg-surface/60 p-3 sm:p-3.5">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-px -top-px h-6 w-6 border-l border-t border-accent"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-px -right-px h-6 w-6 border-b border-r border-accent"
-                />
-                <div className="relative aspect-[4/5] overflow-hidden bg-raised">
-                  <Image
-                    src="/images/portrait-hero.webp"
-                    alt="Hassan Ahmed Hassan in a black suit, standing in front of a staircase"
-                    width={960}
-                    height={1280}
-                    priority
-                    sizes="(min-width: 640px) 420px, 88vw"
-                    className="h-full w-full object-cover object-[50%_22%] saturate-[0.86] contrast-[1.04]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,13,0.05)_0%,rgba(7,6,13,0)_40%,rgba(7,6,13,0.66)_100%)]"
-                  />
-                  <figcaption className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-3">
-                    <span className="font-serif text-[20px] leading-tight text-ink [text-shadow:0_2px_18px_rgba(0,0,0,0.65)] sm:text-[22px]">
-                      {profile.name}
-                      <small className="mt-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
-                        Egypt · Remote-friendly
-                      </small>
-                    </span>
-                    <span className="hidden shrink-0 border border-ink/35 bg-bg/55 px-2 py-1.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-ink backdrop-blur-sm sm:inline-block">
-                      Sepolia · Verified
-                    </span>
-                  </figcaption>
-                </div>
-              </div>
-              <div className="mt-3.5 flex justify-between gap-4 font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint">
-                <span>
-                  Fig. 01 — <span className="text-muted">the engineer</span>
-                </span>
-                <span>Solidity / Foundry / Go</span>
-              </div>
-            </figure>
-          </div>
-        </div>
-      </div>
+            </figcaption>
+          </figure>
 
-      <div className="relative border-t border-line">
-        <div className="mx-auto flex max-w-shell flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint sm:px-8 lg:px-14">
-          <span className="text-accent">Featured</span>
-          {featuredNames.map((name) => (
-            <span key={name}>{name}</span>
-          ))}
+          <GitHubStreak className="mt-4" />
+          </div>
         </div>
       </div>
     </section>

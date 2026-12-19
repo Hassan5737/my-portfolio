@@ -152,97 +152,70 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
         onClick={handleBackdrop}
         onKeyDown={handleKeyDown}
       >
-        <div className="edge-gradient relative max-h-[90dvh] w-[min(92vw,560px)] overflow-y-auto rounded-[3px] border border-line bg-surface p-6 text-ink shadow-[0_40px_120px_-30px_rgba(4,3,10,0.95)] sm:p-9">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l border-t border-accent"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 h-6 w-6 border-b border-r border-accent"
-          />
-
+        <div className="glass relative max-h-[90dvh] w-[min(92vw,540px)] overflow-y-auto rounded-[24px] p-6 text-ink sm:p-8">
           <button
             type="button"
             onClick={closeDialog}
             aria-label="Close dialog"
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-line text-muted transition hover:border-accent/60 hover:text-accent"
+            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
           >
             <IconClose className="h-4 w-4" />
           </button>
 
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            Hire me
-          </p>
-          <h2
-            id="hire-title"
-            className="mt-3 pr-10 font-serif text-[34px] leading-[1.04] sm:text-[42px]"
-          >
+          <p className="label">Hire me</p>
+          <h2 id="hire-title" className="display mt-3 pr-10 text-[28px] leading-[1.08] sm:text-[32px]">
             Let&rsquo;s build something reliable.
           </h2>
-          <p id="hire-desc" className="mt-4 text-[15px] leading-relaxed text-muted">
+          <p id="hire-desc" className="mt-3 text-[14.5px] leading-relaxed text-muted">
             Open to any opportunity &mdash; full-time or freelance, remote or on-site in Egypt or
             abroad, and ready to relocate.
           </p>
 
-          <ul aria-label="Availability" className="mt-6 flex flex-wrap gap-2">
-            {profile.availability.map((item) => (
-              <li
-                key={item}
-                className="inline-flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink"
-              >
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-faint">
+            {profile.availability.map((item, index) => (
+              <span key={item} className="inline-flex items-center gap-2">
+                {index > 0 ? <span aria-hidden="true" className="h-1 w-1 rounded-full bg-faint" /> : null}
                 {item}
-              </li>
+              </span>
             ))}
-          </ul>
+          </p>
 
-          <div className="mt-8 flex flex-col gap-3">
+          <div className="mt-6 flex flex-col gap-2.5">
             <a
               ref={sendRef}
               href={hireEmailHref("Project inquiry — via portfolio")}
-              className="btn-accent min-h-[54px] px-6 text-[14px] tracking-[0.16em]"
+              className="btn-primary w-full"
             >
               Send an email
-              <IconArrowRight className="h-[18px] w-[18px]" />
+              <IconArrowRight className="h-[17px] w-[17px]" />
             </a>
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="btn-outline min-h-[54px] px-6 text-[13px]"
-            >
+            <button type="button" onClick={copyEmail} className="btn-glass w-full">
               {copyState === "copied" ? (
-                <IconCheck className="h-[18px] w-[18px] text-accent" />
+                <IconCheck className="h-[17px] w-[17px] text-accent" />
               ) : (
-                <IconCopy className="h-[18px] w-[18px]" />
+                <IconCopy className="h-[17px] w-[17px]" />
               )}
               {copyState === "copied" ? "Email copied" : "Copy email"}
             </button>
-            <p
-              role="status"
-              aria-live="polite"
-              className="min-h-[1.1rem] font-mono text-[11px] tracking-[0.04em] text-accent"
-            >
+            <p role="status" aria-live="polite" className="min-h-[1.1rem] font-mono text-[11px] text-accent">
               {copyState === "copied"
-                ? `Copied ${profile.email} to clipboard`
+                ? `Copied ${profile.email}`
                 : copyState === "failed"
-                  ? `Could not copy automatically — email is ${profile.email}`
+                  ? `Could not copy automatically — the email is ${profile.email}`
                   : ""}
             </p>
           </div>
 
-          <div className="mt-6 border-t border-line pt-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
-              Or reach me directly
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <div className="mt-5 border-t border-line-soft pt-4">
+            <p className="label">Or reach me directly</p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px]">
               {directLinks.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-ink transition hover:text-accent"
+                    className="inline-flex items-center gap-1.5 text-ink transition hover:text-accent"
                   >
                     <Icon className="h-4 w-4 text-muted" />
                     {label}
@@ -253,7 +226,7 @@ export function HireMeProvider({ children }: { children: ReactNode }) {
               <li>
                 <a
                   href={hireEmailHref("Project inquiry — via portfolio")}
-                  className="inline-flex items-center gap-2 text-ink transition hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-ink transition hover:text-accent"
                 >
                   <IconMail className="h-4 w-4 text-muted" />
                   {profile.email}
@@ -276,35 +249,12 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
   const context = useContext(HireMeContext);
   const openDialog = context?.openDialog;
 
-  if (variant === "hero") {
-    return (
-      <button
-        type="button"
-        onClick={openDialog}
-        aria-haspopup="dialog"
-        aria-controls="hire-dialog"
-        className={`btn-accent shimmer min-h-[60px] px-7 text-[15px] tracking-[0.18em] sm:px-9 sm:text-[16px] ${className}`}
-      >
-        Hire me
-        <IconArrowRight className="h-5 w-5" />
-      </button>
-    );
-  }
-
-  if (variant === "inline") {
-    return (
-      <button
-        type="button"
-        onClick={openDialog}
-        aria-haspopup="dialog"
-        aria-controls="hire-dialog"
-        className={`btn-accent shimmer min-h-[52px] px-7 text-[13px] tracking-[0.16em] ${className}`}
-      >
-        Hire me
-        <IconArrowRight className="h-4 w-4" />
-      </button>
-    );
-  }
+  const size =
+    variant === "nav"
+      ? "h-10 px-4 text-[13.5px]"
+      : variant === "hero"
+        ? "h-12 px-5 text-[14.5px]"
+        : "h-12 px-5 text-[14.5px]";
 
   return (
     <button
@@ -312,9 +262,10 @@ export function HireMeButton({ variant = "nav", className = "" }: HireMeButtonPr
       onClick={openDialog}
       aria-haspopup="dialog"
       aria-controls="hire-dialog"
-      className={`btn-accent shimmer min-h-[44px] px-4 py-2 text-[11px] tracking-[0.16em] sm:px-5 sm:text-[12px] ${className}`}
+      className={`btn-primary ${size} ${className}`}
     >
       Hire me
+      <IconArrowRight className="h-4 w-4" />
     </button>
   );
 }
