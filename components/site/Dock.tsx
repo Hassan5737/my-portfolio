@@ -33,7 +33,7 @@ const socials = [
 ];
 
 export function Dock() {
-  const [tucked, setTucked] = useState(false);
+  const [tucked, setTucked] = useState(true);
 
   // On phones the strip sits at the bottom of the screen, so it steps out of
   // the way while the reader scrolls down and comes back when they scroll up.
@@ -43,7 +43,7 @@ export function Dock() {
       const y = window.scrollY;
       const atEnd = y + window.innerHeight > document.body.scrollHeight - 160;
       if (atEnd) setTucked(false);
-      else if (y > 80 && y > last + 4) setTucked(true);
+      else if (y > last + 4) setTucked(true);
       else if (y < last - 4) setTucked(false);
       last = y;
     };
